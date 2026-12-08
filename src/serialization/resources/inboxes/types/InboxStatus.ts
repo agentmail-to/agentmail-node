@@ -7,8 +7,8 @@ import type * as serializers from "../../../index.js";
 export const InboxStatus: core.serialization.Schema<
     serializers.inboxes.InboxStatus.Raw,
     AgentMail.inboxes.InboxStatus
-> = core.serialization.enum_(["active", "deactivated"]);
+> = core.serialization.enum_(["active", "inactive", "deactivated"]);
 
 export declare namespace InboxStatus {
-    export type Raw = "active" | "deactivated";
+    export type Raw = "active" | "inactive" | "deactivated";
 }

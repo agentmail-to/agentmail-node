@@ -69,6 +69,11 @@ export interface ApiKeyPermissions {
     listEntryDelete?: boolean;
     /** Read metrics. */
     metricsRead?: boolean;
+    /**
+     * Read the audit log and subscribe webhooks to `audit_log.created`. Inbox-scoped keys
+     * never hold it. A sign-in key (`type: public_key`) can't list it in `permissions` yet.
+     */
+    auditLogRead?: boolean;
     /** Read API keys. */
     apiKeyRead?: boolean;
     /** Create API keys. */
@@ -120,4 +125,10 @@ export interface ApiKeyPermissions {
     fileUpdate?: boolean;
     /** Reserved; not released yet. */
     fileDelete?: boolean;
+    credentialRead?: boolean;
+    credentialCreate?: boolean;
+    credentialUpdate?: boolean;
+    credentialDelete?: boolean;
+    credentialRetrieve?: boolean;
+    credentialUse?: boolean;
 }

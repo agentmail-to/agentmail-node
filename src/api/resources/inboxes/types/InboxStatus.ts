@@ -5,10 +5,13 @@
  * sends return `403` with code `inbox_deactivated`, and incoming mail is
  * not delivered and not bounced, then or on reactivation. Mail already in
  * the inbox, its drafts, and its API keys are kept. Set `active` to
- * reactivate.
+ * reactivate. `inactive` stops nothing: AgentMail sets it on an inbox that
+ * has not sent or received mail in 30 days, and the inbox's next send or
+ * receive makes it active again.
  */
 export const InboxStatus = {
     Active: "active",
+    Inactive: "inactive",
     Deactivated: "deactivated",
 } as const;
 export type InboxStatus = (typeof InboxStatus)[keyof typeof InboxStatus];

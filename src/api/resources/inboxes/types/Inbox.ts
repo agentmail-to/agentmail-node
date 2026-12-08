@@ -9,9 +9,10 @@ export interface Inbox {
     displayName?: AgentMail.inboxes.DisplayName;
     clientId?: AgentMail.inboxes.ClientId;
     /**
-     * `deactivated` when the inbox is deactivated. Omitted when the inbox
-     * is active. Treat any value other than `deactivated` as an inbox that
-     * sends and receives normally.
+     * `deactivated` when the inbox is deactivated. `inactive` when the
+     * inbox has not sent or received mail in 30 days; it still sends and
+     * receives normally. Omitted when the inbox is active. Treat any value
+     * other than `deactivated` as an inbox that sends and receives normally.
      */
     status?: AgentMail.inboxes.InboxStatus;
     /**

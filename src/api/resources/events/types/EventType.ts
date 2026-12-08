@@ -15,6 +15,7 @@ export const EventType = {
     MessageRejected: "message.rejected",
     MessageOpened: "message.opened",
     DomainVerified: "domain.verified",
+    AuditLogCreated: "audit_log.created",
     CalendarEventCreated: "calendar.event.created",
     CalendarEventUpdated: "calendar.event.updated",
     CalendarEventDeleted: "calendar.event.deleted",

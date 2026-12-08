@@ -4,7 +4,9 @@ import { AccountsClient } from "./api/resources/accounts/client/Client.js";
 import { AgentClient } from "./api/resources/agent/client/Client.js";
 import { ApiKeysClient } from "./api/resources/apiKeys/client/Client.js";
 import { AppsClient } from "./api/resources/apps/client/Client.js";
+import { AuditLogsClient } from "./api/resources/auditLogs/client/Client.js";
 import { AuthClient } from "./api/resources/auth/client/Client.js";
+import { CredentialsClient } from "./api/resources/credentials/client/Client.js";
 import { DomainsClient } from "./api/resources/domains/client/Client.js";
 import { DraftsClient } from "./api/resources/drafts/client/Client.js";
 import { ForwardingClient } from "./api/resources/forwarding/client/Client.js";
@@ -36,7 +38,9 @@ export class AgentMailClient {
     protected _agent: AgentClient | undefined;
     protected _apiKeys: ApiKeysClient | undefined;
     protected _apps: AppsClient | undefined;
+    protected _auditLogs: AuditLogsClient | undefined;
     protected _auth: AuthClient | undefined;
+    protected _credentials: CredentialsClient | undefined;
     protected _domains: DomainsClient | undefined;
     protected _drafts: DraftsClient | undefined;
     protected _forwarding: ForwardingClient | undefined;
@@ -78,8 +82,16 @@ export class AgentMailClient {
         return (this._apps ??= new AppsClient(this._options));
     }
 
+    public get auditLogs(): AuditLogsClient {
+        return (this._auditLogs ??= new AuditLogsClient(this._options));
+    }
+
     public get auth(): AuthClient {
         return (this._auth ??= new AuthClient(this._options));
+    }
+
+    public get credentials(): CredentialsClient {
+        return (this._credentials ??= new CredentialsClient(this._options));
     }
 
     public get domains(): DomainsClient {

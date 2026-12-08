@@ -42,6 +42,7 @@ export const ApiKeyPermissions: core.serialization.ObjectSchema<
     listEntryCreate: core.serialization.property("list_entry_create", core.serialization.boolean().optional()),
     listEntryDelete: core.serialization.property("list_entry_delete", core.serialization.boolean().optional()),
     metricsRead: core.serialization.property("metrics_read", core.serialization.boolean().optional()),
+    auditLogRead: core.serialization.property("audit_log_read", core.serialization.boolean().optional()),
     apiKeyRead: core.serialization.property("api_key_read", core.serialization.boolean().optional()),
     apiKeyCreate: core.serialization.property("api_key_create", core.serialization.boolean().optional()),
     apiKeyUpdate: core.serialization.property("api_key_update", core.serialization.boolean().optional()),
@@ -63,6 +64,12 @@ export const ApiKeyPermissions: core.serialization.ObjectSchema<
     fileCreate: core.serialization.property("file_create", core.serialization.boolean().optional()),
     fileUpdate: core.serialization.property("file_update", core.serialization.boolean().optional()),
     fileDelete: core.serialization.property("file_delete", core.serialization.boolean().optional()),
+    credentialRead: core.serialization.property("credential_read", core.serialization.boolean().optional()),
+    credentialCreate: core.serialization.property("credential_create", core.serialization.boolean().optional()),
+    credentialUpdate: core.serialization.property("credential_update", core.serialization.boolean().optional()),
+    credentialDelete: core.serialization.property("credential_delete", core.serialization.boolean().optional()),
+    credentialRetrieve: core.serialization.property("credential_retrieve", core.serialization.boolean().optional()),
+    credentialUse: core.serialization.property("credential_use", core.serialization.boolean().optional()),
 });
 
 export declare namespace ApiKeyPermissions {
@@ -98,6 +105,7 @@ export declare namespace ApiKeyPermissions {
         list_entry_create?: boolean | null;
         list_entry_delete?: boolean | null;
         metrics_read?: boolean | null;
+        audit_log_read?: boolean | null;
         api_key_read?: boolean | null;
         api_key_create?: boolean | null;
         api_key_update?: boolean | null;
@@ -119,5 +127,11 @@ export declare namespace ApiKeyPermissions {
         file_create?: boolean | null;
         file_update?: boolean | null;
         file_delete?: boolean | null;
+        credential_read?: boolean | null;
+        credential_create?: boolean | null;
+        credential_update?: boolean | null;
+        credential_delete?: boolean | null;
+        credential_retrieve?: boolean | null;
+        credential_use?: boolean | null;
     }
 }

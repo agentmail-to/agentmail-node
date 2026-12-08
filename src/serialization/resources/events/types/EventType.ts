@@ -20,6 +20,7 @@ export const EventType: core.serialization.Schema<serializers.EventType.Raw, Age
         "message.rejected",
         "message.opened",
         "domain.verified",
+        "audit_log.created",
         "calendar.event.created",
         "calendar.event.updated",
         "calendar.event.deleted",
@@ -44,6 +45,7 @@ export declare namespace EventType {
         | "message.rejected"
         | "message.opened"
         | "domain.verified"
+        | "audit_log.created"
         | "calendar.event.created"
         | "calendar.event.updated"
         | "calendar.event.deleted"

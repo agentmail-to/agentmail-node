@@ -12,6 +12,7 @@ import * as AgentMail from "../../../index.js";
 import { AccountsClient } from "../resources/accounts/client/Client.js";
 import { ApiKeysClient } from "../resources/apiKeys/client/Client.js";
 import { CalendarClient } from "../resources/calendar/client/Client.js";
+import { CredentialsClient } from "../resources/credentials/client/Client.js";
 import { DraftsClient } from "../resources/drafts/client/Client.js";
 import { EventsClient } from "../resources/events/client/Client.js";
 import { FilesClient } from "../resources/files/client/Client.js";
@@ -34,6 +35,7 @@ export class InboxesClient {
     protected _messages: MessagesClient | undefined;
     protected _drafts: DraftsClient | undefined;
     protected _webhooks: WebhooksClient | undefined;
+    protected _credentials: CredentialsClient | undefined;
     protected _lists: ListsClient | undefined;
     protected _forwarding: ForwardingClient | undefined;
     protected _metrics: MetricsClient | undefined;
@@ -61,6 +63,10 @@ export class InboxesClient {
 
     public get webhooks(): WebhooksClient {
         return (this._webhooks ??= new WebhooksClient(this._options));
+    }
+
+    public get credentials(): CredentialsClient {
+        return (this._credentials ??= new CredentialsClient(this._options));
     }
 
     public get lists(): ListsClient {

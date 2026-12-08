@@ -18,6 +18,7 @@ import type * as AgentMail from "../../../../../../index.js";
  *     }
  */
 export interface UpdateCalendarEventRequestWrapper extends AgentMail.UpdateCalendarEventRequest {
+    /** For a dated ID, use `single` (default) for that occurrence or `future` for that occurrence and all later ones. Omit `mode` for a one-off or series UUID. Supplying it with a UUID returns `400`, even for `mode=single`. */
     mode?: AgentMail.InstanceMutationMode;
     /** The event's or date's current `etag`, from the latest read or write response. Optional; makes the update conditional; `*` matches any current version. */
     ifMatch?: string;

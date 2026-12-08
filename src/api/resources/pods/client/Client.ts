@@ -11,6 +11,8 @@ import * as serializers from "../../../../serialization/index.js";
 import * as AgentMail from "../../../index.js";
 import { AccountsClient } from "../resources/accounts/client/Client.js";
 import { ApiKeysClient } from "../resources/apiKeys/client/Client.js";
+import { AuditLogsClient } from "../resources/auditLogs/client/Client.js";
+import { CredentialsClient } from "../resources/credentials/client/Client.js";
 import { DomainsClient } from "../resources/domains/client/Client.js";
 import { DraftsClient } from "../resources/drafts/client/Client.js";
 import { ForwardingClient } from "../resources/forwarding/client/Client.js";
@@ -33,9 +35,11 @@ export class PodsClient {
     protected _drafts: DraftsClient | undefined;
     protected _webhooks: WebhooksClient | undefined;
     protected _domains: DomainsClient | undefined;
+    protected _credentials: CredentialsClient | undefined;
     protected _lists: ListsClient | undefined;
     protected _forwarding: ForwardingClient | undefined;
     protected _metrics: MetricsClient | undefined;
+    protected _auditLogs: AuditLogsClient | undefined;
     protected _apiKeys: ApiKeysClient | undefined;
     protected _accounts: AccountsClient | undefined;
 
@@ -63,6 +67,10 @@ export class PodsClient {
         return (this._domains ??= new DomainsClient(this._options));
     }
 
+    public get credentials(): CredentialsClient {
+        return (this._credentials ??= new CredentialsClient(this._options));
+    }
+
     public get lists(): ListsClient {
         return (this._lists ??= new ListsClient(this._options));
     }
@@ -73,6 +81,10 @@ export class PodsClient {
 
     public get metrics(): MetricsClient {
         return (this._metrics ??= new MetricsClient(this._options));
+    }
+
+    public get auditLogs(): AuditLogsClient {
+        return (this._auditLogs ??= new AuditLogsClient(this._options));
     }
 
     public get apiKeys(): ApiKeysClient {

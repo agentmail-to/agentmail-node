@@ -1,3 +1,4 @@
+export * from "./AuditLogCreatedEvent.js";
 export * from "./Bounce.js";
 export * from "./CalendarEventCreatedEvent.js";
 export * from "./CalendarEventDeletedEvent.js";

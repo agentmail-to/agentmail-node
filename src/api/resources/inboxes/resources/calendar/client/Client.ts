@@ -999,7 +999,7 @@ export class CalendarClient {
      *   every date that has not been edited individually.
      * - **Dated ID (`<uuid>_<slot>`):** changes one date (`mode=single`, the default) or that date
      *   and every later date (`mode=future`). `all_day`, `timezone` and `recurrence` cannot be sent
-     *   for a dated ID.
+     *   for a dated ID. Including any of these fields returns `400`, even if the value is unchanged.
      *
      * Once a date has started, its start can no longer change (409 `event_already_started`), but
      * its end and status can; for a one-off or series UUID, send the unchanged `start` with the new

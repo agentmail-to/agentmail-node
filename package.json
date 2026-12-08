@@ -1,6 +1,6 @@
 {
     "name": "agentmail",
-    "version": "0.5.54",
+    "version": "0.5.55",
     "private": false,
     "repository": {
         "type": "git",
@@ -111,6 +111,17 @@
             },
             "default": "./dist/cjs/api/resources/apps/exports.js"
         },
+        "./auditLogs": {
+            "import": {
+                "types": "./dist/esm/api/resources/auditLogs/exports.d.mts",
+                "default": "./dist/esm/api/resources/auditLogs/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/auditLogs/exports.d.ts",
+                "default": "./dist/cjs/api/resources/auditLogs/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/auditLogs/exports.js"
+        },
         "./auth": {
             "import": {
                 "types": "./dist/esm/api/resources/auth/exports.d.mts",
@@ -121,6 +132,17 @@
                 "default": "./dist/cjs/api/resources/auth/exports.js"
             },
             "default": "./dist/cjs/api/resources/auth/exports.js"
+        },
+        "./credentials": {
+            "import": {
+                "types": "./dist/esm/api/resources/credentials/exports.d.mts",
+                "default": "./dist/esm/api/resources/credentials/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/credentials/exports.d.ts",
+                "default": "./dist/cjs/api/resources/credentials/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/credentials/exports.js"
         },
         "./domains": {
             "import": {
@@ -187,6 +209,17 @@
                 "default": "./dist/cjs/api/resources/inboxes/resources/calendar/exports.js"
             },
             "default": "./dist/cjs/api/resources/inboxes/resources/calendar/exports.js"
+        },
+        "./inboxes/credentials": {
+            "import": {
+                "types": "./dist/esm/api/resources/inboxes/resources/credentials/exports.d.mts",
+                "default": "./dist/esm/api/resources/inboxes/resources/credentials/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/inboxes/resources/credentials/exports.d.ts",
+                "default": "./dist/cjs/api/resources/inboxes/resources/credentials/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/inboxes/resources/credentials/exports.js"
         },
         "./inboxes/drafts": {
             "import": {
@@ -352,6 +385,28 @@
                 "default": "./dist/cjs/api/resources/pods/resources/apiKeys/exports.js"
             },
             "default": "./dist/cjs/api/resources/pods/resources/apiKeys/exports.js"
+        },
+        "./pods/auditLogs": {
+            "import": {
+                "types": "./dist/esm/api/resources/pods/resources/auditLogs/exports.d.mts",
+                "default": "./dist/esm/api/resources/pods/resources/auditLogs/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/pods/resources/auditLogs/exports.d.ts",
+                "default": "./dist/cjs/api/resources/pods/resources/auditLogs/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/pods/resources/auditLogs/exports.js"
+        },
+        "./pods/credentials": {
+            "import": {
+                "types": "./dist/esm/api/resources/pods/resources/credentials/exports.d.mts",
+                "default": "./dist/esm/api/resources/pods/resources/credentials/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/pods/resources/credentials/exports.d.ts",
+                "default": "./dist/cjs/api/resources/pods/resources/credentials/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/pods/resources/credentials/exports.js"
         },
         "./pods/domains": {
             "import": {

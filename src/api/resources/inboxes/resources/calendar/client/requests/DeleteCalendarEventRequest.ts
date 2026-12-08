@@ -15,6 +15,7 @@ import type * as AgentMail from "../../../../../../index.js";
  *     }
  */
 export interface DeleteCalendarEventRequest {
+    /** For a dated ID, use `single` (default) for that occurrence or `future` for that occurrence and all later ones. Omit `mode` for a one-off or series UUID. Supplying it with a UUID returns `400`, even for `mode=single`. */
     mode?: AgentMail.InstanceMutationMode;
     /** When `true`, emails a cancellation (iCalendar `CANCEL`) to every attendee. Only the organizer can send. Defaults to `false`. */
     sendInvites?: boolean;
