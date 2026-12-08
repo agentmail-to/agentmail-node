@@ -3,19 +3,19 @@
 import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
-import { AuditLogChangeValue } from "./AuditLogChangeValue.js";
+import { AuditLogChangeValues } from "./AuditLogChangeValues.js";
 
 export const AuditLogChanges: core.serialization.ObjectSchema<
     serializers.AuditLogChanges.Raw,
     AgentMail.AuditLogChanges
 > = core.serialization.object({
     fields: core.serialization.list(core.serialization.string()),
-    values: core.serialization.record(core.serialization.string(), AuditLogChangeValue).optional(),
+    values: AuditLogChangeValues.optional(),
 });
 
 export declare namespace AuditLogChanges {
     export interface Raw {
         fields: string[];
-        values?: Record<string, AuditLogChangeValue.Raw | null> | null;
+        values?: AuditLogChangeValues.Raw | null;
     }
 }

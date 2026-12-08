@@ -8,10 +8,5 @@ import type * as AgentMail from "../../../index.js";
 export interface AuditLogChanges {
     /** Names of the fields the change set. */
     fields: string[];
-    /**
-     * New value of each changed field that is a flag or one of a fixed set of values, such as
-     * `suspended`, `status`, or `enabled`, keyed by field name. `null` means the field was
-     * cleared. Other fields, including free text and secrets, appear in `fields` only.
-     */
-    values?: Record<string, AgentMail.AuditLogChangeValue | null>;
+    values?: AgentMail.AuditLogChangeValues;
 }
