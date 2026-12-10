@@ -3,8 +3,8 @@
 import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
-import { CredentialClientId } from "./CredentialClientId.js";
 import { CredentialExpiresAt } from "./CredentialExpiresAt.js";
+import { CredentialKey } from "./CredentialKey.js";
 import { CredentialName } from "./CredentialName.js";
 import { CredentialOrigin } from "./CredentialOrigin.js";
 import { PasswordUser } from "./PasswordUser.js";
@@ -14,7 +14,7 @@ export const CreatePasswordCredential: core.serialization.ObjectSchema<
     AgentMail.CreatePasswordCredential
 > = core.serialization.object({
     name: CredentialName.optional(),
-    clientId: core.serialization.property("client_id", CredentialClientId.optional()),
+    key: CredentialKey.optional(),
     origin: CredentialOrigin,
     user: PasswordUser,
     password: core.serialization.string().optional(),
@@ -24,7 +24,7 @@ export const CreatePasswordCredential: core.serialization.ObjectSchema<
 export declare namespace CreatePasswordCredential {
     export interface Raw {
         name?: CredentialName.Raw | null;
-        client_id?: CredentialClientId.Raw | null;
+        key?: CredentialKey.Raw | null;
         origin: CredentialOrigin.Raw;
         user: PasswordUser.Raw;
         password?: string | null;

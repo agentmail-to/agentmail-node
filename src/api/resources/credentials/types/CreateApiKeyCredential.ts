@@ -4,7 +4,7 @@ import type * as AgentMail from "../../../index.js";
 
 export interface CreateApiKeyCredential {
     name?: AgentMail.CredentialName;
-    clientId?: AgentMail.CredentialClientId;
+    key?: AgentMail.CredentialKey;
     origin: AgentMail.CredentialOrigin;
     value: string;
     auth: AgentMail.ApiKeyAuth;

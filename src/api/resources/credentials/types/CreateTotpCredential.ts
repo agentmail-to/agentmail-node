@@ -4,7 +4,7 @@ import type * as AgentMail from "../../../index.js";
 
 export interface CreateTotpCredential {
     name?: AgentMail.CredentialName;
-    clientId?: AgentMail.CredentialClientId;
+    key?: AgentMail.CredentialKey;
     origin: AgentMail.CredentialOrigin;
     seed?: string;
     otpauthUri?: string;

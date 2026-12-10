@@ -5,9 +5,9 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 import { OrganizationId } from "../../../types/OrganizationId.js";
 import { ApiKeyAuth } from "./ApiKeyAuth.js";
-import { CredentialClientId } from "./CredentialClientId.js";
 import { CredentialExpiresAt } from "./CredentialExpiresAt.js";
 import { CredentialId } from "./CredentialId.js";
+import { CredentialKey } from "./CredentialKey.js";
 import { CredentialName } from "./CredentialName.js";
 import { CredentialOrigin } from "./CredentialOrigin.js";
 import { CredentialRp } from "./CredentialRp.js";
@@ -21,7 +21,7 @@ export const CredentialItem: core.serialization.ObjectSchema<serializers.Credent
         organizationId: core.serialization.property("organization_id", OrganizationId),
         podId: core.serialization.property("pod_id", core.serialization.string().optional()),
         inboxId: core.serialization.property("inbox_id", core.serialization.string().optional()),
-        clientId: core.serialization.property("client_id", CredentialClientId.optional()),
+        key: CredentialKey.optional(),
         type: CredentialType,
         name: CredentialName.optional(),
         origin: CredentialOrigin.optional(),
@@ -40,7 +40,7 @@ export declare namespace CredentialItem {
         organization_id: OrganizationId.Raw;
         pod_id?: string | null;
         inbox_id?: string | null;
-        client_id?: CredentialClientId.Raw | null;
+        key?: CredentialKey.Raw | null;
         type: CredentialType.Raw;
         name?: CredentialName.Raw | null;
         origin?: CredentialOrigin.Raw | null;

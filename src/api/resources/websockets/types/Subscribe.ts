@@ -4,10 +4,6 @@ import type * as AgentMail from "../../../index.js";
 
 export interface Subscribe {
     type: "subscribe";
-    /**
-     * Event types to receive. `audit_log.created` is sent by webhook only: a subscribe that
-     * names it is refused.
-     */
     eventTypes?: AgentMail.EventTypes;
     inboxIds?: AgentMail.InboxIds;
     podIds?: AgentMail.PodIds;

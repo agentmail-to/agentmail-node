@@ -7,7 +7,7 @@ export interface CredentialItem {
     organizationId: AgentMail.OrganizationId;
     podId?: string;
     inboxId?: string;
-    clientId?: AgentMail.CredentialClientId;
+    key?: AgentMail.CredentialKey;
     type: AgentMail.CredentialType;
     name?: AgentMail.CredentialName;
     origin?: AgentMail.CredentialOrigin;

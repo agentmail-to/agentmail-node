@@ -3,8 +3,8 @@
 import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
-import { CredentialClientId } from "./CredentialClientId.js";
 import { CredentialExpiresAt } from "./CredentialExpiresAt.js";
+import { CredentialKey } from "./CredentialKey.js";
 import { CredentialName } from "./CredentialName.js";
 import { SigningAlgorithm } from "./SigningAlgorithm.js";
 
@@ -13,7 +13,7 @@ export const CreateSigningKeyCredential: core.serialization.ObjectSchema<
     AgentMail.CreateSigningKeyCredential
 > = core.serialization.object({
     name: CredentialName.optional(),
-    clientId: core.serialization.property("client_id", CredentialClientId.optional()),
+    key: CredentialKey.optional(),
     algorithm: SigningAlgorithm,
     privateKey: core.serialization.property("private_key", core.serialization.string().optional()),
     expiresAt: core.serialization.property("expires_at", CredentialExpiresAt.optional()),
@@ -22,7 +22,7 @@ export const CreateSigningKeyCredential: core.serialization.ObjectSchema<
 export declare namespace CreateSigningKeyCredential {
     export interface Raw {
         name?: CredentialName.Raw | null;
-        client_id?: CredentialClientId.Raw | null;
+        key?: CredentialKey.Raw | null;
         algorithm: SigningAlgorithm.Raw;
         private_key?: string | null;
         expires_at?: CredentialExpiresAt.Raw | null;

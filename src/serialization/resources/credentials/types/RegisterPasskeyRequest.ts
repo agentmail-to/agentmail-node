@@ -3,7 +3,7 @@
 import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
-import { CredentialClientId } from "./CredentialClientId.js";
+import { CredentialKey } from "./CredentialKey.js";
 import { CredentialName } from "./CredentialName.js";
 import { PublicKeyCredentialCreationOptions } from "./PublicKeyCredentialCreationOptions.js";
 
@@ -12,7 +12,7 @@ export const RegisterPasskeyRequest: core.serialization.ObjectSchema<
     AgentMail.RegisterPasskeyRequest
 > = core.serialization.object({
     name: CredentialName.optional(),
-    clientId: core.serialization.property("client_id", CredentialClientId.optional()),
+    key: CredentialKey.optional(),
     origin: core.serialization.string(),
     options: PublicKeyCredentialCreationOptions,
 });
@@ -20,7 +20,7 @@ export const RegisterPasskeyRequest: core.serialization.ObjectSchema<
 export declare namespace RegisterPasskeyRequest {
     export interface Raw {
         name?: CredentialName.Raw | null;
-        client_id?: CredentialClientId.Raw | null;
+        key?: CredentialKey.Raw | null;
         origin: string;
         options: PublicKeyCredentialCreationOptions.Raw;
     }

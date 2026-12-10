@@ -3,7 +3,7 @@
 import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
-import { CredentialClientId } from "./CredentialClientId.js";
+import { CredentialKey } from "./CredentialKey.js";
 import { CredentialName } from "./CredentialName.js";
 import { CredentialOrigin } from "./CredentialOrigin.js";
 import { TotpSettings } from "./TotpSettings.js";
@@ -14,7 +14,7 @@ export const CreateTotpCredential: core.serialization.ObjectSchema<
     AgentMail.CreateTotpCredential
 > = core.serialization.object({
     name: CredentialName.optional(),
-    clientId: core.serialization.property("client_id", CredentialClientId.optional()),
+    key: CredentialKey.optional(),
     origin: CredentialOrigin,
     seed: core.serialization.string().optional(),
     otpauthUri: core.serialization.property("otpauth_uri", core.serialization.string().optional()),
@@ -25,7 +25,7 @@ export const CreateTotpCredential: core.serialization.ObjectSchema<
 export declare namespace CreateTotpCredential {
     export interface Raw {
         name?: CredentialName.Raw | null;
-        client_id?: CredentialClientId.Raw | null;
+        key?: CredentialKey.Raw | null;
         origin: CredentialOrigin.Raw;
         seed?: string | null;
         otpauth_uri?: string | null;

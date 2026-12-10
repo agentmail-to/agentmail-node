@@ -4,7 +4,7 @@ import type * as AgentMail from "../../../index.js";
 
 export interface RegisterPasskeyRequest {
     name?: AgentMail.CredentialName;
-    clientId?: AgentMail.CredentialClientId;
+    key?: AgentMail.CredentialKey;
     origin: string;
     options: AgentMail.PublicKeyCredentialCreationOptions;
 }
