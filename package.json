@@ -1,6 +1,6 @@
 {
     "name": "agentmail",
-    "version": "0.5.57",
+    "version": "0.5.58",
     "private": false,
     "repository": {
         "type": "git",
@@ -298,6 +298,17 @@
             },
             "default": "./dist/cjs/api/resources/inboxes/resources/metrics/exports.js"
         },
+        "./inboxes/smartLabels": {
+            "import": {
+                "types": "./dist/esm/api/resources/inboxes/resources/smartLabels/exports.d.mts",
+                "default": "./dist/esm/api/resources/inboxes/resources/smartLabels/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/inboxes/resources/smartLabels/exports.d.ts",
+                "default": "./dist/cjs/api/resources/inboxes/resources/smartLabels/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/inboxes/resources/smartLabels/exports.js"
+        },
         "./inboxes/threads": {
             "import": {
                 "types": "./dist/esm/api/resources/inboxes/resources/threads/exports.d.mts",
@@ -474,6 +485,17 @@
             },
             "default": "./dist/cjs/api/resources/pods/resources/metrics/exports.js"
         },
+        "./pods/smartLabels": {
+            "import": {
+                "types": "./dist/esm/api/resources/pods/resources/smartLabels/exports.d.mts",
+                "default": "./dist/esm/api/resources/pods/resources/smartLabels/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/pods/resources/smartLabels/exports.d.ts",
+                "default": "./dist/cjs/api/resources/pods/resources/smartLabels/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/pods/resources/smartLabels/exports.js"
+        },
         "./pods/threads": {
             "import": {
                 "types": "./dist/esm/api/resources/pods/resources/threads/exports.d.mts",
@@ -506,6 +528,17 @@
                 "default": "./dist/cjs/api/resources/pods/resources/webhooks/resources/polling/exports.js"
             },
             "default": "./dist/cjs/api/resources/pods/resources/webhooks/resources/polling/exports.js"
+        },
+        "./smartLabels": {
+            "import": {
+                "types": "./dist/esm/api/resources/smartLabels/exports.d.mts",
+                "default": "./dist/esm/api/resources/smartLabels/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/smartLabels/exports.d.ts",
+                "default": "./dist/cjs/api/resources/smartLabels/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/smartLabels/exports.js"
         },
         "./threads": {
             "import": {

@@ -19,6 +19,7 @@ import { ForwardingClient } from "../resources/forwarding/client/Client.js";
 import { InboxesClient } from "../resources/inboxes/client/Client.js";
 import { ListsClient } from "../resources/lists/client/Client.js";
 import { MetricsClient } from "../resources/metrics/client/Client.js";
+import { SmartLabelsClient } from "../resources/smartLabels/client/Client.js";
 import { ThreadsClient } from "../resources/threads/client/Client.js";
 import { WebhooksClient } from "../resources/webhooks/client/Client.js";
 
@@ -38,6 +39,7 @@ export class PodsClient {
     protected _credentials: CredentialsClient | undefined;
     protected _lists: ListsClient | undefined;
     protected _forwarding: ForwardingClient | undefined;
+    protected _smartLabels: SmartLabelsClient | undefined;
     protected _metrics: MetricsClient | undefined;
     protected _auditLogs: AuditLogsClient | undefined;
     protected _apiKeys: ApiKeysClient | undefined;
@@ -77,6 +79,10 @@ export class PodsClient {
 
     public get forwarding(): ForwardingClient {
         return (this._forwarding ??= new ForwardingClient(this._options));
+    }
+
+    public get smartLabels(): SmartLabelsClient {
+        return (this._smartLabels ??= new SmartLabelsClient(this._options));
     }
 
     public get metrics(): MetricsClient {

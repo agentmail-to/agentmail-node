@@ -15,6 +15,7 @@ import { ListsClient } from "./api/resources/lists/client/Client.js";
 import { MetricsClient } from "./api/resources/metrics/client/Client.js";
 import { OrganizationsClient } from "./api/resources/organizations/client/Client.js";
 import { PodsClient } from "./api/resources/pods/client/Client.js";
+import { SmartLabelsClient } from "./api/resources/smartLabels/client/Client.js";
 import { ThreadsClient } from "./api/resources/threads/client/Client.js";
 import { WebhooksClient } from "./api/resources/webhooks/client/Client.js";
 import { WebsocketsClient } from "./api/resources/websockets/client/Client.js";
@@ -47,6 +48,7 @@ export class AgentMailClient {
     protected _lists: ListsClient | undefined;
     protected _metrics: MetricsClient | undefined;
     protected _organizations: OrganizationsClient | undefined;
+    protected _smartLabels: SmartLabelsClient | undefined;
     protected _threads: ThreadsClient | undefined;
     protected _websockets: WebsocketsClient | undefined;
 
@@ -116,6 +118,10 @@ export class AgentMailClient {
 
     public get organizations(): OrganizationsClient {
         return (this._organizations ??= new OrganizationsClient(this._options));
+    }
+
+    public get smartLabels(): SmartLabelsClient {
+        return (this._smartLabels ??= new SmartLabelsClient(this._options));
     }
 
     public get threads(): ThreadsClient {

@@ -9378,6 +9378,234 @@ await client.inboxes.metrics.queryRates("inbox_id");
 </dl>
 </details>
 
+## Inboxes SmartLabels
+<details><summary><code>client.inboxes.smartLabels.<a href="/src/api/resources/inboxes/resources/smartLabels/client/Client.ts">get</a>(inbox_id) -> AgentMail.SmartLabels</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the smart labels this inbox defines, and in `inherited` its pod's and the organization's.
+The inbox uses all of them. An inbox's smart label replaces any pod or organization smart
+label of the same name, and `overridden` marks the inherited ones replaced.
+
+**CLI:**
+```bash
+agentmail inboxes smart-labels get --inbox-id <inbox_id>
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.smartLabels.get("inbox_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SmartLabelsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.inboxes.smartLabels.<a href="/src/api/resources/inboxes/resources/smartLabels/client/Client.ts">update</a>(inbox_id, { ...params }) -> AgentMail.SmartLabels</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Set this inbox's smart labels. The list replaces the inbox's current one. Needs an API key with
+`inbox_update`, in an organization that has completed agent verification and is in AgentMail
+Labs.
+
+**CLI:**
+```bash
+agentmail inboxes smart-labels update --inbox-id <inbox_id> --json '{"smart_labels": [{"name": "pr-review", "description": "Is someone asking me to review a pull request?"}]}'
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.smartLabels.update("inbox_id", {
+    smartLabels: [{
+            name: "name",
+            description: "description"
+        }, {
+            name: "name",
+            description: "description"
+        }]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.UpdateSmartLabelsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SmartLabelsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.inboxes.smartLabels.<a href="/src/api/resources/inboxes/resources/smartLabels/client/Client.ts">delete</a>(inbox_id) -> AgentMail.SmartLabels</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove all of this inbox's smart labels, so it uses only its pod's and the organization's.
+Labels they already added stay on their messages. Succeeds when the inbox defines none. Needs an
+API key with `inbox_update`, in an organization that has completed agent verification. It
+doesn't need AgentMail Labs.
+
+**CLI:**
+```bash
+agentmail inboxes smart-labels delete --inbox-id <inbox_id>
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.smartLabels.delete("inbox_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SmartLabelsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Inboxes Threads
 <details><summary><code>client.inboxes.threads.<a href="/src/api/resources/inboxes/resources/threads/client/Client.ts">list</a>(inbox_id, { ...params }) -> AgentMail.ListThreadsResponse</code></summary>
 <dl>
@@ -14793,6 +15021,234 @@ await client.pods.metrics.queryRates("pod_id");
 </dl>
 </details>
 
+## Pods SmartLabels
+<details><summary><code>client.pods.smartLabels.<a href="/src/api/resources/pods/resources/smartLabels/client/Client.ts">get</a>(pod_id) -> AgentMail.SmartLabels</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the smart labels this pod defines, and in `inherited` the organization's. Every inbox in
+the pod uses both, unless the inbox defines a smart label with the same name. A pod's smart
+label replaces the organization's of the same name.
+
+**CLI:**
+```bash
+agentmail pods smart-labels get --pod-id <pod_id>
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.smartLabels.get("pod_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SmartLabelsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pods.smartLabels.<a href="/src/api/resources/pods/resources/smartLabels/client/Client.ts">update</a>(pod_id, { ...params }) -> AgentMail.SmartLabels</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Set this pod's smart labels. The list replaces the pod's current one. Needs an organization-
+or pod-scoped API key with `pod_update`, in an organization that has completed agent verification and is in
+AgentMail Labs.
+
+**CLI:**
+```bash
+agentmail pods smart-labels update --pod-id <pod_id> --json '{"smart_labels": [{"name": "urgent", "description": "Is a customer blocked right now?", "threshold": 0.9}]}'
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.smartLabels.update("pod_id", {
+    smartLabels: [{
+            name: "name",
+            description: "description"
+        }, {
+            name: "name",
+            description: "description"
+        }]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.UpdateSmartLabelsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SmartLabelsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pods.smartLabels.<a href="/src/api/resources/pods/resources/smartLabels/client/Client.ts">delete</a>(pod_id) -> AgentMail.SmartLabels</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove all of this pod's smart labels, so its inboxes use only the organization's and their
+own. Labels they already added stay on their messages. Succeeds when the pod defines none. Needs
+an organization- or pod-scoped API key with `pod_update`, in an organization that has completed
+agent verification. It doesn't need AgentMail Labs.
+
+**CLI:**
+```bash
+agentmail pods smart-labels delete --pod-id <pod_id>
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.smartLabels.delete("pod_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SmartLabelsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Pods Threads
 <details><summary><code>client.pods.threads.<a href="/src/api/resources/pods/resources/threads/client/Client.ts">list</a>(pod_id, { ...params }) -> AgentMail.ListThreadsResponse</code></summary>
 <dl>
@@ -16181,6 +16637,210 @@ await client.pods.webhooks.polling.delete("pod_id", "webhook_id");
 <dd>
 
 **requestOptions:** `PollingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## SmartLabels
+<details><summary><code>client.smartLabels.<a href="/src/api/resources/smartLabels/client/Client.ts">get</a>() -> AgentMail.SmartLabels</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the smart labels the organization defines. Every inbox in the organization uses them,
+unless its pod or the inbox defines a smart label with the same name. Needs an
+organization-scoped API key.
+
+**CLI:**
+```bash
+agentmail smart-labels get
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.smartLabels.get();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `SmartLabelsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.smartLabels.<a href="/src/api/resources/smartLabels/client/Client.ts">update</a>({ ...params }) -> AgentMail.SmartLabels</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Set the organization's smart labels. The list replaces the current one. Needs an
+organization-scoped API key with `pod_update`, in an organization that has completed agent verification and is in
+AgentMail Labs.
+
+**CLI:**
+```bash
+agentmail smart-labels update --json '{"smart_labels": [{"name": "invoice", "description": "Is this an invoice or a receipt?"}]}'
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.smartLabels.update({
+    smartLabels: [{
+            name: "name",
+            description: "description"
+        }, {
+            name: "name",
+            description: "description"
+        }]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.UpdateSmartLabelsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SmartLabelsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.smartLabels.<a href="/src/api/resources/smartLabels/client/Client.ts">delete</a>() -> AgentMail.SmartLabels</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Remove all of the organization's smart labels. Labels they already added stay on their
+messages. Succeeds when the organization defines none. Needs an organization-scoped API key with
+`pod_update`, in an organization that has completed agent verification. It doesn't need AgentMail Labs, so an
+organization that left Labs can still remove them.
+
+**CLI:**
+```bash
+agentmail smart-labels delete
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.smartLabels.delete();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `SmartLabelsClient.RequestOptions` 
     
 </dd>
 </dl>

@@ -5,6 +5,5 @@ import type * as AgentMail from "../../../index.js";
 export interface Credential extends AgentMail.CredentialItem {
     publicKey?: AgentMail.CredentialPublicKey;
     version: number;
-    useCount?: number;
     lastUsedAt?: Date;
 }

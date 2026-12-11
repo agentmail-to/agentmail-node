@@ -16,6 +16,7 @@ export * from "./ThreadRecipients.js";
 export * from "./ThreadSenders.js";
 export * from "./ThreadSentTimestamp.js";
 export * from "./ThreadSize.js";
+export * from "./ThreadSmartLabels.js";
 export * from "./ThreadSubject.js";
 export * from "./ThreadTimestamp.js";
 export * from "./ThreadUpdatedAt.js";

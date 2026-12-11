@@ -20,6 +20,7 @@ import { ThreadRecipients } from "./ThreadRecipients.js";
 import { ThreadSenders } from "./ThreadSenders.js";
 import { ThreadSentTimestamp } from "./ThreadSentTimestamp.js";
 import { ThreadSize } from "./ThreadSize.js";
+import { ThreadSmartLabels } from "./ThreadSmartLabels.js";
 import { ThreadSubject } from "./ThreadSubject.js";
 import { ThreadTimestamp } from "./ThreadTimestamp.js";
 import { ThreadUpdatedAt } from "./ThreadUpdatedAt.js";
@@ -29,6 +30,7 @@ export const Thread: core.serialization.ObjectSchema<serializers.Thread.Raw, Age
         inboxId: core.serialization.property("inbox_id", InboxId),
         threadId: core.serialization.property("thread_id", ThreadId),
         labels: ThreadLabels,
+        smartLabels: core.serialization.property("smart_labels", ThreadSmartLabels.optional()),
         timestamp: ThreadTimestamp,
         receivedTimestamp: core.serialization.property("received_timestamp", ThreadReceivedTimestamp.optional()),
         sentTimestamp: core.serialization.property("sent_timestamp", ThreadSentTimestamp.optional()),
@@ -53,6 +55,7 @@ export declare namespace Thread {
         inbox_id: InboxId.Raw;
         thread_id: ThreadId.Raw;
         labels: ThreadLabels.Raw;
+        smart_labels?: ThreadSmartLabels.Raw | null;
         timestamp: ThreadTimestamp.Raw;
         received_timestamp?: ThreadReceivedTimestamp.Raw | null;
         sent_timestamp?: ThreadSentTimestamp.Raw | null;

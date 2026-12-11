@@ -63,6 +63,10 @@ describe("MessagesClient", () => {
                         dmarc_domain: "dmarc_domain",
                         arc_sealer: "arc_sealer",
                     },
+                    smart_label_scores: [
+                        { smart_label: "smart_label", scope: "organization", score: 1.1, threshold: 1.1 },
+                        { smart_label: "smart_label", scope: "organization", score: 1.1, threshold: 1.1 },
+                    ],
                     agent_armor: {
                         status: "pending",
                         started_at: "2024-01-15T09:30:00Z",
@@ -117,6 +121,10 @@ describe("MessagesClient", () => {
                         dmarc_domain: "dmarc_domain",
                         arc_sealer: "arc_sealer",
                     },
+                    smart_label_scores: [
+                        { smart_label: "smart_label", scope: "organization", score: 1.1, threshold: 1.1 },
+                        { smart_label: "smart_label", scope: "organization", score: 1.1, threshold: 1.1 },
+                    ],
                     agent_armor: {
                         status: "pending",
                         started_at: "2024-01-15T09:30:00Z",
@@ -190,6 +198,20 @@ describe("MessagesClient", () => {
                         dmarcDomain: "dmarc_domain",
                         arcSealer: "arc_sealer",
                     },
+                    smartLabelScores: [
+                        {
+                            smartLabel: "smart_label",
+                            scope: "organization",
+                            score: 1.1,
+                            threshold: 1.1,
+                        },
+                        {
+                            smartLabel: "smart_label",
+                            scope: "organization",
+                            score: 1.1,
+                            threshold: 1.1,
+                        },
+                    ],
                     agentArmor: {
                         status: "pending",
                         startedAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -246,6 +268,20 @@ describe("MessagesClient", () => {
                         dmarcDomain: "dmarc_domain",
                         arcSealer: "arc_sealer",
                     },
+                    smartLabelScores: [
+                        {
+                            smartLabel: "smart_label",
+                            scope: "organization",
+                            score: 1.1,
+                            threshold: 1.1,
+                        },
+                        {
+                            smartLabel: "smart_label",
+                            scope: "organization",
+                            score: 1.1,
+                            threshold: 1.1,
+                        },
+                    ],
                     agentArmor: {
                         status: "pending",
                         startedAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -346,6 +382,10 @@ describe("MessagesClient", () => {
                         dmarc_domain: "dmarc_domain",
                         arc_sealer: "arc_sealer",
                     },
+                    smart_label_scores: [
+                        { smart_label: "smart_label", scope: "organization", score: 1.1, threshold: 1.1 },
+                        { smart_label: "smart_label", scope: "organization", score: 1.1, threshold: 1.1 },
+                    ],
                     agent_armor: {
                         status: "pending",
                         started_at: "2024-01-15T09:30:00Z",
@@ -406,6 +446,10 @@ describe("MessagesClient", () => {
                         dmarc_domain: "dmarc_domain",
                         arc_sealer: "arc_sealer",
                     },
+                    smart_label_scores: [
+                        { smart_label: "smart_label", scope: "organization", score: 1.1, threshold: 1.1 },
+                        { smart_label: "smart_label", scope: "organization", score: 1.1, threshold: 1.1 },
+                    ],
                     agent_armor: {
                         status: "pending",
                         started_at: "2024-01-15T09:30:00Z",
@@ -487,6 +531,20 @@ describe("MessagesClient", () => {
                         dmarcDomain: "dmarc_domain",
                         arcSealer: "arc_sealer",
                     },
+                    smartLabelScores: [
+                        {
+                            smartLabel: "smart_label",
+                            scope: "organization",
+                            score: 1.1,
+                            threshold: 1.1,
+                        },
+                        {
+                            smartLabel: "smart_label",
+                            scope: "organization",
+                            score: 1.1,
+                            threshold: 1.1,
+                        },
+                    ],
                     agentArmor: {
                         status: "pending",
                         startedAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -549,6 +607,20 @@ describe("MessagesClient", () => {
                         dmarcDomain: "dmarc_domain",
                         arcSealer: "arc_sealer",
                     },
+                    smartLabelScores: [
+                        {
+                            smartLabel: "smart_label",
+                            scope: "organization",
+                            score: 1.1,
+                            threshold: 1.1,
+                        },
+                        {
+                            smartLabel: "smart_label",
+                            scope: "organization",
+                            score: 1.1,
+                            threshold: 1.1,
+                        },
+                    ],
                     agentArmor: {
                         status: "pending",
                         startedAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -670,6 +742,10 @@ describe("MessagesClient", () => {
                 dmarc_domain: "dmarc_domain",
                 arc_sealer: "arc_sealer",
             },
+            smart_label_scores: [
+                { smart_label: "smart_label", scope: "organization", score: 1.1, threshold: 1.1 },
+                { smart_label: "smart_label", scope: "organization", score: 1.1, threshold: 1.1 },
+            ],
             agent_armor: { status: "pending", started_at: "2024-01-15T09:30:00Z", deadline_at: "2024-01-15T09:30:00Z" },
             size: 1,
             updated_at: "2024-01-15T09:30:00Z",
@@ -737,6 +813,20 @@ describe("MessagesClient", () => {
                 dmarcDomain: "dmarc_domain",
                 arcSealer: "arc_sealer",
             },
+            smartLabelScores: [
+                {
+                    smartLabel: "smart_label",
+                    scope: "organization",
+                    score: 1.1,
+                    threshold: 1.1,
+                },
+                {
+                    smartLabel: "smart_label",
+                    scope: "organization",
+                    score: 1.1,
+                    threshold: 1.1,
+                },
+            ],
             agentArmor: {
                 status: "pending",
                 startedAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -1077,6 +1167,10 @@ describe("MessagesClient", () => {
                         dmarc_domain: "dmarc_domain",
                         arc_sealer: "arc_sealer",
                     },
+                    smart_label_scores: [
+                        { smart_label: "smart_label", scope: "organization", score: 1.1, threshold: 1.1 },
+                        { smart_label: "smart_label", scope: "organization", score: 1.1, threshold: 1.1 },
+                    ],
                     agent_armor: {
                         status: "pending",
                         started_at: "2024-01-15T09:30:00Z",
@@ -1136,6 +1230,10 @@ describe("MessagesClient", () => {
                         dmarc_domain: "dmarc_domain",
                         arc_sealer: "arc_sealer",
                     },
+                    smart_label_scores: [
+                        { smart_label: "smart_label", scope: "organization", score: 1.1, threshold: 1.1 },
+                        { smart_label: "smart_label", scope: "organization", score: 1.1, threshold: 1.1 },
+                    ],
                     agent_armor: {
                         status: "pending",
                         started_at: "2024-01-15T09:30:00Z",
@@ -1216,6 +1314,20 @@ describe("MessagesClient", () => {
                         dmarcDomain: "dmarc_domain",
                         arcSealer: "arc_sealer",
                     },
+                    smartLabelScores: [
+                        {
+                            smartLabel: "smart_label",
+                            scope: "organization",
+                            score: 1.1,
+                            threshold: 1.1,
+                        },
+                        {
+                            smartLabel: "smart_label",
+                            scope: "organization",
+                            score: 1.1,
+                            threshold: 1.1,
+                        },
+                    ],
                     agentArmor: {
                         status: "pending",
                         startedAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -1277,6 +1389,20 @@ describe("MessagesClient", () => {
                         dmarcDomain: "dmarc_domain",
                         arcSealer: "arc_sealer",
                     },
+                    smartLabelScores: [
+                        {
+                            smartLabel: "smart_label",
+                            scope: "organization",
+                            score: 1.1,
+                            threshold: 1.1,
+                        },
+                        {
+                            smartLabel: "smart_label",
+                            scope: "organization",
+                            score: 1.1,
+                            threshold: 1.1,
+                        },
+                    ],
                     agentArmor: {
                         status: "pending",
                         startedAt: new Date("2024-01-15T09:30:00.000Z"),

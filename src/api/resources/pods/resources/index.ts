@@ -17,6 +17,7 @@ export * from "./lists/client/requests/index.js";
 export * as lists from "./lists/index.js";
 export * from "./metrics/client/requests/index.js";
 export * as metrics from "./metrics/index.js";
+export * as smartLabels from "./smartLabels/index.js";
 export * from "./threads/client/requests/index.js";
 export * as threads from "./threads/index.js";
 export * from "./webhooks/client/requests/index.js";

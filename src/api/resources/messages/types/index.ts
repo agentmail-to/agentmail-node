@@ -27,6 +27,7 @@ export * from "./MessagePreview.js";
 export * from "./MessageReferences.js";
 export * from "./MessageReplyTo.js";
 export * from "./MessageSize.js";
+export * from "./MessageSmartLabelScores.js";
 export * from "./MessageSubject.js";
 export * from "./MessageText.js";
 export * from "./MessageTimestamp.js";

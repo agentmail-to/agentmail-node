@@ -40,6 +40,8 @@ export * from "./metrics/types/index.js";
 export * as organizations from "./organizations/index.js";
 export * from "./organizations/types/index.js";
 export * as pods from "./pods/index.js";
+export * as smartLabels from "./smartLabels/index.js";
+export * from "./smartLabels/types/index.js";
 export * as threads from "./threads/index.js";
 export * from "./threads/types/index.js";
 export * as webhooks from "./webhooks/index.js";

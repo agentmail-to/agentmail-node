@@ -6,6 +6,7 @@ export interface ThreadItem {
     inboxId: AgentMail.inboxes.InboxId;
     threadId: AgentMail.ThreadId;
     labels: AgentMail.ThreadLabels;
+    smartLabels?: AgentMail.ThreadSmartLabels;
     timestamp: AgentMail.ThreadTimestamp;
     receivedTimestamp?: AgentMail.ThreadReceivedTimestamp;
     sentTimestamp?: AgentMail.ThreadSentTimestamp;

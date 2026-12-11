@@ -11,7 +11,6 @@ export const Credential: core.serialization.ObjectSchema<serializers.Credential.
         .object({
             publicKey: core.serialization.property("public_key", CredentialPublicKey.optional()),
             version: core.serialization.number(),
-            useCount: core.serialization.property("use_count", core.serialization.number().optional()),
             lastUsedAt: core.serialization.property("last_used_at", core.serialization.date().optional()),
         })
         .extend(CredentialItem);
@@ -20,7 +19,6 @@ export declare namespace Credential {
     export interface Raw extends CredentialItem.Raw {
         public_key?: CredentialPublicKey.Raw | null;
         version: number;
-        use_count?: number | null;
         last_used_at?: string | null;
     }
 }

@@ -30,6 +30,7 @@ export interface Message {
     references?: AgentMail.MessageReferences;
     headers?: AgentMail.MessageHeaders;
     authenticationResults?: AgentMail.MessageAuthenticationResults;
+    smartLabelScores?: AgentMail.MessageSmartLabelScores;
     agentArmor?: AgentMail.AgentArmorResult;
     size: AgentMail.MessageSize;
     updatedAt: AgentMail.MessageUpdatedAt;

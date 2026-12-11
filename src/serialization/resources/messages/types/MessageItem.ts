@@ -21,6 +21,7 @@ import { MessageOpenedAt } from "./MessageOpenedAt.js";
 import { MessagePreview } from "./MessagePreview.js";
 import { MessageReferences } from "./MessageReferences.js";
 import { MessageSize } from "./MessageSize.js";
+import { MessageSmartLabelScores } from "./MessageSmartLabelScores.js";
 import { MessageSubject } from "./MessageSubject.js";
 import { MessageTimestamp } from "./MessageTimestamp.js";
 import { MessageTo } from "./MessageTo.js";
@@ -51,6 +52,7 @@ export const MessageItem: core.serialization.ObjectSchema<serializers.MessageIte
             "authentication_results",
             MessageAuthenticationResults.optional(),
         ),
+        smartLabelScores: core.serialization.property("smart_label_scores", MessageSmartLabelScores.optional()),
         agentArmor: core.serialization.property("agent_armor", AgentArmorResult.optional()),
         size: MessageSize,
         updatedAt: core.serialization.property("updated_at", MessageUpdatedAt),
@@ -78,6 +80,7 @@ export declare namespace MessageItem {
         references?: MessageReferences.Raw | null;
         headers?: MessageHeaders.Raw | null;
         authentication_results?: MessageAuthenticationResults.Raw | null;
+        smart_label_scores?: MessageSmartLabelScores.Raw | null;
         agent_armor?: AgentArmorResult.Raw | null;
         size: MessageSize.Raw;
         updated_at: MessageUpdatedAt.Raw;
