@@ -128,4 +128,7 @@ export interface ApiKeyPermissions {
     credentialDelete?: boolean;
     credentialRetrieve?: boolean;
     credentialUse?: boolean;
+    browserRead?: boolean;
+    browserCreate?: boolean;
+    browserUpdate?: boolean;
 }

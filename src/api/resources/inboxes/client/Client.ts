@@ -11,6 +11,7 @@ import * as serializers from "../../../../serialization/index.js";
 import * as AgentMail from "../../../index.js";
 import { AccountsClient } from "../resources/accounts/client/Client.js";
 import { ApiKeysClient } from "../resources/apiKeys/client/Client.js";
+import { BrowsersClient } from "../resources/browsers/client/Client.js";
 import { CalendarClient } from "../resources/calendar/client/Client.js";
 import { CredentialsClient } from "../resources/credentials/client/Client.js";
 import { DraftsClient } from "../resources/drafts/client/Client.js";
@@ -37,6 +38,7 @@ export class InboxesClient {
     protected _drafts: DraftsClient | undefined;
     protected _webhooks: WebhooksClient | undefined;
     protected _credentials: CredentialsClient | undefined;
+    protected _browsers: BrowsersClient | undefined;
     protected _lists: ListsClient | undefined;
     protected _forwarding: ForwardingClient | undefined;
     protected _smartLabels: SmartLabelsClient | undefined;
@@ -69,6 +71,10 @@ export class InboxesClient {
 
     public get credentials(): CredentialsClient {
         return (this._credentials ??= new CredentialsClient(this._options));
+    }
+
+    public get browsers(): BrowsersClient {
+        return (this._browsers ??= new BrowsersClient(this._options));
     }
 
     public get lists(): ListsClient {
@@ -151,7 +157,11 @@ export class InboxesClient {
             ),
             method: "GET",
             headers: _headers,
-            queryParameters: { ..._queryParams, ...requestOptions?.queryParams },
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -232,7 +242,11 @@ export class InboxesClient {
             ),
             method: "GET",
             headers: _headers,
-            queryParameters: { ..._queryParams, ...requestOptions?.queryParams },
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -317,7 +331,7 @@ export class InboxesClient {
             ),
             method: "GET",
             headers: _headers,
-            queryParameters: requestOptions?.queryParams,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -404,7 +418,7 @@ export class InboxesClient {
             method: "POST",
             headers: _headers,
             contentType: "application/json",
-            queryParameters: requestOptions?.queryParams,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
             body: serializers.inboxes.create.Request.jsonOrThrow(request, {
                 unrecognizedObjectKeys: "strip",
@@ -515,7 +529,7 @@ export class InboxesClient {
             method: "PATCH",
             headers: _headers,
             contentType: "application/json",
-            queryParameters: requestOptions?.queryParams,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
             body: serializers.inboxes.UpdateInboxRequest.jsonOrThrow(request, {
                 unrecognizedObjectKeys: "strip",
@@ -630,7 +644,7 @@ export class InboxesClient {
             ),
             method: "DELETE",
             headers: _headers,
-            queryParameters: requestOptions?.queryParams,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -726,7 +740,7 @@ export class InboxesClient {
             method: "POST",
             headers: _headers,
             contentType: "application/json",
-            queryParameters: requestOptions?.queryParams,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
             body: serializers.inboxes.AuthorizeInboxRequest.jsonOrThrow(request, {
                 unrecognizedObjectKeys: "strip",

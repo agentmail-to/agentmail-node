@@ -14,6 +14,8 @@ export * as auditLogs from "./auditLogs/index.js";
 export * from "./auditLogs/types/index.js";
 export * as auth from "./auth/index.js";
 export * from "./auth/types/index.js";
+export * as browsers from "./browsers/index.js";
+export * from "./browsers/types/index.js";
 export * as calendar from "./calendar/index.js";
 export * from "./calendar/types/index.js";
 export * as credentials from "./credentials/index.js";

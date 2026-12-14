@@ -1,6 +1,6 @@
 {
     "name": "agentmail",
-    "version": "0.5.58",
+    "version": "0.5.59",
     "private": false,
     "repository": {
         "type": "git",
@@ -133,6 +133,17 @@
             },
             "default": "./dist/cjs/api/resources/auth/exports.js"
         },
+        "./browsers": {
+            "import": {
+                "types": "./dist/esm/api/resources/browsers/exports.d.mts",
+                "default": "./dist/esm/api/resources/browsers/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/browsers/exports.d.ts",
+                "default": "./dist/cjs/api/resources/browsers/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/browsers/exports.js"
+        },
         "./credentials": {
             "import": {
                 "types": "./dist/esm/api/resources/credentials/exports.d.mts",
@@ -198,6 +209,17 @@
                 "default": "./dist/cjs/api/resources/inboxes/resources/apiKeys/exports.js"
             },
             "default": "./dist/cjs/api/resources/inboxes/resources/apiKeys/exports.js"
+        },
+        "./inboxes/browsers": {
+            "import": {
+                "types": "./dist/esm/api/resources/inboxes/resources/browsers/exports.d.mts",
+                "default": "./dist/esm/api/resources/inboxes/resources/browsers/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/inboxes/resources/browsers/exports.d.ts",
+                "default": "./dist/cjs/api/resources/inboxes/resources/browsers/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/inboxes/resources/browsers/exports.js"
         },
         "./inboxes/calendar": {
             "import": {
@@ -408,6 +430,17 @@
             },
             "default": "./dist/cjs/api/resources/pods/resources/auditLogs/exports.js"
         },
+        "./pods/browsers": {
+            "import": {
+                "types": "./dist/esm/api/resources/pods/resources/browsers/exports.d.mts",
+                "default": "./dist/esm/api/resources/pods/resources/browsers/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/pods/resources/browsers/exports.d.ts",
+                "default": "./dist/cjs/api/resources/pods/resources/browsers/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/pods/resources/browsers/exports.js"
+        },
         "./pods/credentials": {
             "import": {
                 "types": "./dist/esm/api/resources/pods/resources/credentials/exports.d.mts",
@@ -614,7 +647,7 @@
         "msw": "2.11.2",
         "@types/node": "^18.19.70",
         "typescript": "~5.9.3",
-        "@biomejs/biome": "2.4.9",
+        "@biomejs/biome": "2.4.10",
         "vite": "^8.0.16"
     },
     "browser": {

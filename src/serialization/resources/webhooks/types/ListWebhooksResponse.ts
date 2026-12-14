@@ -6,7 +6,7 @@ import type * as serializers from "../../../index.js";
 import { Count } from "../../../types/Count.js";
 import { Limit } from "../../../types/Limit.js";
 import { PageToken } from "../../../types/PageToken.js";
-import { Webhook } from "./Webhook.js";
+import { WebhookItem } from "./WebhookItem.js";
 
 export const ListWebhooksResponse: core.serialization.ObjectSchema<
     serializers.webhooks.ListWebhooksResponse.Raw,
@@ -15,7 +15,7 @@ export const ListWebhooksResponse: core.serialization.ObjectSchema<
     count: Count,
     limit: Limit.optional(),
     nextPageToken: core.serialization.property("next_page_token", PageToken.optional()),
-    webhooks: core.serialization.list(Webhook),
+    webhooks: core.serialization.list(WebhookItem),
 });
 
 export declare namespace ListWebhooksResponse {
@@ -23,6 +23,6 @@ export declare namespace ListWebhooksResponse {
         count: Count.Raw;
         limit?: Limit.Raw | null;
         next_page_token?: PageToken.Raw | null;
-        webhooks: Webhook.Raw[];
+        webhooks: WebhookItem.Raw[];
     }
 }

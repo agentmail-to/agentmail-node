@@ -7,4 +7,4 @@ import type * as AgentMail from "../../../index.js";
  * `suspended`, `status`, or `enabled`, keyed by field name. `null` means the field was
  * cleared. Other fields, including free text and secrets, appear in `fields` only.
  */
-export type AuditLogChangeValues = Record<string, AgentMail.NullableAuditLogChangeValue>;
+export type AuditLogChangeValues = Record<string, AgentMail.AuditLogChangeValue | null>;

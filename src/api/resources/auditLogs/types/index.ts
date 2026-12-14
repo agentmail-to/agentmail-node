@@ -8,4 +8,3 @@ export * from "./AuditLogEventId.js";
 export * from "./AuditLogRequest.js";
 export * from "./AuditLogTarget.js";
 export * from "./ListAuditLogsResponse.js";
-export * from "./NullableAuditLogChangeValue.js";

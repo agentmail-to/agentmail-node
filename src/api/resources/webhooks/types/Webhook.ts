@@ -2,34 +2,7 @@
 
 import type * as AgentMail from "../../../index.js";
 
-export interface Webhook {
-    webhookId: AgentMail.webhooks.WebhookId;
-    url: AgentMail.webhooks.Url;
-    eventTypes?: AgentMail.EventTypes;
-    podIds?: AgentMail.PodIds;
-    inboxIds?: AgentMail.InboxIds;
-    /**
-     * ID of the pod the webhook belongs to: the pod it was created in, or the pod of the inbox it
-     * belongs to. Absent for an organization webhook and on some inbox webhooks. This is not the
-     * list of pods it receives events for; see `pod_ids`.
-     */
-    podId?: string;
-    /**
-     * ID of the inbox the webhook belongs to, if it was created for an inbox. This is not the list
-     * of inboxes it receives events for; see `inbox_ids`.
-     */
-    inboxId?: string;
+export interface Webhook extends AgentMail.webhooks.WebhookItem {
     /** Secret for webhook signature verification. */
     secret: string;
-    /**
-     * Whether the webhook is enabled. It becomes false when you disable it, and also when deliveries to
-     * the URL have failed for 5 days, in which case AgentMail sends no notification. Re-enable it with
-     * update and `enabled` set to true.
-     */
-    enabled: boolean;
-    /** Time at which webhook was last updated. */
-    updatedAt: Date;
-    /** Time at which webhook was created. */
-    createdAt: Date;
-    clientId?: AgentMail.webhooks.ClientId;
 }

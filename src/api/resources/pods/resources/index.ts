@@ -4,6 +4,8 @@ export * from "./apiKeys/client/requests/index.js";
 export * as apiKeys from "./apiKeys/index.js";
 export * from "./auditLogs/client/requests/index.js";
 export * as auditLogs from "./auditLogs/index.js";
+export * from "./browsers/client/requests/index.js";
+export * as browsers from "./browsers/index.js";
 export * from "./credentials/client/requests/index.js";
 export * as credentials from "./credentials/index.js";
 export * from "./domains/client/requests/index.js";

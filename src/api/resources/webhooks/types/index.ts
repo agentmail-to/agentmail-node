@@ -14,3 +14,4 @@ export * from "./Webhook.js";
 export * from "./WebhookHeaderNamesResponse.js";
 export * from "./WebhookHeaders.js";
 export * from "./WebhookId.js";
+export * from "./WebhookItem.js";

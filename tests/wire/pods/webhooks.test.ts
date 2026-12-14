@@ -26,7 +26,6 @@ describe("WebhooksClient", () => {
                     inbox_ids: ["inbox_ids", "inbox_ids"],
                     pod_id: "pod_id",
                     inbox_id: "inbox_id",
-                    secret: "secret",
                     enabled: true,
                     updated_at: "2024-01-15T09:30:00Z",
                     created_at: "2024-01-15T09:30:00Z",
@@ -40,7 +39,6 @@ describe("WebhooksClient", () => {
                     inbox_ids: ["inbox_ids", "inbox_ids"],
                     pod_id: "pod_id",
                     inbox_id: "inbox_id",
-                    secret: "secret",
                     enabled: true,
                     updated_at: "2024-01-15T09:30:00Z",
                     created_at: "2024-01-15T09:30:00Z",
@@ -71,7 +69,6 @@ describe("WebhooksClient", () => {
                     inboxIds: ["inbox_ids", "inbox_ids"],
                     podId: "pod_id",
                     inboxId: "inbox_id",
-                    secret: "secret",
                     enabled: true,
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -85,7 +82,6 @@ describe("WebhooksClient", () => {
                     inboxIds: ["inbox_ids", "inbox_ids"],
                     podId: "pod_id",
                     inboxId: "inbox_id",
-                    secret: "secret",
                     enabled: true,
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -104,6 +100,7 @@ describe("WebhooksClient", () => {
         });
 
         const rawResponseBody = {
+            secret: "secret",
             webhook_id: "webhook_id",
             url: "url",
             event_types: ["message.received", "message.received"],
@@ -111,7 +108,6 @@ describe("WebhooksClient", () => {
             inbox_ids: ["inbox_ids", "inbox_ids"],
             pod_id: "pod_id",
             inbox_id: "inbox_id",
-            secret: "secret",
             enabled: true,
             updated_at: "2024-01-15T09:30:00Z",
             created_at: "2024-01-15T09:30:00Z",
@@ -128,6 +124,7 @@ describe("WebhooksClient", () => {
 
         const response = await client.pods.webhooks.get("pod_id", "webhook_id");
         expect(response).toEqual({
+            secret: "secret",
             webhookId: "webhook_id",
             url: "url",
             eventTypes: ["message.received", "message.received"],
@@ -135,7 +132,6 @@ describe("WebhooksClient", () => {
             inboxIds: ["inbox_ids", "inbox_ids"],
             podId: "pod_id",
             inboxId: "inbox_id",
-            secret: "secret",
             enabled: true,
             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -222,6 +218,7 @@ describe("WebhooksClient", () => {
         });
         const rawRequestBody = { url: "url", event_types: ["message.received", "message.received"] };
         const rawResponseBody = {
+            secret: "secret",
             webhook_id: "webhook_id",
             url: "url",
             event_types: ["message.received", "message.received"],
@@ -229,7 +226,6 @@ describe("WebhooksClient", () => {
             inbox_ids: ["inbox_ids", "inbox_ids"],
             pod_id: "pod_id",
             inbox_id: "inbox_id",
-            secret: "secret",
             enabled: true,
             updated_at: "2024-01-15T09:30:00Z",
             created_at: "2024-01-15T09:30:00Z",
@@ -250,6 +246,7 @@ describe("WebhooksClient", () => {
             eventTypes: ["message.received", "message.received"],
         });
         expect(response).toEqual({
+            secret: "secret",
             webhookId: "webhook_id",
             url: "url",
             eventTypes: ["message.received", "message.received"],
@@ -257,7 +254,6 @@ describe("WebhooksClient", () => {
             inboxIds: ["inbox_ids", "inbox_ids"],
             podId: "pod_id",
             inboxId: "inbox_id",
-            secret: "secret",
             enabled: true,
             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -301,6 +297,7 @@ describe("WebhooksClient", () => {
         });
         const rawRequestBody = {};
         const rawResponseBody = {
+            secret: "secret",
             webhook_id: "webhook_id",
             url: "url",
             event_types: ["message.received", "message.received"],
@@ -308,7 +305,6 @@ describe("WebhooksClient", () => {
             inbox_ids: ["inbox_ids", "inbox_ids"],
             pod_id: "pod_id",
             inbox_id: "inbox_id",
-            secret: "secret",
             enabled: true,
             updated_at: "2024-01-15T09:30:00Z",
             created_at: "2024-01-15T09:30:00Z",
@@ -326,6 +322,7 @@ describe("WebhooksClient", () => {
 
         const response = await client.pods.webhooks.update("pod_id", "webhook_id", {});
         expect(response).toEqual({
+            secret: "secret",
             webhookId: "webhook_id",
             url: "url",
             eventTypes: ["message.received", "message.received"],
@@ -333,7 +330,6 @@ describe("WebhooksClient", () => {
             inboxIds: ["inbox_ids", "inbox_ids"],
             podId: "pod_id",
             inboxId: "inbox_id",
-            secret: "secret",
             enabled: true,
             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
             createdAt: new Date("2024-01-15T09:30:00.000Z"),

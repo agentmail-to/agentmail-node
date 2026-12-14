@@ -3,13 +3,13 @@
 import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
-import { NullableAuditLogChangeValue } from "./NullableAuditLogChangeValue.js";
+import { AuditLogChangeValue } from "./AuditLogChangeValue.js";
 
 export const AuditLogChangeValues: core.serialization.Schema<
     serializers.AuditLogChangeValues.Raw,
     AgentMail.AuditLogChangeValues
-> = core.serialization.record(core.serialization.string(), NullableAuditLogChangeValue);
+> = core.serialization.record(core.serialization.string(), AuditLogChangeValue.nullable());
 
 export declare namespace AuditLogChangeValues {
-    export type Raw = Record<string, NullableAuditLogChangeValue.Raw>;
+    export type Raw = Record<string, AuditLogChangeValue.Raw | null>;
 }

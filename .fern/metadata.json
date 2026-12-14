@@ -1,7 +1,7 @@
 {
     "cliVersion": "5.44.8",
     "generatorName": "fernapi/fern-typescript-node-sdk",
-    "generatorVersion": "3.60.0",
+    "generatorVersion": "3.68.1",
     "generatorConfig": {
         "namespaceExport": "AgentMail",
         "noSerdeLayer": false,
@@ -51,6 +51,10 @@
             }
         }
     },
-    "originGitCommit": "a5c72533c94c1498ddbc0275caba1198ab5dc4d1",
-    "sdkVersion": "0.5.58"
+    "originGitCommit": "d7bb73aceb0aed38f89c0a99f094016ad4a8563a",
+    "originGitCommitIsDirty": false,
+    "invokedBy": "ci",
+    "requestedVersion": "0.5.59",
+    "ciProvider": "github",
+    "sdkVersion": "0.5.59"
 }

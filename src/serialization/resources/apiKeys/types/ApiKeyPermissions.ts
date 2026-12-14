@@ -70,6 +70,9 @@ export const ApiKeyPermissions: core.serialization.ObjectSchema<
     credentialDelete: core.serialization.property("credential_delete", core.serialization.boolean().optional()),
     credentialRetrieve: core.serialization.property("credential_retrieve", core.serialization.boolean().optional()),
     credentialUse: core.serialization.property("credential_use", core.serialization.boolean().optional()),
+    browserRead: core.serialization.property("browser_read", core.serialization.boolean().optional()),
+    browserCreate: core.serialization.property("browser_create", core.serialization.boolean().optional()),
+    browserUpdate: core.serialization.property("browser_update", core.serialization.boolean().optional()),
 });
 
 export declare namespace ApiKeyPermissions {
@@ -133,5 +136,8 @@ export declare namespace ApiKeyPermissions {
         credential_delete?: boolean | null;
         credential_retrieve?: boolean | null;
         credential_use?: boolean | null;
+        browser_read?: boolean | null;
+        browser_create?: boolean | null;
+        browser_update?: boolean | null;
     }
 }
