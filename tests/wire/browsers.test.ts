@@ -129,6 +129,7 @@ describe("BrowsersClient", () => {
 
         const rawResponseBody = {
             cdp_url: "cdp_url",
+            live_url: "live_url",
             extension_url: "extension_url",
             browser_id: "browser_id",
             organization_id: "organization_id",
@@ -154,6 +155,7 @@ describe("BrowsersClient", () => {
         const response = await client.browsers.get("browser_id");
         expect(response).toEqual({
             cdpUrl: "cdp_url",
+            liveUrl: "live_url",
             extensionUrl: "extension_url",
             browserId: "browser_id",
             organizationId: "organization_id",
@@ -225,6 +227,7 @@ describe("BrowsersClient", () => {
 
         const rawResponseBody = {
             cdp_url: "cdp_url",
+            live_url: "live_url",
             extension_url: "extension_url",
             browser_id: "browser_id",
             organization_id: "organization_id",
@@ -244,6 +247,7 @@ describe("BrowsersClient", () => {
         const response = await client.browsers.create(undefined);
         expect(response).toEqual({
             cdpUrl: "cdp_url",
+            liveUrl: "live_url",
             extensionUrl: "extension_url",
             browserId: "browser_id",
             organizationId: "organization_id",

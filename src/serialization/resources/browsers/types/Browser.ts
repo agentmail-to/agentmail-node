@@ -8,6 +8,7 @@ import { BrowserItem } from "./BrowserItem.js";
 export const Browser: core.serialization.ObjectSchema<serializers.Browser.Raw, AgentMail.Browser> = core.serialization
     .object({
         cdpUrl: core.serialization.property("cdp_url", core.serialization.string().optional()),
+        liveUrl: core.serialization.property("live_url", core.serialization.string().optional()),
         extensionUrl: core.serialization.property("extension_url", core.serialization.string().optional()),
     })
     .extend(BrowserItem);
@@ -15,6 +16,7 @@ export const Browser: core.serialization.ObjectSchema<serializers.Browser.Raw, A
 export declare namespace Browser {
     export interface Raw extends BrowserItem.Raw {
         cdp_url?: string | null;
+        live_url?: string | null;
         extension_url?: string | null;
     }
 }

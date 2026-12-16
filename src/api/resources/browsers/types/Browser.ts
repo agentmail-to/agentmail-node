@@ -4,5 +4,6 @@ import type * as AgentMail from "../../../index.js";
 
 export interface Browser extends AgentMail.BrowserItem {
     cdpUrl?: string;
+    liveUrl?: string;
     extensionUrl?: string;
 }
