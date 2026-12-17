@@ -25,7 +25,8 @@
                     "postcss": ">=8.5.23",
                     "fast-uri": ">=3.1.5",
                     "browserslist": ">=4.28.7",
-                    "baseline-browser-mapping": ">=2.11.12"
+                    "baseline-browser-mapping": ">=2.11.12",
+                    "terser": ">=5.51.3"
                 }
             },
             "description": "The email inbox API for AI agents. Send, receive, reply, and manage threaded email conversations programmatically.",
