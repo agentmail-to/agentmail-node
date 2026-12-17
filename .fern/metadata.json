@@ -51,10 +51,10 @@
             }
         }
     },
-    "originGitCommit": "e9630a8af4193bfb08049b637590fee105d2e5c1",
+    "originGitCommit": "64bb659ef2e26e27e58c6c971eb86b95fea146a1",
     "originGitCommitIsDirty": false,
     "invokedBy": "ci",
-    "requestedVersion": "0.5.60",
+    "requestedVersion": "0.5.61",
     "ciProvider": "github",
-    "sdkVersion": "0.5.60"
+    "sdkVersion": "0.5.61"
 }

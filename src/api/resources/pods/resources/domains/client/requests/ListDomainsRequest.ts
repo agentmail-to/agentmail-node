@@ -10,4 +10,5 @@ export interface ListDomainsRequest {
     limit?: AgentMail.Limit;
     pageToken?: AgentMail.PageToken;
     ascending?: AgentMail.Ascending;
+    includeOrganization?: AgentMail.IncludeOrganization;
 }

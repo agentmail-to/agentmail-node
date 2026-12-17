@@ -46,11 +46,12 @@ export class DomainsClient {
         request: AgentMail.ListDomainsRequest = {},
         requestOptions?: DomainsClient.RequestOptions,
     ): Promise<core.WithRawResponse<AgentMail.ListDomainsResponse>> {
-        const { limit, pageToken, ascending } = request;
+        const { limit, pageToken, ascending, includeOrganization } = request;
         const _queryParams: Record<string, unknown> = {
             limit,
             page_token: pageToken,
             ascending,
+            include_organization: includeOrganization,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(

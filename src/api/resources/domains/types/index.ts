@@ -7,6 +7,7 @@ export * from "./DomainName.js";
 export * from "./FeedbackEnabled.js";
 export * from "./GetSetupLinkResponse.js";
 export * from "./InboundEnabled.js";
+export * from "./IncludeOrganization.js";
 export * from "./ListDomainsResponse.js";
 export * from "./RecordStatus.js";
 export * from "./RecordType.js";
