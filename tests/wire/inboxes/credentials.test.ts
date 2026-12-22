@@ -208,6 +208,217 @@ describe("CredentialsClient", () => {
         }).rejects.toThrow(AgentMail.NotFoundError);
     });
 
+    test("search (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            count: 1,
+            limit: 1,
+            next_page_token: "next_page_token",
+            credentials: [
+                {
+                    credential_id: "credential_id",
+                    organization_id: "organization_id",
+                    pod_id: "pod_id",
+                    inbox_id: "inbox_id",
+                    key: "key",
+                    type: "password",
+                    name: "name",
+                    origins: ["origins", "origins"],
+                    user: { id: "id", name: "name", display_name: "display_name" },
+                    rp: { id: "id", name: "name" },
+                    totp: { algorithm: "SHA1", digits: 1, period: 1, issuer: "issuer" },
+                    auth: { in: "header", name: "name", prefix: "prefix" },
+                    expires_at: "2024-01-15T09:30:00Z",
+                    created_at: "2024-01-15T09:30:00Z",
+                    updated_at: "2024-01-15T09:30:00Z",
+                },
+                {
+                    credential_id: "credential_id",
+                    organization_id: "organization_id",
+                    pod_id: "pod_id",
+                    inbox_id: "inbox_id",
+                    key: "key",
+                    type: "password",
+                    name: "name",
+                    origins: ["origins", "origins"],
+                    user: { id: "id", name: "name", display_name: "display_name" },
+                    rp: { id: "id", name: "name" },
+                    totp: { algorithm: "SHA1", digits: 1, period: 1, issuer: "issuer" },
+                    auth: { in: "header", name: "name", prefix: "prefix" },
+                    expires_at: "2024-01-15T09:30:00Z",
+                    created_at: "2024-01-15T09:30:00Z",
+                    updated_at: "2024-01-15T09:30:00Z",
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v0/inboxes/inbox_id/credentials/search")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.inboxes.credentials.search("inbox_id", {
+            q: "q",
+        });
+        expect(response).toEqual({
+            count: 1,
+            limit: 1,
+            nextPageToken: "next_page_token",
+            credentials: [
+                {
+                    credentialId: "credential_id",
+                    organizationId: "organization_id",
+                    podId: "pod_id",
+                    inboxId: "inbox_id",
+                    key: "key",
+                    type: "password",
+                    name: "name",
+                    origins: ["origins", "origins"],
+                    user: {
+                        id: "id",
+                        name: "name",
+                        displayName: "display_name",
+                    },
+                    rp: {
+                        id: "id",
+                        name: "name",
+                    },
+                    totp: {
+                        algorithm: "SHA1",
+                        digits: 1,
+                        period: 1,
+                        issuer: "issuer",
+                    },
+                    auth: {
+                        in: "header",
+                        name: "name",
+                        prefix: "prefix",
+                    },
+                    expiresAt: new Date("2024-01-15T09:30:00.000Z"),
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
+                {
+                    credentialId: "credential_id",
+                    organizationId: "organization_id",
+                    podId: "pod_id",
+                    inboxId: "inbox_id",
+                    key: "key",
+                    type: "password",
+                    name: "name",
+                    origins: ["origins", "origins"],
+                    user: {
+                        id: "id",
+                        name: "name",
+                        displayName: "display_name",
+                    },
+                    rp: {
+                        id: "id",
+                        name: "name",
+                    },
+                    totp: {
+                        algorithm: "SHA1",
+                        digits: 1,
+                        period: 1,
+                        issuer: "issuer",
+                    },
+                    auth: {
+                        in: "header",
+                        name: "name",
+                        prefix: "prefix",
+                    },
+                    expiresAt: new Date("2024-01-15T09:30:00.000Z"),
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
+            ],
+        });
+    });
+
+    test("search (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", errors: { key: "value" } };
+
+        server
+            .mockEndpoint()
+            .get("/v0/inboxes/inbox_id/credentials/search")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.inboxes.credentials.search("inbox_id", {
+                q: "q",
+            });
+        }).rejects.toThrow(AgentMail.ValidationError);
+    });
+
+    test("search (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/inboxes/inbox_id/credentials/search")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.inboxes.credentials.search("inbox_id", {
+                q: "q",
+            });
+        }).rejects.toThrow(AgentMail.CredentialForbiddenError);
+    });
+
+    test("search (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/inboxes/inbox_id/credentials/search")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.inboxes.credentials.search("inbox_id", {
+                q: "q",
+            });
+        }).rejects.toThrow(AgentMail.NotFoundError);
+    });
+
     test("create (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new AgentMailClient({
