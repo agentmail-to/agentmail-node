@@ -6,6 +6,5 @@ export interface ListDomainsResponse {
     count: AgentMail.Count;
     limit?: AgentMail.Limit;
     nextPageToken?: AgentMail.PageToken;
-    /** Ordered by `created_at` descending. */
     domains: AgentMail.DomainItem[];
 }

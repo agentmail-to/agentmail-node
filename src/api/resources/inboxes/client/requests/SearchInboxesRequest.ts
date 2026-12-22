@@ -9,7 +9,7 @@ import type * as AgentMail from "../../../../index.js";
  *     }
  */
 export interface SearchInboxesRequest {
-    /** Address or display name to search for. Matches word prefixes. Must be 2 to 256 characters. */
+    /** Address, display name or client ID to search for. Must be 2 to 256 characters. */
     q: string;
     limit?: AgentMail.Limit;
     pageToken?: AgentMail.PageToken;

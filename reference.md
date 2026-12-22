@@ -78,10 +78,9 @@ await client.inboxes.list();
 <dl>
 <dd>
 
-Searches inboxes in the organization by address or display name, ranked
-by relevance. Each word in the query matches the start of a word in the
-address or display name, so `sup` matches `support@example.com` but
-`port` does not. An exact address match always ranks first. `limit`
+Searches inboxes in the organization by address, display name or client ID.
+Address and display name match word prefixes. Client IDs match any
+substring, ignoring case. Exact addresses rank first. `limit`
 cannot exceed 100. A page can be empty and still carry a
 `next_page_token`; keep paging until the token is absent.
 </dd>
@@ -539,6 +538,57 @@ await client.pods.list();
 <dd>
 
 **request:** `AgentMail.pods.ListPodsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PodsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pods.<a href="/src/api/resources/pods/client/Client.ts">search</a>({ ...params }) -> AgentMail.ListPodsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.search({
+    q: "q"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.pods.SearchPodsRequest` 
     
 </dd>
 </dl>
@@ -3513,6 +3563,57 @@ await client.domains.list();
 <dd>
 
 **request:** `AgentMail.ListDomainsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DomainsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.domains.<a href="/src/api/resources/domains/client/Client.ts">search</a>({ ...params }) -> AgentMail.ListDomainsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.domains.search({
+    q: "q"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.SearchDomainsRequest` 
     
 </dd>
 </dl>
@@ -14058,6 +14159,65 @@ await client.pods.domains.list("pod_id");
 </dl>
 </details>
 
+<details><summary><code>client.pods.domains.<a href="/src/api/resources/pods/resources/domains/client/Client.ts">search</a>(pod_id, { ...params }) -> AgentMail.ListDomainsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.domains.search("pod_id", {
+    q: "q"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.pods.SearchDomainsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DomainsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.pods.domains.<a href="/src/api/resources/pods/resources/domains/client/Client.ts">get</a>(pod_id, domain_id) -> AgentMail.Domain</code></summary>
 <dl>
 <dd>
@@ -15051,10 +15211,9 @@ await client.pods.inboxes.list("pod_id");
 <dl>
 <dd>
 
-Searches inboxes in the pod by address or display name, ranked by
-relevance. Each word in the query matches the start of a word in the
-address or display name, so `sup` matches `support@example.com` but
-`port` does not. An exact address match always ranks first. `limit`
+Searches inboxes in the pod by address, display name or client ID.
+Address and display name match word prefixes. Client IDs match any
+substring, ignoring case. Exact addresses rank first. `limit`
 cannot exceed 100. A page can be empty and still carry a
 `next_page_token`; keep paging until the token is absent.
 </dd>

@@ -81,6 +81,103 @@ describe("DomainsClient", () => {
         });
     });
 
+    test("search (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            count: 1,
+            limit: 1,
+            next_page_token: "next_page_token",
+            domains: [
+                {
+                    pod_id: "pod_id",
+                    domain_id: "domain_id",
+                    domain: "domain",
+                    feedback_enabled: true,
+                    inbound_enabled: true,
+                    subdomains_enabled: true,
+                    tracking_enabled: true,
+                    client_id: "client_id",
+                    updated_at: "2024-01-15T09:30:00Z",
+                    created_at: "2024-01-15T09:30:00Z",
+                },
+                {
+                    pod_id: "pod_id",
+                    domain_id: "domain_id",
+                    domain: "domain",
+                    feedback_enabled: true,
+                    inbound_enabled: true,
+                    subdomains_enabled: true,
+                    tracking_enabled: true,
+                    client_id: "client_id",
+                    updated_at: "2024-01-15T09:30:00Z",
+                    created_at: "2024-01-15T09:30:00Z",
+                },
+            ],
+        };
+
+        server.mockEndpoint().get("/v0/domains/search").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
+
+        const response = await client.domains.search({
+            q: "q",
+        });
+        expect(response).toEqual({
+            count: 1,
+            limit: 1,
+            nextPageToken: "next_page_token",
+            domains: [
+                {
+                    podId: "pod_id",
+                    domainId: "domain_id",
+                    domain: "domain",
+                    feedbackEnabled: true,
+                    inboundEnabled: true,
+                    subdomainsEnabled: true,
+                    trackingEnabled: true,
+                    clientId: "client_id",
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
+                {
+                    podId: "pod_id",
+                    domainId: "domain_id",
+                    domain: "domain",
+                    feedbackEnabled: true,
+                    inboundEnabled: true,
+                    subdomainsEnabled: true,
+                    trackingEnabled: true,
+                    clientId: "client_id",
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
+            ],
+        });
+    });
+
+    test("search (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", errors: { key: "value" } };
+
+        server.mockEndpoint().get("/v0/domains/search").respondWith().statusCode(400).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.domains.search({
+                q: "q",
+            });
+        }).rejects.toThrow(AgentMail.ValidationError);
+    });
+
     test("get (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new AgentMailClient({

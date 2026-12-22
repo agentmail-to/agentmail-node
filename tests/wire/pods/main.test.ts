@@ -61,6 +61,83 @@ describe("PodsClient", () => {
         });
     });
 
+    test("search (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            count: 1,
+            limit: 1,
+            next_page_token: "next_page_token",
+            pods: [
+                {
+                    pod_id: "pod_id",
+                    name: "name",
+                    updated_at: "2024-01-15T09:30:00Z",
+                    created_at: "2024-01-15T09:30:00Z",
+                    client_id: "client_id",
+                },
+                {
+                    pod_id: "pod_id",
+                    name: "name",
+                    updated_at: "2024-01-15T09:30:00Z",
+                    created_at: "2024-01-15T09:30:00Z",
+                    client_id: "client_id",
+                },
+            ],
+        };
+
+        server.mockEndpoint().get("/v0/pods/search").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
+
+        const response = await client.pods.search({
+            q: "q",
+        });
+        expect(response).toEqual({
+            count: 1,
+            limit: 1,
+            nextPageToken: "next_page_token",
+            pods: [
+                {
+                    podId: "pod_id",
+                    name: "name",
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    clientId: "client_id",
+                },
+                {
+                    podId: "pod_id",
+                    name: "name",
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    clientId: "client_id",
+                },
+            ],
+        });
+    });
+
+    test("search (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", errors: { key: "value" } };
+
+        server.mockEndpoint().get("/v0/pods/search").respondWith().statusCode(400).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.pods.search({
+                q: "q",
+            });
+        }).rejects.toThrow(AgentMail.ValidationError);
+    });
+
     test("get (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new AgentMailClient({

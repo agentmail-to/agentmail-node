@@ -193,10 +193,9 @@ export class InboxesClient {
     }
 
     /**
-     * Searches inboxes in the organization by address or display name, ranked
-     * by relevance. Each word in the query matches the start of a word in the
-     * address or display name, so `sup` matches `support@example.com` but
-     * `port` does not. An exact address match always ranks first. `limit`
+     * Searches inboxes in the organization by address, display name or client ID.
+     * Address and display name match word prefixes. Client IDs match any
+     * substring, ignoring case. Exact addresses rank first. `limit`
      * cannot exceed 100. A page can be empty and still carry a
      * `next_page_token`; keep paging until the token is absent.
      *

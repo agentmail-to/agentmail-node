@@ -4,6 +4,7 @@ import type * as AgentMail from "../../../index.js";
 
 export interface CreateDomainRequest {
     domain: AgentMail.DomainName;
+    clientId?: AgentMail.ClientId;
     /**
      * Allow registration when the domain already has Google Workspace MX records.
      * Defaults to false; registration otherwise returns 422 when a conflicting

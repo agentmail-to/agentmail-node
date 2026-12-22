@@ -6,6 +6,5 @@ export interface ListPodsResponse {
     count: AgentMail.Count;
     limit?: AgentMail.Limit;
     nextPageToken?: AgentMail.PageToken;
-    /** Ordered by `created_at` descending. */
     pods: AgentMail.pods.Pod[];
 }

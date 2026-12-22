@@ -3,6 +3,7 @@
 import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
+import { ClientId } from "./ClientId.js";
 import { DomainName } from "./DomainName.js";
 import { FeedbackEnabled } from "./FeedbackEnabled.js";
 import { InboundEnabled } from "./InboundEnabled.js";
@@ -14,6 +15,7 @@ export const CreateDomainRequest: core.serialization.ObjectSchema<
     AgentMail.CreateDomainRequest
 > = core.serialization.object({
     domain: DomainName,
+    clientId: core.serialization.property("client_id", ClientId.optional()),
     allowConflictingProvider: core.serialization.property(
         "allow_conflicting_provider",
         core.serialization.boolean().optional(),
@@ -27,6 +29,7 @@ export const CreateDomainRequest: core.serialization.ObjectSchema<
 export declare namespace CreateDomainRequest {
     export interface Raw {
         domain: DomainName.Raw;
+        client_id?: ClientId.Raw | null;
         allow_conflicting_provider?: boolean | null;
         feedback_enabled?: FeedbackEnabled.Raw | null;
         inbound_enabled?: InboundEnabled.Raw | null;
