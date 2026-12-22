@@ -157,7 +157,7 @@ export class CredentialsClient {
      * @example
      *     await client.pods.credentials.create("pod_id", {
      *         type: "password",
-     *         origin: "origin",
+     *         origins: ["origins", "origins"],
      *         user: {
      *             name: "name"
      *         }

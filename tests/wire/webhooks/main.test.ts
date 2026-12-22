@@ -20,6 +20,7 @@ describe("WebhooksClient", () => {
             webhooks: [
                 {
                     webhook_id: "webhook_id",
+                    description: "description",
                     url: "url",
                     event_types: ["message.received", "message.received"],
                     pod_ids: ["pod_ids", "pod_ids"],
@@ -33,6 +34,7 @@ describe("WebhooksClient", () => {
                 },
                 {
                     webhook_id: "webhook_id",
+                    description: "description",
                     url: "url",
                     event_types: ["message.received", "message.received"],
                     pod_ids: ["pod_ids", "pod_ids"],
@@ -57,6 +59,7 @@ describe("WebhooksClient", () => {
             webhooks: [
                 {
                     webhookId: "webhook_id",
+                    description: "description",
                     url: "url",
                     eventTypes: ["message.received", "message.received"],
                     podIds: ["pod_ids", "pod_ids"],
@@ -70,6 +73,7 @@ describe("WebhooksClient", () => {
                 },
                 {
                     webhookId: "webhook_id",
+                    description: "description",
                     url: "url",
                     eventTypes: ["message.received", "message.received"],
                     podIds: ["pod_ids", "pod_ids"],
@@ -96,6 +100,7 @@ describe("WebhooksClient", () => {
         const rawResponseBody = {
             secret: "secret",
             webhook_id: "webhook_id",
+            description: "description",
             url: "url",
             event_types: ["message.received", "message.received"],
             pod_ids: ["pod_ids", "pod_ids"],
@@ -120,6 +125,7 @@ describe("WebhooksClient", () => {
         expect(response).toEqual({
             secret: "secret",
             webhookId: "webhook_id",
+            description: "description",
             url: "url",
             eventTypes: ["message.received", "message.received"],
             podIds: ["pod_ids", "pod_ids"],
@@ -214,6 +220,7 @@ describe("WebhooksClient", () => {
         const rawResponseBody = {
             secret: "secret",
             webhook_id: "webhook_id",
+            description: "description",
             url: "url",
             event_types: ["message.received", "message.received"],
             pod_ids: ["pod_ids", "pod_ids"],
@@ -242,6 +249,7 @@ describe("WebhooksClient", () => {
         expect(response).toEqual({
             secret: "secret",
             webhookId: "webhook_id",
+            description: "description",
             url: "url",
             eventTypes: ["message.received", "message.received"],
             podIds: ["pod_ids", "pod_ids"],
@@ -293,6 +301,7 @@ describe("WebhooksClient", () => {
         const rawResponseBody = {
             secret: "secret",
             webhook_id: "webhook_id",
+            description: "description",
             url: "url",
             event_types: ["message.received", "message.received"],
             pod_ids: ["pod_ids", "pod_ids"],
@@ -318,6 +327,7 @@ describe("WebhooksClient", () => {
         expect(response).toEqual({
             secret: "secret",
             webhookId: "webhook_id",
+            description: "description",
             url: "url",
             eventTypes: ["message.received", "message.received"],
             podIds: ["pod_ids", "pod_ids"],
@@ -446,6 +456,129 @@ describe("WebhooksClient", () => {
         await expect(async () => {
             return await client.webhooks.updateHeaders("webhook_id", {});
         }).rejects.toThrow(AgentMail.ValidationError);
+    });
+
+    test("rotateSecret (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            secret: "secret",
+            webhook_id: "webhook_id",
+            description: "description",
+            url: "url",
+            event_types: ["message.received", "message.received"],
+            pod_ids: ["pod_ids", "pod_ids"],
+            inbox_ids: ["inbox_ids", "inbox_ids"],
+            pod_id: "pod_id",
+            inbox_id: "inbox_id",
+            enabled: true,
+            updated_at: "2024-01-15T09:30:00Z",
+            created_at: "2024-01-15T09:30:00Z",
+            client_id: "client_id",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/v0/webhooks/webhook_id/rotate-secret")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.webhooks.rotateSecret("webhook_id");
+        expect(response).toEqual({
+            secret: "secret",
+            webhookId: "webhook_id",
+            description: "description",
+            url: "url",
+            eventTypes: ["message.received", "message.received"],
+            podIds: ["pod_ids", "pod_ids"],
+            inboxIds: ["inbox_ids", "inbox_ids"],
+            podId: "pod_id",
+            inboxId: "inbox_id",
+            enabled: true,
+            updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            createdAt: new Date("2024-01-15T09:30:00.000Z"),
+            clientId: "client_id",
+        });
+    });
+
+    test("rotateSecret (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { name: "name", errors: { key: "value" } };
+
+        server
+            .mockEndpoint()
+            .post("/v0/webhooks/webhook_id/rotate-secret")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.webhooks.rotateSecret("webhook_id");
+        }).rejects.toThrow(AgentMail.ValidationError);
+    });
+
+    test("rotateSecret (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/webhooks/webhook_id/rotate-secret")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.webhooks.rotateSecret("webhook_id");
+        }).rejects.toThrow(AgentMail.NotFoundError);
+    });
+
+    test("rotateSecret (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/webhooks/webhook_id/rotate-secret")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.webhooks.rotateSecret("webhook_id");
+        }).rejects.toThrow(AgentMail.ConflictError);
     });
 
     test("delete (1)", async () => {

@@ -14,6 +14,7 @@ export const Identity: core.serialization.ObjectSchema<serializers.Identity.Raw,
         podId: core.serialization.property("pod_id", core.serialization.string().optional()),
         inboxId: core.serialization.property("inbox_id", core.serialization.string().optional()),
         apiKeyId: core.serialization.property("api_key_id", core.serialization.string().optional()),
+        permissions: core.serialization.list(core.serialization.string()),
     });
 
 export declare namespace Identity {
@@ -24,5 +25,6 @@ export declare namespace Identity {
         pod_id?: string | null;
         inbox_id?: string | null;
         api_key_id?: string | null;
+        permissions: string[];
     }
 }

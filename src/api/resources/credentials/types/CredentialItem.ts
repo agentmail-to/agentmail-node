@@ -10,7 +10,7 @@ export interface CredentialItem {
     key?: AgentMail.CredentialKey;
     type: AgentMail.CredentialType;
     name?: AgentMail.CredentialName;
-    origin?: AgentMail.CredentialOrigin;
+    origins: AgentMail.CredentialOrigin[];
     user?: AgentMail.CredentialUser;
     rp?: AgentMail.CredentialRp;
     totp?: AgentMail.TotpSettings;

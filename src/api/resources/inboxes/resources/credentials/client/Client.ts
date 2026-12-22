@@ -162,7 +162,7 @@ export class CredentialsClient {
      * @example
      *     await client.inboxes.credentials.create("inbox_id", {
      *         type: "password",
-     *         origin: "origin",
+     *         origins: ["origins", "origins"],
      *         user: {
      *             name: "name"
      *         }

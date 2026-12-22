@@ -8,6 +8,7 @@ import { InboxIds } from "../../events/types/InboxIds.js";
 import { PodIds } from "../../events/types/PodIds.js";
 import { ClientId } from "./ClientId.js";
 import { Url } from "./Url.js";
+import { WebhookDescription } from "./WebhookDescription.js";
 import { WebhookId } from "./WebhookId.js";
 
 export const WebhookItem: core.serialization.ObjectSchema<
@@ -15,6 +16,7 @@ export const WebhookItem: core.serialization.ObjectSchema<
     AgentMail.webhooks.WebhookItem
 > = core.serialization.object({
     webhookId: core.serialization.property("webhook_id", WebhookId),
+    description: WebhookDescription.optional(),
     url: Url,
     eventTypes: core.serialization.property("event_types", EventTypes.optional()),
     podIds: core.serialization.property("pod_ids", PodIds.optional()),
@@ -30,6 +32,7 @@ export const WebhookItem: core.serialization.ObjectSchema<
 export declare namespace WebhookItem {
     export interface Raw {
         webhook_id: WebhookId.Raw;
+        description?: WebhookDescription.Raw | null;
         url: Url.Raw;
         event_types?: EventTypes.Raw | null;
         pod_ids?: PodIds.Raw | null;

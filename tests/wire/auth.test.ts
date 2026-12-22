@@ -19,6 +19,7 @@ describe("AuthClient", () => {
             pod_id: "pod_id",
             inbox_id: "inbox_id",
             api_key_id: "api_key_id",
+            permissions: ["permissions", "permissions"],
         };
 
         server.mockEndpoint().get("/v0/auth/me").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
@@ -31,6 +32,7 @@ describe("AuthClient", () => {
             podId: "pod_id",
             inboxId: "inbox_id",
             apiKeyId: "api_key_id",
+            permissions: ["permissions", "permissions"],
         });
     });
 });

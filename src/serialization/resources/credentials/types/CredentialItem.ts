@@ -24,7 +24,7 @@ export const CredentialItem: core.serialization.ObjectSchema<serializers.Credent
         key: CredentialKey.optional(),
         type: CredentialType,
         name: CredentialName.optional(),
-        origin: CredentialOrigin.optional(),
+        origins: core.serialization.list(CredentialOrigin),
         user: CredentialUser.optional(),
         rp: CredentialRp.optional(),
         totp: TotpSettings.optional(),
@@ -43,7 +43,7 @@ export declare namespace CredentialItem {
         key?: CredentialKey.Raw | null;
         type: CredentialType.Raw;
         name?: CredentialName.Raw | null;
-        origin?: CredentialOrigin.Raw | null;
+        origins: CredentialOrigin.Raw[];
         user?: CredentialUser.Raw | null;
         rp?: CredentialRp.Raw | null;
         totp?: TotpSettings.Raw | null;

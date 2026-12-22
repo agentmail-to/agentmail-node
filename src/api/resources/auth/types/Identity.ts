@@ -3,7 +3,7 @@
 import type * as AgentMail from "../../../index.js";
 
 /**
- * Identity and scope of the authenticated credential.
+ * Identity, scope, and effective permissions of the authenticated credential.
  */
 export interface Identity {
     scopeType: AgentMail.ScopeType;
@@ -19,4 +19,6 @@ export interface Identity {
     inboxId?: string;
     /** ID of the API key used to authenticate. Absent for JWT and proxy credentials. */
     apiKeyId?: string;
+    /** Granted API permission names after scope and policy restrictions apply. An empty list means no API permissions are granted. */
+    permissions: string[];
 }

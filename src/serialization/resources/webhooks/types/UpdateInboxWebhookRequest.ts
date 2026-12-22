@@ -4,17 +4,23 @@ import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 import { UpdateWebhookEventTypes } from "./UpdateWebhookEventTypes.js";
+import { Url } from "./Url.js";
+import { WebhookDescription } from "./WebhookDescription.js";
 
 export const UpdateInboxWebhookRequest: core.serialization.ObjectSchema<
     serializers.webhooks.UpdateInboxWebhookRequest.Raw,
     AgentMail.webhooks.UpdateInboxWebhookRequest
 > = core.serialization.object({
+    url: Url.optional(),
+    description: WebhookDescription.optionalNullable(),
     eventTypes: core.serialization.property("event_types", UpdateWebhookEventTypes.optional()),
     enabled: core.serialization.boolean().optional(),
 });
 
 export declare namespace UpdateInboxWebhookRequest {
     export interface Raw {
+        url?: Url.Raw | null;
+        description?: (WebhookDescription.Raw | null | undefined) | null;
         event_types?: UpdateWebhookEventTypes.Raw | null;
         enabled?: boolean | null;
     }

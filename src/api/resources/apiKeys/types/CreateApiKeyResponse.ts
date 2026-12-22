@@ -4,6 +4,7 @@ import type * as AgentMail from "../../../index.js";
 
 export interface CreateApiKeyResponse {
     apiKeyId: AgentMail.ApiKeyId;
+    clientId?: AgentMail.ApiKeyClientId;
     /** API key. */
     apiKey: string;
     prefix: AgentMail.Prefix;

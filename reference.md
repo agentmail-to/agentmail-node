@@ -1171,6 +1171,78 @@ await client.webhooks.updateHeaders("webhook_id", {});
 </dl>
 </details>
 
+<details><summary><code>client.webhooks.<a href="/src/api/resources/webhooks/client/Client.ts">rotateSecret</a>(webhook_id, { ...params }) -> AgentMail.Webhook</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replace the webhook's signing secret and return the webhook with the new one. The previous secret
+also signs deliveries for `grace_period_seconds` (24 hours by default).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.webhooks.rotateSecret("webhook_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**webhook_id:** `AgentMail.WebhookId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.webhooks.RotateWebhookSecretRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `WebhooksClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.webhooks.<a href="/src/api/resources/webhooks/client/Client.ts">delete</a>(webhook_id) -> void</code></summary>
 <dl>
 <dd>
@@ -1835,7 +1907,9 @@ await client.apiKeys.get("api_key_id");
 <dd>
 
 Creates a bearer key, or registers a public key when the body carries
-`public_key`. The route selects the scope. Bearer secrets are returned once.
+`public_key`. The route selects the scope. Bearer secrets are returned once,
+so a bearer create with a `client_id` already in use returns `409` instead
+of the existing key.
 
 **CLI:**
 ```bash
@@ -2463,7 +2537,7 @@ await client.auditLogs.list();
 <dl>
 <dd>
 
-Returns the identity and scope of the authenticated credential. Useful when a client holds a pod-scoped or inbox-scoped API key and needs to discover the parent organization, pod, or inbox without prior knowledge.
+Returns the identity, scope, and effective permissions of the authenticated credential. Use it to discover which organization, pod, or inbox the credential belongs to and what it can do.
 
 **CLI:**
 ```bash
@@ -2832,7 +2906,7 @@ await client.credentials.get("credential_id");
 ```typescript
 await client.credentials.create({
     type: "password",
-    origin: "origin",
+    origins: ["origins", "origins"],
     user: {
         name: "name"
     }
@@ -6126,7 +6200,7 @@ await client.inboxes.credentials.list("inbox_id");
 ```typescript
 await client.inboxes.credentials.create("inbox_id", {
     type: "password",
-    origin: "origin",
+    origins: ["origins", "origins"],
     user: {
         name: "name"
     }
@@ -10989,6 +11063,86 @@ await client.inboxes.webhooks.updateHeaders("inbox_id", "webhook_id", {});
 </dl>
 </details>
 
+<details><summary><code>client.inboxes.webhooks.<a href="/src/api/resources/inboxes/resources/webhooks/client/Client.ts">rotateSecret</a>(inbox_id, webhook_id, { ...params }) -> AgentMail.Webhook</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replace the inbox-scoped webhook's signing secret and return the webhook with the new one.
+The previous secret also signs deliveries for `grace_period_seconds` (24 hours by default).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.webhooks.rotateSecret("inbox_id", "webhook_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**webhook_id:** `AgentMail.WebhookId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.inboxes.InboxRotateWebhookSecretRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `WebhooksClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.inboxes.webhooks.<a href="/src/api/resources/inboxes/resources/webhooks/client/Client.ts">delete</a>(inbox_id, webhook_id) -> void</code></summary>
 <dl>
 <dd>
@@ -13023,7 +13177,7 @@ await client.pods.credentials.list("pod_id");
 ```typescript
 await client.pods.credentials.create("pod_id", {
     type: "password",
-    origin: "origin",
+    origins: ["origins", "origins"],
     user: {
         name: "name"
     }
@@ -16852,6 +17006,86 @@ await client.pods.webhooks.updateHeaders("pod_id", "webhook_id", {});
 <dd>
 
 **request:** `AgentMail.UpdateWebhookHeadersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `WebhooksClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pods.webhooks.<a href="/src/api/resources/pods/resources/webhooks/client/Client.ts">rotateSecret</a>(pod_id, webhook_id, { ...params }) -> AgentMail.Webhook</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replace the pod-scoped webhook's signing secret and return the webhook with the new one.
+The previous secret also signs deliveries for `grace_period_seconds` (24 hours by default).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.webhooks.rotateSecret("pod_id", "webhook_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**webhook_id:** `AgentMail.WebhookId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.pods.PodRotateWebhookSecretRequest` 
     
 </dd>
 </dl>

@@ -3,6 +3,9 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface UpdateCredentialRequest {
+    origins?: AgentMail.CredentialOrigin[];
+    addOrigins?: AgentMail.CredentialOrigin[];
+    removeOrigins?: AgentMail.CredentialOrigin[];
     name?: AgentMail.CredentialName | null;
     user?: AgentMail.UpdateCredentialUser;
     rp?: AgentMail.UpdateCredentialRp;

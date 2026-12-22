@@ -8,6 +8,7 @@ import type * as AgentMail from "../../../index.js";
 export interface BearerApiKey {
     type: "bearer";
     apiKeyId: AgentMail.ApiKeyId;
+    clientId?: AgentMail.ApiKeyClientId;
     prefix: AgentMail.Prefix;
     name: AgentMail.Name;
     podId?: AgentMail.PodScopeId;

@@ -20,6 +20,7 @@ describe("ApiKeysClient", () => {
                 {
                     type: "bearer",
                     api_key_id: "api_key_id",
+                    client_id: "client_id",
                     prefix: "prefix",
                     name: "name",
                     pod_id: "pod_id",
@@ -96,6 +97,7 @@ describe("ApiKeysClient", () => {
                 {
                     type: "bearer",
                     api_key_id: "api_key_id",
+                    client_id: "client_id",
                     prefix: "prefix",
                     name: "name",
                     pod_id: "pod_id",
@@ -182,6 +184,7 @@ describe("ApiKeysClient", () => {
                 {
                     type: "bearer",
                     apiKeyId: "api_key_id",
+                    clientId: "client_id",
                     prefix: "prefix",
                     name: "name",
                     podId: "pod_id",
@@ -258,6 +261,7 @@ describe("ApiKeysClient", () => {
                 {
                     type: "bearer",
                     apiKeyId: "api_key_id",
+                    clientId: "client_id",
                     prefix: "prefix",
                     name: "name",
                     podId: "pod_id",
@@ -346,6 +350,7 @@ describe("ApiKeysClient", () => {
         const rawResponseBody = {
             type: "bearer",
             api_key_id: "api_key_id",
+            client_id: "client_id",
             prefix: "prefix",
             name: "name",
             pod_id: "pod_id",
@@ -432,6 +437,7 @@ describe("ApiKeysClient", () => {
         expect(response).toEqual({
             type: "bearer",
             apiKeyId: "api_key_id",
+            clientId: "client_id",
             prefix: "prefix",
             name: "name",
             podId: "pod_id",
@@ -540,6 +546,7 @@ describe("ApiKeysClient", () => {
         const rawRequestBody = {};
         const rawResponseBody = {
             api_key_id: "api_key_id",
+            client_id: "client_id",
             api_key: "api_key",
             prefix: "prefix",
             name: "name",
@@ -625,6 +632,7 @@ describe("ApiKeysClient", () => {
         const response = await client.apiKeys.create({});
         expect(response).toEqual({
             apiKeyId: "api_key_id",
+            clientId: "client_id",
             apiKey: "api_key",
             prefix: "prefix",
             name: "name",
@@ -758,6 +766,7 @@ describe("ApiKeysClient", () => {
         const rawResponseBody = {
             type: "bearer",
             api_key_id: "api_key_id",
+            client_id: "client_id",
             prefix: "prefix",
             name: "name",
             pod_id: "pod_id",
@@ -845,6 +854,7 @@ describe("ApiKeysClient", () => {
         expect(response).toEqual({
             type: "bearer",
             apiKeyId: "api_key_id",
+            clientId: "client_id",
             prefix: "prefix",
             name: "name",
             podId: "pod_id",

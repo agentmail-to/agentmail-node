@@ -4,6 +4,7 @@ import type * as AgentMail from "../../../index.js";
 
 export interface WebhookItem {
     webhookId: AgentMail.webhooks.WebhookId;
+    description?: AgentMail.webhooks.WebhookDescription;
     url: AgentMail.webhooks.Url;
     eventTypes?: AgentMail.EventTypes;
     podIds?: AgentMail.PodIds;

@@ -26,7 +26,7 @@ describe("CredentialsClient", () => {
                     key: "key",
                     type: "password",
                     name: "name",
-                    origin: "origin",
+                    origins: ["origins", "origins"],
                     user: { id: "id", name: "name", display_name: "display_name" },
                     rp: { id: "id", name: "name" },
                     totp: { algorithm: "SHA1", digits: 1, period: 1, issuer: "issuer" },
@@ -43,7 +43,7 @@ describe("CredentialsClient", () => {
                     key: "key",
                     type: "password",
                     name: "name",
-                    origin: "origin",
+                    origins: ["origins", "origins"],
                     user: { id: "id", name: "name", display_name: "display_name" },
                     rp: { id: "id", name: "name" },
                     totp: { algorithm: "SHA1", digits: 1, period: 1, issuer: "issuer" },
@@ -77,7 +77,7 @@ describe("CredentialsClient", () => {
                     key: "key",
                     type: "password",
                     name: "name",
-                    origin: "origin",
+                    origins: ["origins", "origins"],
                     user: {
                         id: "id",
                         name: "name",
@@ -110,7 +110,7 @@ describe("CredentialsClient", () => {
                     key: "key",
                     type: "password",
                     name: "name",
-                    origin: "origin",
+                    origins: ["origins", "origins"],
                     user: {
                         id: "id",
                         name: "name",
@@ -215,7 +215,7 @@ describe("CredentialsClient", () => {
             apiKey: "test",
             environment: { http: server.baseUrl, websockets: server.baseUrl },
         });
-        const rawRequestBody = { type: "password", origin: "origin", user: { name: "name" } };
+        const rawRequestBody = { type: "password", origins: ["origins", "origins"], user: { name: "name" } };
         const rawResponseBody = {
             public_key: { algorithm: "algorithm", jwk: { jwk: { key: "value" } }, webauthn_id: "webauthn_id" },
             version: 1,
@@ -227,7 +227,7 @@ describe("CredentialsClient", () => {
             key: "key",
             type: "password",
             name: "name",
-            origin: "origin",
+            origins: ["origins", "origins"],
             user: { id: "id", name: "name", display_name: "display_name" },
             rp: { id: "id", name: "name" },
             totp: { algorithm: "SHA1", digits: 1, period: 1, issuer: "issuer" },
@@ -248,7 +248,7 @@ describe("CredentialsClient", () => {
 
         const response = await client.pods.credentials.create("pod_id", {
             type: "password",
-            origin: "origin",
+            origins: ["origins", "origins"],
             user: {
                 name: "name",
             },
@@ -272,7 +272,7 @@ describe("CredentialsClient", () => {
             key: "key",
             type: "password",
             name: "name",
-            origin: "origin",
+            origins: ["origins", "origins"],
             user: {
                 id: "id",
                 name: "name",
@@ -306,7 +306,7 @@ describe("CredentialsClient", () => {
             apiKey: "test",
             environment: { http: server.baseUrl, websockets: server.baseUrl },
         });
-        const rawRequestBody = { type: "password", origin: "origin", user: { name: "name" } };
+        const rawRequestBody = { type: "password", origins: ["origins", "origins"], user: { name: "name" } };
         const rawResponseBody = { name: "name", errors: { key: "value" } };
 
         server
@@ -321,7 +321,7 @@ describe("CredentialsClient", () => {
         await expect(async () => {
             return await client.pods.credentials.create("pod_id", {
                 type: "password",
-                origin: "origin",
+                origins: ["origins", "origins"],
                 user: {
                     name: "name",
                 },
@@ -336,7 +336,7 @@ describe("CredentialsClient", () => {
             apiKey: "test",
             environment: { http: server.baseUrl, websockets: server.baseUrl },
         });
-        const rawRequestBody = { type: "password", origin: "origin", user: { name: "name" } };
+        const rawRequestBody = { type: "password", origins: ["origins", "origins"], user: { name: "name" } };
         const rawResponseBody = { name: "name", message: "message" };
 
         server
@@ -351,7 +351,7 @@ describe("CredentialsClient", () => {
         await expect(async () => {
             return await client.pods.credentials.create("pod_id", {
                 type: "password",
-                origin: "origin",
+                origins: ["origins", "origins"],
                 user: {
                     name: "name",
                 },
@@ -366,7 +366,7 @@ describe("CredentialsClient", () => {
             apiKey: "test",
             environment: { http: server.baseUrl, websockets: server.baseUrl },
         });
-        const rawRequestBody = { type: "password", origin: "origin", user: { name: "name" } };
+        const rawRequestBody = { type: "password", origins: ["origins", "origins"], user: { name: "name" } };
         const rawResponseBody = { name: "name", message: "message" };
 
         server
@@ -381,7 +381,7 @@ describe("CredentialsClient", () => {
         await expect(async () => {
             return await client.pods.credentials.create("pod_id", {
                 type: "password",
-                origin: "origin",
+                origins: ["origins", "origins"],
                 user: {
                     name: "name",
                 },
@@ -396,7 +396,7 @@ describe("CredentialsClient", () => {
             apiKey: "test",
             environment: { http: server.baseUrl, websockets: server.baseUrl },
         });
-        const rawRequestBody = { type: "password", origin: "origin", user: { name: "name" } };
+        const rawRequestBody = { type: "password", origins: ["origins", "origins"], user: { name: "name" } };
         const rawResponseBody = { name: "name", message: "message" };
 
         server
@@ -411,7 +411,7 @@ describe("CredentialsClient", () => {
         await expect(async () => {
             return await client.pods.credentials.create("pod_id", {
                 type: "password",
-                origin: "origin",
+                origins: ["origins", "origins"],
                 user: {
                     name: "name",
                 },
@@ -439,7 +439,7 @@ describe("CredentialsClient", () => {
                 key: "key",
                 type: "password",
                 name: "name",
-                origin: "origin",
+                origins: ["origins", "origins"],
                 user: { id: "id", name: "name", display_name: "display_name" },
                 rp: { id: "id", name: "name" },
                 totp: { algorithm: "SHA1", digits: 1, period: 1, issuer: "issuer" },
@@ -504,7 +504,7 @@ describe("CredentialsClient", () => {
                 key: "key",
                 type: "password",
                 name: "name",
-                origin: "origin",
+                origins: ["origins", "origins"],
                 user: {
                     id: "id",
                     name: "name",
@@ -880,7 +880,7 @@ describe("CredentialsClient", () => {
             key: "key",
             type: "password",
             name: "name",
-            origin: "origin",
+            origins: ["origins", "origins"],
             user: { id: "id", name: "name", display_name: "display_name" },
             rp: { id: "id", name: "name" },
             totp: { algorithm: "SHA1", digits: 1, period: 1, issuer: "issuer" },
@@ -918,7 +918,7 @@ describe("CredentialsClient", () => {
             key: "key",
             type: "password",
             name: "name",
-            origin: "origin",
+            origins: ["origins", "origins"],
             user: {
                 id: "id",
                 name: "name",
@@ -1010,7 +1010,7 @@ describe("CredentialsClient", () => {
             key: "key",
             type: "password",
             name: "name",
-            origin: "origin",
+            origins: ["origins", "origins"],
             user: { id: "id", name: "name", display_name: "display_name" },
             rp: { id: "id", name: "name" },
             totp: { algorithm: "SHA1", digits: 1, period: 1, issuer: "issuer" },
@@ -1049,7 +1049,7 @@ describe("CredentialsClient", () => {
             key: "key",
             type: "password",
             name: "name",
-            origin: "origin",
+            origins: ["origins", "origins"],
             user: {
                 id: "id",
                 name: "name",
@@ -1191,7 +1191,7 @@ describe("CredentialsClient", () => {
             key: "key",
             type: "password",
             name: "name",
-            origin: "origin",
+            origins: ["origins", "origins"],
             user: { id: "id", name: "name", display_name: "display_name" },
             rp: { id: "id", name: "name" },
             totp: { algorithm: "SHA1", digits: 1, period: 1, issuer: "issuer" },
@@ -1232,7 +1232,7 @@ describe("CredentialsClient", () => {
             key: "key",
             type: "password",
             name: "name",
-            origin: "origin",
+            origins: ["origins", "origins"],
             user: {
                 id: "id",
                 name: "name",

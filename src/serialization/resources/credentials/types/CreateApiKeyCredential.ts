@@ -15,7 +15,7 @@ export const CreateApiKeyCredential: core.serialization.ObjectSchema<
 > = core.serialization.object({
     name: CredentialName.optional(),
     key: CredentialKey.optional(),
-    origin: CredentialOrigin,
+    origins: core.serialization.list(CredentialOrigin),
     value: core.serialization.string(),
     auth: ApiKeyAuth,
     expiresAt: core.serialization.property("expires_at", CredentialExpiresAt.optional()),
@@ -25,7 +25,7 @@ export declare namespace CreateApiKeyCredential {
     export interface Raw {
         name?: CredentialName.Raw | null;
         key?: CredentialKey.Raw | null;
-        origin: CredentialOrigin.Raw;
+        origins: CredentialOrigin.Raw[];
         value: string;
         auth: ApiKeyAuth.Raw;
         expires_at?: CredentialExpiresAt.Raw | null;

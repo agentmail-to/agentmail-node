@@ -238,7 +238,7 @@ export class CredentialsClient {
      * @example
      *     await client.credentials.create({
      *         type: "password",
-     *         origin: "origin",
+     *         origins: ["origins", "origins"],
      *         user: {
      *             name: "name"
      *         }

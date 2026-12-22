@@ -3,10 +3,14 @@
 import type * as AgentMail from "../../../index.js";
 
 /**
- * Update an inbox-scoped webhook. It is fixed to its inbox, so only `event_types` and `enabled` can
- * change.
+ * Update an inbox-scoped webhook. It is fixed to its inbox, so only `url`, `description`,
+ * `event_types` and `enabled` can change.
  */
 export interface UpdateInboxWebhookRequest {
+    /** New URL to deliver events to. The webhook keeps its ID and signing secret. */
+    url?: AgentMail.webhooks.Url;
+    /** New description of the webhook. Send `null` to remove it. */
+    description?: AgentMail.webhooks.WebhookDescription | null;
     eventTypes?: AgentMail.webhooks.UpdateWebhookEventTypes;
     /**
      * Set to true to re-enable a webhook that was disabled after repeated failed deliveries, or false

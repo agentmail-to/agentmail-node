@@ -1,5 +1,6 @@
 export * from "./AcceptDisclosure.js";
 export * from "./ApiKey.js";
+export * from "./ApiKeyClientId.js";
 export * from "./ApiKeyCreator.js";
 export * from "./ApiKeyId.js";
 export * from "./ApiKeyMutableFields.js";

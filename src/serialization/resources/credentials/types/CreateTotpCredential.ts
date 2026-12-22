@@ -15,7 +15,7 @@ export const CreateTotpCredential: core.serialization.ObjectSchema<
 > = core.serialization.object({
     name: CredentialName.optional(),
     key: CredentialKey.optional(),
-    origin: CredentialOrigin,
+    origins: core.serialization.list(CredentialOrigin),
     seed: core.serialization.string().optional(),
     otpauthUri: core.serialization.property("otpauth_uri", core.serialization.string().optional()),
     totp: TotpSettings.optional(),
@@ -26,7 +26,7 @@ export declare namespace CreateTotpCredential {
     export interface Raw {
         name?: CredentialName.Raw | null;
         key?: CredentialKey.Raw | null;
-        origin: CredentialOrigin.Raw;
+        origins: CredentialOrigin.Raw[];
         seed?: string | null;
         otpauth_uri?: string | null;
         totp?: TotpSettings.Raw | null;

@@ -14,7 +14,7 @@ export const CreateSecretCredential: core.serialization.ObjectSchema<
 > = core.serialization.object({
     name: CredentialName.optional(),
     key: CredentialKey.optional(),
-    origin: CredentialOrigin.optional(),
+    origins: core.serialization.list(CredentialOrigin).optional(),
     value: core.serialization.string(),
     expiresAt: core.serialization.property("expires_at", CredentialExpiresAt.optional()),
 });
@@ -23,7 +23,7 @@ export declare namespace CreateSecretCredential {
     export interface Raw {
         name?: CredentialName.Raw | null;
         key?: CredentialKey.Raw | null;
-        origin?: CredentialOrigin.Raw | null;
+        origins?: CredentialOrigin.Raw[] | null;
         value: string;
         expires_at?: CredentialExpiresAt.Raw | null;
     }

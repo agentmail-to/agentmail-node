@@ -10,5 +10,6 @@ export interface CreateInboxWebhookRequest {
     url: AgentMail.webhooks.Url;
     eventTypes: AgentMail.webhooks.CreateWebhookEventTypes;
     clientId?: AgentMail.webhooks.ClientId;
+    description?: AgentMail.webhooks.WebhookDescription;
     headers?: AgentMail.webhooks.WebhookHeaders;
 }

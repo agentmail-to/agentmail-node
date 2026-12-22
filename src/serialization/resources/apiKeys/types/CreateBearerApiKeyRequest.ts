@@ -3,6 +3,7 @@
 import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
+import { ApiKeyClientId } from "./ApiKeyClientId.js";
 import { ApiKeyMutableFields } from "./ApiKeyMutableFields.js";
 import { ExpiresAt } from "./ExpiresAt.js";
 
@@ -11,12 +12,14 @@ export const CreateBearerApiKeyRequest: core.serialization.ObjectSchema<
     AgentMail.CreateBearerApiKeyRequest
 > = core.serialization
     .object({
+        clientId: core.serialization.property("client_id", ApiKeyClientId.optional()),
         expiresAt: core.serialization.property("expires_at", ExpiresAt.optional()),
     })
     .extend(ApiKeyMutableFields);
 
 export declare namespace CreateBearerApiKeyRequest {
     export interface Raw extends ApiKeyMutableFields.Raw {
+        client_id?: ApiKeyClientId.Raw | null;
         expires_at?: ExpiresAt.Raw | null;
     }
 }

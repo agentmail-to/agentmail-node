@@ -5,6 +5,7 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 import { CredentialExpiresAt } from "./CredentialExpiresAt.js";
 import { CredentialName } from "./CredentialName.js";
+import { CredentialOrigin } from "./CredentialOrigin.js";
 import { UpdateCredentialRp } from "./UpdateCredentialRp.js";
 import { UpdateCredentialTotp } from "./UpdateCredentialTotp.js";
 import { UpdateCredentialUser } from "./UpdateCredentialUser.js";
@@ -13,6 +14,9 @@ export const UpdateCredentialRequest: core.serialization.ObjectSchema<
     serializers.UpdateCredentialRequest.Raw,
     AgentMail.UpdateCredentialRequest
 > = core.serialization.object({
+    origins: core.serialization.list(CredentialOrigin).optional(),
+    addOrigins: core.serialization.property("add_origins", core.serialization.list(CredentialOrigin).optional()),
+    removeOrigins: core.serialization.property("remove_origins", core.serialization.list(CredentialOrigin).optional()),
     name: CredentialName.optionalNullable(),
     user: UpdateCredentialUser.optional(),
     rp: UpdateCredentialRp.optional(),
@@ -22,6 +26,9 @@ export const UpdateCredentialRequest: core.serialization.ObjectSchema<
 
 export declare namespace UpdateCredentialRequest {
     export interface Raw {
+        origins?: CredentialOrigin.Raw[] | null;
+        add_origins?: CredentialOrigin.Raw[] | null;
+        remove_origins?: CredentialOrigin.Raw[] | null;
         name?: (CredentialName.Raw | null | undefined) | null;
         user?: UpdateCredentialUser.Raw | null;
         rp?: UpdateCredentialRp.Raw | null;

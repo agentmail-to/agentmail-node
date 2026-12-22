@@ -15,7 +15,7 @@ export const CreatePasswordCredential: core.serialization.ObjectSchema<
 > = core.serialization.object({
     name: CredentialName.optional(),
     key: CredentialKey.optional(),
-    origin: CredentialOrigin,
+    origins: core.serialization.list(CredentialOrigin),
     user: PasswordUser,
     password: core.serialization.string().optional(),
     expiresAt: core.serialization.property("expires_at", CredentialExpiresAt.optional()),
@@ -25,7 +25,7 @@ export declare namespace CreatePasswordCredential {
     export interface Raw {
         name?: CredentialName.Raw | null;
         key?: CredentialKey.Raw | null;
-        origin: CredentialOrigin.Raw;
+        origins: CredentialOrigin.Raw[];
         user: PasswordUser.Raw;
         password?: string | null;
         expires_at?: CredentialExpiresAt.Raw | null;

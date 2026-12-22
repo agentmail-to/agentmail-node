@@ -3,6 +3,7 @@
 import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
+import { ApiKeyClientId } from "./ApiKeyClientId.js";
 import { ApiKeyId } from "./ApiKeyId.js";
 import { ApiKeyPermissions } from "./ApiKeyPermissions.js";
 import { CreatedAt } from "./CreatedAt.js";
@@ -17,6 +18,7 @@ export const CreateApiKeyResponse: core.serialization.ObjectSchema<
     AgentMail.CreateApiKeyResponse
 > = core.serialization.object({
     apiKeyId: core.serialization.property("api_key_id", ApiKeyId),
+    clientId: core.serialization.property("client_id", ApiKeyClientId.optional()),
     apiKey: core.serialization.property("api_key", core.serialization.string()),
     prefix: Prefix,
     name: Name,
@@ -30,6 +32,7 @@ export const CreateApiKeyResponse: core.serialization.ObjectSchema<
 export declare namespace CreateApiKeyResponse {
     export interface Raw {
         api_key_id: ApiKeyId.Raw;
+        client_id?: ApiKeyClientId.Raw | null;
         api_key: string;
         prefix: Prefix.Raw;
         name: Name.Raw;

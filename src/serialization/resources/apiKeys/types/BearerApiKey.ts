@@ -3,6 +3,7 @@
 import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
+import { ApiKeyClientId } from "./ApiKeyClientId.js";
 import { ApiKeyId } from "./ApiKeyId.js";
 import { ApiKeyPermissions } from "./ApiKeyPermissions.js";
 import { CreatedAt } from "./CreatedAt.js";
@@ -18,6 +19,7 @@ export const BearerApiKey: core.serialization.ObjectSchema<serializers.BearerApi
     core.serialization.object({
         type: core.serialization.stringLiteral("bearer"),
         apiKeyId: core.serialization.property("api_key_id", ApiKeyId),
+        clientId: core.serialization.property("client_id", ApiKeyClientId.optional()),
         prefix: Prefix,
         name: Name,
         podId: core.serialization.property("pod_id", PodScopeId.optional()),
@@ -33,6 +35,7 @@ export declare namespace BearerApiKey {
     export interface Raw {
         type: "bearer";
         api_key_id: ApiKeyId.Raw;
+        client_id?: ApiKeyClientId.Raw | null;
         prefix: Prefix.Raw;
         name: Name.Raw;
         pod_id?: PodScopeId.Raw | null;

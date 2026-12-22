@@ -10,5 +10,6 @@ import type * as AgentMail from "../../../index.js";
  * returns `403`.
  */
 export interface CreateBearerApiKeyRequest extends AgentMail.ApiKeyMutableFields {
+    clientId?: AgentMail.ApiKeyClientId;
     expiresAt?: AgentMail.ExpiresAt;
 }
