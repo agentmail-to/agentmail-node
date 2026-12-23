@@ -3,8 +3,11 @@
 import type * as AgentMail from "../../../index.js";
 
 /**
- * The bearer API key that created the credential. Provenance only; the credential outlives it.
+ * Identifies the creator of a signing key. A key created by an API key has
+ * `api_key_id`. A signing key created by a browser session without a parent API key has `browser_id`
+ * instead. Exactly one field is present.
  */
 export interface ApiKeyCreator {
-    apiKeyId: AgentMail.ApiKeyId;
+    apiKeyId?: AgentMail.ApiKeyId;
+    browserId?: string;
 }

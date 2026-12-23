@@ -7,11 +7,13 @@ import { ApiKeyId } from "./ApiKeyId.js";
 
 export const ApiKeyCreator: core.serialization.ObjectSchema<serializers.ApiKeyCreator.Raw, AgentMail.ApiKeyCreator> =
     core.serialization.object({
-        apiKeyId: core.serialization.property("api_key_id", ApiKeyId),
+        apiKeyId: core.serialization.property("api_key_id", ApiKeyId.optional()),
+        browserId: core.serialization.property("browser_id", core.serialization.string().optional()),
     });
 
 export declare namespace ApiKeyCreator {
     export interface Raw {
-        api_key_id: ApiKeyId.Raw;
+        api_key_id?: ApiKeyId.Raw | null;
+        browser_id?: string | null;
     }
 }
