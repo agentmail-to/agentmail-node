@@ -1,6 +1,6 @@
 {
     "name": "agentmail",
-    "version": "0.5.65",
+    "version": "0.5.66",
     "private": false,
     "repository": {
         "type": "git",
@@ -198,6 +198,17 @@
                 "default": "./dist/cjs/api/resources/inboxes/resources/accounts/exports.js"
             },
             "default": "./dist/cjs/api/resources/inboxes/resources/accounts/exports.js"
+        },
+        "./inboxes/aliases": {
+            "import": {
+                "types": "./dist/esm/api/resources/inboxes/resources/aliases/exports.d.mts",
+                "default": "./dist/esm/api/resources/inboxes/resources/aliases/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/inboxes/resources/aliases/exports.d.ts",
+                "default": "./dist/cjs/api/resources/inboxes/resources/aliases/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/inboxes/resources/aliases/exports.js"
         },
         "./inboxes/apiKeys": {
             "import": {

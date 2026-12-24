@@ -18,6 +18,7 @@ export const Inbox: core.serialization.ObjectSchema<serializers.inboxes.Inbox.Ra
         podId: core.serialization.property("pod_id", PodId),
         inboxId: core.serialization.property("inbox_id", InboxId),
         email: Email,
+        aliases: core.serialization.list(core.serialization.string()),
         displayName: core.serialization.property("display_name", DisplayName.optional()),
         clientId: core.serialization.property("client_id", ClientId.optional()),
         status: InboxStatus.optional(),
@@ -33,6 +34,7 @@ export declare namespace Inbox {
         pod_id: PodId.Raw;
         inbox_id: InboxId.Raw;
         email: Email.Raw;
+        aliases: string[];
         display_name?: DisplayName.Raw | null;
         client_id?: ClientId.Raw | null;
         status?: InboxStatus.Raw | null;

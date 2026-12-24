@@ -3,6 +3,13 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface UpdateInboxRequest {
+    /**
+     * New main address, on `agentmail.to` or on a verified domain of yours. The old one stays as an
+     * alias, and `inbox_id` does not change. To switch between addresses the inbox already has, send
+     * one of its aliases. Only an organization- or pod-scoped API key can change it; an inbox-scoped
+     * key gets `403`.
+     */
+    email?: AgentMail.inboxes.Email;
     displayName?: AgentMail.inboxes.DisplayName;
     /**
      * `deactivated` stops the inbox sending and receiving mail; `active`
@@ -23,8 +30,8 @@ export interface UpdateInboxRequest {
      * are added or overwritten; keys you omit are left unchanged. To remove a
      * single key, send it with a null value. To clear all metadata, send
      * `metadata` as null. Sending an empty object is rejected; use null to
-     * clear. Each update must include at least one of `display_name`,
-     * `status`, `deactivate_at`, `signature`, or `metadata`.
+     * clear. Each update must include at least one of `email`,
+     * `display_name`, `status`, `deactivate_at`, `signature`, or `metadata`.
      */
     metadata?: AgentMail.inboxes.UpdateMetadata | null;
 }

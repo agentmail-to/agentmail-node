@@ -1,5 +1,8 @@
 export * from "./accounts/client/requests/index.js";
 export * as accounts from "./accounts/index.js";
+export * from "./aliases/errors/index.js";
+export * as aliases from "./aliases/index.js";
+export * from "./aliases/types/index.js";
 export * from "./apiKeys/client/requests/index.js";
 export * as apiKeys from "./apiKeys/index.js";
 export * from "./browsers/client/requests/index.js";

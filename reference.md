@@ -287,6 +287,10 @@ agentmail inboxes update --inbox-id <inbox_id> --display-name "Updated Name"
 To deactivate an inbox, set `status` to `deactivated`; set it back to
 `active` to reactivate it. To deactivate it later, set `deactivate_at`.
 See [Deactivating an inbox](/inboxes#deactivating-an-inbox).
+
+To change the inbox's address, set `email`. An address that is already in use returns `403`
+with code `resource_taken` or `already_exists`. See
+[Changing the main address](/inboxes#changing-the-main-address).
 </dd>
 </dl>
 </dd>
@@ -4786,6 +4790,168 @@ await client.inboxes.accounts.get("inbox_id", "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ff
 <dd>
 
 **requestOptions:** `AccountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Inboxes Aliases
+<details><summary><code>client.inboxes.aliases.<a href="/src/api/resources/inboxes/resources/aliases/client/Client.ts">create</a>(inbox_id, { ...params }) -> AgentMail.Inbox</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds an address the inbox receives mail at, and returns the inbox. The inbox keeps sending from
+its main address, `email`. An inbox can have at most 5 aliases, and adding one on `agentmail.to`
+needs a paid plan. Adding an address the inbox already has changes nothing. Needs an
+organization- or pod-scoped API key with `inbox_update`. See
+[Addresses and aliases](/inboxes#addresses-and-aliases).
+
+**CLI:**
+```bash
+agentmail inboxes aliases create --inbox-id <inbox_id> --address sales@example.com
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.aliases.create("inbox_id", {
+    address: "address"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.CreateAliasRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AliasesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.inboxes.aliases.<a href="/src/api/resources/inboxes/resources/aliases/client/Client.ts">delete</a>(inbox_id, address) -> AgentMail.Inbox</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Removes an alias, and returns the inbox. Mail sent to the address no longer arrives. The main
+address and the address the inbox was created with cannot be removed. Removing an address the
+inbox does not have changes nothing. Needs an organization- or pod-scoped API key with
+`inbox_update`.
+
+**CLI:**
+```bash
+agentmail inboxes aliases delete --inbox-id <inbox_id> --address sales@example.com
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.aliases.delete("inbox_id", "address");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**address:** `string` — The alias to remove.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AliasesClient.RequestOptions` 
     
 </dd>
 </dl>

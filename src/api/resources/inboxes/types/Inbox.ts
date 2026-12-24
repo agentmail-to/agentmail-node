@@ -6,6 +6,11 @@ export interface Inbox {
     podId: AgentMail.pods.PodId;
     inboxId: AgentMail.inboxes.InboxId;
     email: AgentMail.inboxes.Email;
+    /**
+     * The inbox's other addresses. Mail to any of them arrives in the inbox. Empty when there are
+     * none.
+     */
+    aliases: string[];
     displayName?: AgentMail.inboxes.DisplayName;
     clientId?: AgentMail.inboxes.ClientId;
     /**

@@ -5,6 +5,7 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 import { DeactivateAt } from "./DeactivateAt.js";
 import { DisplayName } from "./DisplayName.js";
+import { Email } from "./Email.js";
 import { InboxSignature } from "./InboxSignature.js";
 import { InboxStatus } from "./InboxStatus.js";
 import { UpdateMetadata } from "./UpdateMetadata.js";
@@ -13,6 +14,7 @@ export const UpdateInboxRequest: core.serialization.ObjectSchema<
     serializers.inboxes.UpdateInboxRequest.Raw,
     AgentMail.inboxes.UpdateInboxRequest
 > = core.serialization.object({
+    email: Email.optional(),
     displayName: core.serialization.property("display_name", DisplayName.optional()),
     status: InboxStatus.optional(),
     deactivateAt: core.serialization.property("deactivate_at", DeactivateAt.optionalNullable()),
@@ -22,6 +24,7 @@ export const UpdateInboxRequest: core.serialization.ObjectSchema<
 
 export declare namespace UpdateInboxRequest {
     export interface Raw {
+        email?: Email.Raw | null;
         display_name?: DisplayName.Raw | null;
         status?: InboxStatus.Raw | null;
         deactivate_at?: (DeactivateAt.Raw | null | undefined) | null;

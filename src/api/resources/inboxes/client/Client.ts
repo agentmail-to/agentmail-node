@@ -10,6 +10,7 @@ import * as errors from "../../../../errors/index.js";
 import * as serializers from "../../../../serialization/index.js";
 import * as AgentMail from "../../../index.js";
 import { AccountsClient } from "../resources/accounts/client/Client.js";
+import { AliasesClient } from "../resources/aliases/client/Client.js";
 import { ApiKeysClient } from "../resources/apiKeys/client/Client.js";
 import { BrowsersClient } from "../resources/browsers/client/Client.js";
 import { CalendarClient } from "../resources/calendar/client/Client.js";
@@ -44,6 +45,7 @@ export class InboxesClient {
     protected _smartLabels: SmartLabelsClient | undefined;
     protected _metrics: MetricsClient | undefined;
     protected _events: EventsClient | undefined;
+    protected _aliases: AliasesClient | undefined;
     protected _apiKeys: ApiKeysClient | undefined;
     protected _accounts: AccountsClient | undefined;
     protected _calendar: CalendarClient | undefined;
@@ -95,6 +97,10 @@ export class InboxesClient {
 
     public get events(): EventsClient {
         return (this._events ??= new EventsClient(this._options));
+    }
+
+    public get aliases(): AliasesClient {
+        return (this._aliases ??= new AliasesClient(this._options));
     }
 
     public get apiKeys(): ApiKeysClient {
@@ -487,6 +493,10 @@ export class InboxesClient {
      * To deactivate an inbox, set `status` to `deactivated`; set it back to
      * `active` to reactivate it. To deactivate it later, set `deactivate_at`.
      * See [Deactivating an inbox](/inboxes#deactivating-an-inbox).
+     *
+     * To change the inbox's address, set `email`. An address that is already in use returns `403`
+     * with code `resource_taken` or `already_exists`. See
+     * [Changing the main address](/inboxes#changing-the-main-address).
      *
      * @param {AgentMail.inboxes.InboxId} inbox_id
      * @param {AgentMail.inboxes.UpdateInboxRequest} request
