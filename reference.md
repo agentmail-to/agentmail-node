@@ -1580,6 +1580,72 @@ await client.accounts.update("d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32", {});
 </dl>
 </details>
 
+## Addresses
+<details><summary><code>client.addresses.<a href="/src/api/resources/addresses/client/Client.ts">checkAvailability</a>({ ...params }) -> AgentMail.AddressAvailability</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Check whether you can claim an address for a new inbox. Requires `inbox_create`. An unavailable address returns HTTP 200 with `available: false` and up to three suggested usernames. This check does not reserve an address or check inbox limits. Another request can claim the address before you create the inbox.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.addresses.checkAvailability({
+    username: "username"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.CheckAddressAvailabilityRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AddressesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Agent
 <details><summary><code>client.agent.<a href="/src/api/resources/agent/client/Client.ts">signUp</a>({ ...params }) -> AgentMail.AgentSignupResponse</code></summary>
 <dl>
@@ -12848,6 +12914,80 @@ await client.pods.accounts.get("pod_id", "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32")
 <dd>
 
 **requestOptions:** `AccountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Pods Addresses
+<details><summary><code>client.pods.addresses.<a href="/src/api/resources/pods/resources/addresses/client/Client.ts">checkAvailability</a>(pod_id, { ...params }) -> AgentMail.AddressAvailability</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Check whether you can claim an address for a new inbox in this pod. Requires `inbox_create`. An unavailable address returns HTTP 200 with `available: false` and up to three suggested usernames. This check does not reserve an address or check inbox limits. Another request can claim the address before you create the inbox.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.addresses.checkAvailability("pod_id", {
+    username: "username"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.pods.CheckAddressAvailabilityRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AddressesClient.RequestOptions` 
     
 </dd>
 </dl>

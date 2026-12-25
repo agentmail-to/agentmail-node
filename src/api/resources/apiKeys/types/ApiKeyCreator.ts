@@ -3,11 +3,12 @@
 import type * as AgentMail from "../../../index.js";
 
 /**
- * Identifies the creator of a signing key. A key created by an API key has
- * `api_key_id`. A signing key created by a browser session without a parent API key has `browser_id`
- * instead. Exactly one field is present.
+ * Identifies the creator of a signing key. A parent key has `api_key_id`,
+ * a browser session without a parent key has `browser_id`, and an MCP OAuth
+ * connection has `oauth_client_id`. Exactly one field is present.
  */
 export interface ApiKeyCreator {
     apiKeyId?: AgentMail.ApiKeyId;
     browserId?: string;
+    oauthClientId?: string;
 }

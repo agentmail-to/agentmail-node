@@ -10,6 +10,7 @@ import * as errors from "../../../../errors/index.js";
 import * as serializers from "../../../../serialization/index.js";
 import * as AgentMail from "../../../index.js";
 import { AccountsClient } from "../resources/accounts/client/Client.js";
+import { AddressesClient } from "../resources/addresses/client/Client.js";
 import { ApiKeysClient } from "../resources/apiKeys/client/Client.js";
 import { AuditLogsClient } from "../resources/auditLogs/client/Client.js";
 import { BrowsersClient } from "../resources/browsers/client/Client.js";
@@ -46,6 +47,7 @@ export class PodsClient {
     protected _auditLogs: AuditLogsClient | undefined;
     protected _apiKeys: ApiKeysClient | undefined;
     protected _accounts: AccountsClient | undefined;
+    protected _addresses: AddressesClient | undefined;
 
     constructor(options: PodsClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
@@ -105,6 +107,10 @@ export class PodsClient {
 
     public get accounts(): AccountsClient {
         return (this._accounts ??= new AccountsClient(this._options));
+    }
+
+    public get addresses(): AddressesClient {
+        return (this._addresses ??= new AddressesClient(this._options));
     }
 
     /**

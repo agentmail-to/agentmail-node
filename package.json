@@ -1,6 +1,6 @@
 {
     "name": "agentmail",
-    "version": "0.5.66",
+    "version": "0.5.67",
     "private": false,
     "repository": {
         "type": "git",
@@ -77,6 +77,17 @@
                 "default": "./dist/cjs/api/resources/accounts/exports.js"
             },
             "default": "./dist/cjs/api/resources/accounts/exports.js"
+        },
+        "./addresses": {
+            "import": {
+                "types": "./dist/esm/api/resources/addresses/exports.d.mts",
+                "default": "./dist/esm/api/resources/addresses/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/addresses/exports.d.ts",
+                "default": "./dist/cjs/api/resources/addresses/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/addresses/exports.js"
         },
         "./agent": {
             "import": {
@@ -418,6 +429,17 @@
                 "default": "./dist/cjs/api/resources/pods/resources/accounts/exports.js"
             },
             "default": "./dist/cjs/api/resources/pods/resources/accounts/exports.js"
+        },
+        "./pods/addresses": {
+            "import": {
+                "types": "./dist/esm/api/resources/pods/resources/addresses/exports.d.mts",
+                "default": "./dist/esm/api/resources/pods/resources/addresses/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/pods/resources/addresses/exports.d.ts",
+                "default": "./dist/cjs/api/resources/pods/resources/addresses/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/pods/resources/addresses/exports.js"
         },
         "./pods/apiKeys": {
             "import": {

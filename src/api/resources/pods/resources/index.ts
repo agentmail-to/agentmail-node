@@ -1,5 +1,7 @@
 export * from "./accounts/client/requests/index.js";
 export * as accounts from "./accounts/index.js";
+export * from "./addresses/client/requests/index.js";
+export * as addresses from "./addresses/index.js";
 export * from "./apiKeys/client/requests/index.js";
 export * as apiKeys from "./apiKeys/index.js";
 export * from "./auditLogs/client/requests/index.js";

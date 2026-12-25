@@ -1,6 +1,10 @@
 export * from "./accounts/client/requests/index.js";
 export * as accounts from "./accounts/index.js";
 export * from "./accounts/types/index.js";
+export * from "./addresses/client/requests/index.js";
+export * from "./addresses/errors/index.js";
+export * as addresses from "./addresses/index.js";
+export * from "./addresses/types/index.js";
 export * as agent from "./agent/index.js";
 export * from "./agent/types/index.js";
 export * as agentArmor from "./agentArmor/index.js";

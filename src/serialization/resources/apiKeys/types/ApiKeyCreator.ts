@@ -9,11 +9,13 @@ export const ApiKeyCreator: core.serialization.ObjectSchema<serializers.ApiKeyCr
     core.serialization.object({
         apiKeyId: core.serialization.property("api_key_id", ApiKeyId.optional()),
         browserId: core.serialization.property("browser_id", core.serialization.string().optional()),
+        oauthClientId: core.serialization.property("oauth_client_id", core.serialization.string().optional()),
     });
 
 export declare namespace ApiKeyCreator {
     export interface Raw {
         api_key_id?: ApiKeyId.Raw | null;
         browser_id?: string | null;
+        oauth_client_id?: string | null;
     }
 }
