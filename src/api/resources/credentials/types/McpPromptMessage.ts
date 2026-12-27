@@ -2,8 +2,7 @@
 
 import type * as AgentMail from "../../../index.js";
 
-export interface RotateTotpCredential {
-    seed?: string;
-    otpauthUri?: string;
-    totp?: AgentMail.TotpSettings;
+export interface McpPromptMessage {
+    role: AgentMail.McpPromptRole;
+    content: AgentMail.McpContent;
 }

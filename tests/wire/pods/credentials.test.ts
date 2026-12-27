@@ -428,24 +428,20 @@ describe("CredentialsClient", () => {
         });
         const rawRequestBody = { type: "password", origins: ["origins", "origins"], user: { name: "name" } };
         const rawResponseBody = {
-            public_key: { algorithm: "algorithm", jwk: { jwk: { key: "value" } }, webauthn_id: "webauthn_id" },
-            version: 1,
-            last_used_at: "2024-01-15T09:30:00Z",
+            type: "password",
+            user: { name: "name", display_name: "display_name" },
             credential_id: "credential_id",
             organization_id: "organization_id",
             pod_id: "pod_id",
             inbox_id: "inbox_id",
             key: "key",
-            type: "password",
             name: "name",
             origins: ["origins", "origins"],
-            user: { id: "id", name: "name", display_name: "display_name" },
-            rp: { id: "id", name: "name" },
-            totp: { algorithm: "SHA1", digits: 1, period: 1, issuer: "issuer" },
-            auth: { in: "header", name: "name", prefix: "prefix" },
             expires_at: "2024-01-15T09:30:00Z",
+            version: 1,
             created_at: "2024-01-15T09:30:00Z",
             updated_at: "2024-01-15T09:30:00Z",
+            last_used_at: "2024-01-15T09:30:00Z",
         };
 
         server
@@ -465,48 +461,23 @@ describe("CredentialsClient", () => {
             },
         });
         expect(response).toEqual({
-            publicKey: {
-                algorithm: "algorithm",
-                jwk: {
-                    jwk: {
-                        key: "value",
-                    },
-                },
-                webauthnId: "webauthn_id",
+            type: "password",
+            user: {
+                name: "name",
+                displayName: "display_name",
             },
-            version: 1,
-            lastUsedAt: new Date("2024-01-15T09:30:00.000Z"),
             credentialId: "credential_id",
             organizationId: "organization_id",
             podId: "pod_id",
             inboxId: "inbox_id",
             key: "key",
-            type: "password",
             name: "name",
             origins: ["origins", "origins"],
-            user: {
-                id: "id",
-                name: "name",
-                displayName: "display_name",
-            },
-            rp: {
-                id: "id",
-                name: "name",
-            },
-            totp: {
-                algorithm: "SHA1",
-                digits: 1,
-                period: 1,
-                issuer: "issuer",
-            },
-            auth: {
-                in: "header",
-                name: "name",
-                prefix: "prefix",
-            },
             expiresAt: new Date("2024-01-15T09:30:00.000Z"),
+            version: 1,
             createdAt: new Date("2024-01-15T09:30:00.000Z"),
             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            lastUsedAt: new Date("2024-01-15T09:30:00.000Z"),
         });
     });
 
@@ -640,24 +611,20 @@ describe("CredentialsClient", () => {
         const rawRequestBody = { origin: "origin", options: { rp: {}, user: { id: "id" }, challenge: "challenge" } };
         const rawResponseBody = {
             credential: {
-                public_key: { algorithm: "algorithm", jwk: { jwk: { key: "value" } }, webauthn_id: "webauthn_id" },
-                version: 1,
-                last_used_at: "2024-01-15T09:30:00Z",
+                type: "password",
+                user: { name: "name", display_name: "display_name" },
                 credential_id: "credential_id",
                 organization_id: "organization_id",
                 pod_id: "pod_id",
                 inbox_id: "inbox_id",
                 key: "key",
-                type: "password",
                 name: "name",
                 origins: ["origins", "origins"],
-                user: { id: "id", name: "name", display_name: "display_name" },
-                rp: { id: "id", name: "name" },
-                totp: { algorithm: "SHA1", digits: 1, period: 1, issuer: "issuer" },
-                auth: { in: "header", name: "name", prefix: "prefix" },
                 expires_at: "2024-01-15T09:30:00Z",
+                version: 1,
                 created_at: "2024-01-15T09:30:00Z",
                 updated_at: "2024-01-15T09:30:00Z",
+                last_used_at: "2024-01-15T09:30:00Z",
             },
             registration: {
                 id: "id",
@@ -697,48 +664,23 @@ describe("CredentialsClient", () => {
         });
         expect(response).toEqual({
             credential: {
-                publicKey: {
-                    algorithm: "algorithm",
-                    jwk: {
-                        jwk: {
-                            key: "value",
-                        },
-                    },
-                    webauthnId: "webauthn_id",
+                type: "password",
+                user: {
+                    name: "name",
+                    displayName: "display_name",
                 },
-                version: 1,
-                lastUsedAt: new Date("2024-01-15T09:30:00.000Z"),
                 credentialId: "credential_id",
                 organizationId: "organization_id",
                 podId: "pod_id",
                 inboxId: "inbox_id",
                 key: "key",
-                type: "password",
                 name: "name",
                 origins: ["origins", "origins"],
-                user: {
-                    id: "id",
-                    name: "name",
-                    displayName: "display_name",
-                },
-                rp: {
-                    id: "id",
-                    name: "name",
-                },
-                totp: {
-                    algorithm: "SHA1",
-                    digits: 1,
-                    period: 1,
-                    issuer: "issuer",
-                },
-                auth: {
-                    in: "header",
-                    name: "name",
-                    prefix: "prefix",
-                },
                 expiresAt: new Date("2024-01-15T09:30:00.000Z"),
+                version: 1,
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                lastUsedAt: new Date("2024-01-15T09:30:00.000Z"),
             },
             registration: {
                 id: "id",
@@ -1081,24 +1023,20 @@ describe("CredentialsClient", () => {
         });
 
         const rawResponseBody = {
-            public_key: { algorithm: "algorithm", jwk: { jwk: { key: "value" } }, webauthn_id: "webauthn_id" },
-            version: 1,
-            last_used_at: "2024-01-15T09:30:00Z",
+            type: "password",
+            user: { name: "name", display_name: "display_name" },
             credential_id: "credential_id",
             organization_id: "organization_id",
             pod_id: "pod_id",
             inbox_id: "inbox_id",
             key: "key",
-            type: "password",
             name: "name",
             origins: ["origins", "origins"],
-            user: { id: "id", name: "name", display_name: "display_name" },
-            rp: { id: "id", name: "name" },
-            totp: { algorithm: "SHA1", digits: 1, period: 1, issuer: "issuer" },
-            auth: { in: "header", name: "name", prefix: "prefix" },
             expires_at: "2024-01-15T09:30:00Z",
+            version: 1,
             created_at: "2024-01-15T09:30:00Z",
             updated_at: "2024-01-15T09:30:00Z",
+            last_used_at: "2024-01-15T09:30:00Z",
         };
 
         server
@@ -1111,48 +1049,23 @@ describe("CredentialsClient", () => {
 
         const response = await client.pods.credentials.get("pod_id", "credential_id");
         expect(response).toEqual({
-            publicKey: {
-                algorithm: "algorithm",
-                jwk: {
-                    jwk: {
-                        key: "value",
-                    },
-                },
-                webauthnId: "webauthn_id",
+            type: "password",
+            user: {
+                name: "name",
+                displayName: "display_name",
             },
-            version: 1,
-            lastUsedAt: new Date("2024-01-15T09:30:00.000Z"),
             credentialId: "credential_id",
             organizationId: "organization_id",
             podId: "pod_id",
             inboxId: "inbox_id",
             key: "key",
-            type: "password",
             name: "name",
             origins: ["origins", "origins"],
-            user: {
-                id: "id",
-                name: "name",
-                displayName: "display_name",
-            },
-            rp: {
-                id: "id",
-                name: "name",
-            },
-            totp: {
-                algorithm: "SHA1",
-                digits: 1,
-                period: 1,
-                issuer: "issuer",
-            },
-            auth: {
-                in: "header",
-                name: "name",
-                prefix: "prefix",
-            },
             expiresAt: new Date("2024-01-15T09:30:00.000Z"),
+            version: 1,
             createdAt: new Date("2024-01-15T09:30:00.000Z"),
             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            lastUsedAt: new Date("2024-01-15T09:30:00.000Z"),
         });
     });
 
@@ -1211,24 +1124,20 @@ describe("CredentialsClient", () => {
         });
         const rawRequestBody = {};
         const rawResponseBody = {
-            public_key: { algorithm: "algorithm", jwk: { jwk: { key: "value" } }, webauthn_id: "webauthn_id" },
-            version: 1,
-            last_used_at: "2024-01-15T09:30:00Z",
+            type: "password",
+            user: { name: "name", display_name: "display_name" },
             credential_id: "credential_id",
             organization_id: "organization_id",
             pod_id: "pod_id",
             inbox_id: "inbox_id",
             key: "key",
-            type: "password",
             name: "name",
             origins: ["origins", "origins"],
-            user: { id: "id", name: "name", display_name: "display_name" },
-            rp: { id: "id", name: "name" },
-            totp: { algorithm: "SHA1", digits: 1, period: 1, issuer: "issuer" },
-            auth: { in: "header", name: "name", prefix: "prefix" },
             expires_at: "2024-01-15T09:30:00Z",
+            version: 1,
             created_at: "2024-01-15T09:30:00Z",
             updated_at: "2024-01-15T09:30:00Z",
+            last_used_at: "2024-01-15T09:30:00Z",
         };
 
         server
@@ -1242,48 +1151,23 @@ describe("CredentialsClient", () => {
 
         const response = await client.pods.credentials.update("pod_id", "credential_id", {});
         expect(response).toEqual({
-            publicKey: {
-                algorithm: "algorithm",
-                jwk: {
-                    jwk: {
-                        key: "value",
-                    },
-                },
-                webauthnId: "webauthn_id",
+            type: "password",
+            user: {
+                name: "name",
+                displayName: "display_name",
             },
-            version: 1,
-            lastUsedAt: new Date("2024-01-15T09:30:00.000Z"),
             credentialId: "credential_id",
             organizationId: "organization_id",
             podId: "pod_id",
             inboxId: "inbox_id",
             key: "key",
-            type: "password",
             name: "name",
             origins: ["origins", "origins"],
-            user: {
-                id: "id",
-                name: "name",
-                displayName: "display_name",
-            },
-            rp: {
-                id: "id",
-                name: "name",
-            },
-            totp: {
-                algorithm: "SHA1",
-                digits: 1,
-                period: 1,
-                issuer: "issuer",
-            },
-            auth: {
-                in: "header",
-                name: "name",
-                prefix: "prefix",
-            },
             expiresAt: new Date("2024-01-15T09:30:00.000Z"),
+            version: 1,
             createdAt: new Date("2024-01-15T09:30:00.000Z"),
             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            lastUsedAt: new Date("2024-01-15T09:30:00.000Z"),
         });
     });
 
@@ -1390,83 +1274,51 @@ describe("CredentialsClient", () => {
             apiKey: "test",
             environment: { http: server.baseUrl, websockets: server.baseUrl },
         });
-        const rawRequestBody = { type: "password" };
+
         const rawResponseBody = {
-            public_key: { algorithm: "algorithm", jwk: { jwk: { key: "value" } }, webauthn_id: "webauthn_id" },
-            version: 1,
-            last_used_at: "2024-01-15T09:30:00Z",
+            type: "password",
+            user: { name: "name", display_name: "display_name" },
             credential_id: "credential_id",
             organization_id: "organization_id",
             pod_id: "pod_id",
             inbox_id: "inbox_id",
             key: "key",
-            type: "password",
             name: "name",
             origins: ["origins", "origins"],
-            user: { id: "id", name: "name", display_name: "display_name" },
-            rp: { id: "id", name: "name" },
-            totp: { algorithm: "SHA1", digits: 1, period: 1, issuer: "issuer" },
-            auth: { in: "header", name: "name", prefix: "prefix" },
             expires_at: "2024-01-15T09:30:00Z",
+            version: 1,
             created_at: "2024-01-15T09:30:00Z",
             updated_at: "2024-01-15T09:30:00Z",
+            last_used_at: "2024-01-15T09:30:00Z",
         };
 
         server
             .mockEndpoint()
             .post("/v0/pods/pod_id/credentials/credential_id/rotate")
-            .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
-        const response = await client.pods.credentials.rotate("pod_id", "credential_id", {
-            type: "password",
-        });
+        const response = await client.pods.credentials.rotate("pod_id", "credential_id", undefined);
         expect(response).toEqual({
-            publicKey: {
-                algorithm: "algorithm",
-                jwk: {
-                    jwk: {
-                        key: "value",
-                    },
-                },
-                webauthnId: "webauthn_id",
+            type: "password",
+            user: {
+                name: "name",
+                displayName: "display_name",
             },
-            version: 1,
-            lastUsedAt: new Date("2024-01-15T09:30:00.000Z"),
             credentialId: "credential_id",
             organizationId: "organization_id",
             podId: "pod_id",
             inboxId: "inbox_id",
             key: "key",
-            type: "password",
             name: "name",
             origins: ["origins", "origins"],
-            user: {
-                id: "id",
-                name: "name",
-                displayName: "display_name",
-            },
-            rp: {
-                id: "id",
-                name: "name",
-            },
-            totp: {
-                algorithm: "SHA1",
-                digits: 1,
-                period: 1,
-                issuer: "issuer",
-            },
-            auth: {
-                in: "header",
-                name: "name",
-                prefix: "prefix",
-            },
             expiresAt: new Date("2024-01-15T09:30:00.000Z"),
+            version: 1,
             createdAt: new Date("2024-01-15T09:30:00.000Z"),
             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            lastUsedAt: new Date("2024-01-15T09:30:00.000Z"),
         });
     });
 
@@ -1477,22 +1329,19 @@ describe("CredentialsClient", () => {
             apiKey: "test",
             environment: { http: server.baseUrl, websockets: server.baseUrl },
         });
-        const rawRequestBody = { type: "password" };
+
         const rawResponseBody = { name: "name", errors: { key: "value" } };
 
         server
             .mockEndpoint()
             .post("/v0/pods/pod_id/credentials/credential_id/rotate")
-            .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(400)
             .jsonBody(rawResponseBody)
             .build();
 
         await expect(async () => {
-            return await client.pods.credentials.rotate("pod_id", "credential_id", {
-                type: "password",
-            });
+            return await client.pods.credentials.rotate("pod_id", "credential_id", undefined);
         }).rejects.toThrow(AgentMail.ValidationError);
     });
 
@@ -1503,22 +1352,19 @@ describe("CredentialsClient", () => {
             apiKey: "test",
             environment: { http: server.baseUrl, websockets: server.baseUrl },
         });
-        const rawRequestBody = { type: "password" };
+
         const rawResponseBody = { name: "name", message: "message" };
 
         server
             .mockEndpoint()
             .post("/v0/pods/pod_id/credentials/credential_id/rotate")
-            .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
             .build();
 
         await expect(async () => {
-            return await client.pods.credentials.rotate("pod_id", "credential_id", {
-                type: "password",
-            });
+            return await client.pods.credentials.rotate("pod_id", "credential_id", undefined);
         }).rejects.toThrow(AgentMail.CredentialForbiddenError);
     });
 
@@ -1529,22 +1375,19 @@ describe("CredentialsClient", () => {
             apiKey: "test",
             environment: { http: server.baseUrl, websockets: server.baseUrl },
         });
-        const rawRequestBody = { type: "password" };
+
         const rawResponseBody = { name: "name", message: "message" };
 
         server
             .mockEndpoint()
             .post("/v0/pods/pod_id/credentials/credential_id/rotate")
-            .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
             .build();
 
         await expect(async () => {
-            return await client.pods.credentials.rotate("pod_id", "credential_id", {
-                type: "password",
-            });
+            return await client.pods.credentials.rotate("pod_id", "credential_id", undefined);
         }).rejects.toThrow(AgentMail.NotFoundError);
     });
 
@@ -1555,22 +1398,19 @@ describe("CredentialsClient", () => {
             apiKey: "test",
             environment: { http: server.baseUrl, websockets: server.baseUrl },
         });
-        const rawRequestBody = { type: "password" };
+
         const rawResponseBody = { name: "name", message: "message" };
 
         server
             .mockEndpoint()
             .post("/v0/pods/pod_id/credentials/credential_id/rotate")
-            .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(409)
             .jsonBody(rawResponseBody)
             .build();
 
         await expect(async () => {
-            return await client.pods.credentials.rotate("pod_id", "credential_id", {
-                type: "password",
-            });
+            return await client.pods.credentials.rotate("pod_id", "credential_id", undefined);
         }).rejects.toThrow(AgentMail.ConflictError);
     });
 
@@ -2057,6 +1897,1353 @@ describe("CredentialsClient", () => {
         await expect(async () => {
             return await client.pods.credentials.proxy("pod_id", "credential_id", {
                 url: "url",
+            });
+        }).rejects.toThrow(AgentMail.UnprocessableError);
+    });
+
+    test("listMcpTools (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            tools: [
+                {
+                    name: "name",
+                    title: "title",
+                    description: "description",
+                    inputSchema: { inputSchema: { key: "value" } },
+                    outputSchema: { outputSchema: { key: "value" } },
+                    annotations: { annotations: { key: "value" } },
+                },
+                {
+                    name: "name",
+                    title: "title",
+                    description: "description",
+                    inputSchema: { inputSchema: { key: "value" } },
+                    outputSchema: { outputSchema: { key: "value" } },
+                    annotations: { annotations: { key: "value" } },
+                },
+            ],
+            nextCursor: "nextCursor",
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/tools/list")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.pods.credentials.listMcpTools("pod_id", "credential_id");
+        expect(response).toEqual({
+            tools: [
+                {
+                    name: "name",
+                    title: "title",
+                    description: "description",
+                    inputSchema: {
+                        inputSchema: {
+                            key: "value",
+                        },
+                    },
+                    outputSchema: {
+                        outputSchema: {
+                            key: "value",
+                        },
+                    },
+                    annotations: {
+                        annotations: {
+                            key: "value",
+                        },
+                    },
+                },
+                {
+                    name: "name",
+                    title: "title",
+                    description: "description",
+                    inputSchema: {
+                        inputSchema: {
+                            key: "value",
+                        },
+                    },
+                    outputSchema: {
+                        outputSchema: {
+                            key: "value",
+                        },
+                    },
+                    annotations: {
+                        annotations: {
+                            key: "value",
+                        },
+                    },
+                },
+            ],
+            nextCursor: "nextCursor",
+        });
+    });
+
+    test("listMcpTools (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", errors: { key: "value" } };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/tools/list")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpTools("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.ValidationError);
+    });
+
+    test("listMcpTools (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/tools/list")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpTools("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.CredentialForbiddenError);
+    });
+
+    test("listMcpTools (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/tools/list")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpTools("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.NotFoundError);
+    });
+
+    test("listMcpTools (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/tools/list")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpTools("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.ConflictError);
+    });
+
+    test("listMcpTools (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/tools/list")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpTools("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.UnprocessableError);
+    });
+
+    test("callMcpTool (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { name: "name" };
+        const rawResponseBody = {
+            content: [
+                {
+                    type: "type",
+                    text: "text",
+                    data: "data",
+                    mimeType: "mimeType",
+                    uri: "uri",
+                    resource: { resource: { key: "value" } },
+                },
+                {
+                    type: "type",
+                    text: "text",
+                    data: "data",
+                    mimeType: "mimeType",
+                    uri: "uri",
+                    resource: { resource: { key: "value" } },
+                },
+            ],
+            structuredContent: { structuredContent: { key: "value" } },
+            isError: true,
+        };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/tools/call")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.pods.credentials.callMcpTool("pod_id", "credential_id", {
+            name: "name",
+        });
+        expect(response).toEqual({
+            content: [
+                {
+                    type: "type",
+                    text: "text",
+                    data: "data",
+                    mimeType: "mimeType",
+                    uri: "uri",
+                    resource: {
+                        resource: {
+                            key: "value",
+                        },
+                    },
+                },
+                {
+                    type: "type",
+                    text: "text",
+                    data: "data",
+                    mimeType: "mimeType",
+                    uri: "uri",
+                    resource: {
+                        resource: {
+                            key: "value",
+                        },
+                    },
+                },
+            ],
+            structuredContent: {
+                structuredContent: {
+                    key: "value",
+                },
+            },
+            isError: true,
+        });
+    });
+
+    test("callMcpTool (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { name: "name" };
+        const rawResponseBody = { name: "name", errors: { key: "value" } };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/tools/call")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.callMcpTool("pod_id", "credential_id", {
+                name: "name",
+            });
+        }).rejects.toThrow(AgentMail.ValidationError);
+    });
+
+    test("callMcpTool (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { name: "name" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/tools/call")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.callMcpTool("pod_id", "credential_id", {
+                name: "name",
+            });
+        }).rejects.toThrow(AgentMail.CredentialForbiddenError);
+    });
+
+    test("callMcpTool (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { name: "name" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/tools/call")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.callMcpTool("pod_id", "credential_id", {
+                name: "name",
+            });
+        }).rejects.toThrow(AgentMail.NotFoundError);
+    });
+
+    test("callMcpTool (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { name: "name" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/tools/call")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.callMcpTool("pod_id", "credential_id", {
+                name: "name",
+            });
+        }).rejects.toThrow(AgentMail.ConflictError);
+    });
+
+    test("callMcpTool (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { name: "name" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/tools/call")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.callMcpTool("pod_id", "credential_id", {
+                name: "name",
+            });
+        }).rejects.toThrow(AgentMail.UnprocessableError);
+    });
+
+    test("listMcpResources (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            resources: [
+                {
+                    uri: "uri",
+                    name: "name",
+                    title: "title",
+                    description: "description",
+                    mimeType: "mimeType",
+                    size: 1000000,
+                },
+                {
+                    uri: "uri",
+                    name: "name",
+                    title: "title",
+                    description: "description",
+                    mimeType: "mimeType",
+                    size: 1000000,
+                },
+            ],
+            nextCursor: "nextCursor",
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/resources/list")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.pods.credentials.listMcpResources("pod_id", "credential_id");
+        expect(response).toEqual({
+            resources: [
+                {
+                    uri: "uri",
+                    name: "name",
+                    title: "title",
+                    description: "description",
+                    mimeType: "mimeType",
+                    size: 1000000,
+                },
+                {
+                    uri: "uri",
+                    name: "name",
+                    title: "title",
+                    description: "description",
+                    mimeType: "mimeType",
+                    size: 1000000,
+                },
+            ],
+            nextCursor: "nextCursor",
+        });
+    });
+
+    test("listMcpResources (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", errors: { key: "value" } };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/resources/list")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpResources("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.ValidationError);
+    });
+
+    test("listMcpResources (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/resources/list")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpResources("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.CredentialForbiddenError);
+    });
+
+    test("listMcpResources (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/resources/list")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpResources("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.NotFoundError);
+    });
+
+    test("listMcpResources (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/resources/list")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpResources("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.ConflictError);
+    });
+
+    test("listMcpResources (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/resources/list")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpResources("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.UnprocessableError);
+    });
+
+    test("listMcpResourceTemplates (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            resourceTemplates: [
+                {
+                    uriTemplate: "uriTemplate",
+                    name: "name",
+                    title: "title",
+                    description: "description",
+                    mimeType: "mimeType",
+                },
+                {
+                    uriTemplate: "uriTemplate",
+                    name: "name",
+                    title: "title",
+                    description: "description",
+                    mimeType: "mimeType",
+                },
+            ],
+            nextCursor: "nextCursor",
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/resources/templates/list")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.pods.credentials.listMcpResourceTemplates("pod_id", "credential_id");
+        expect(response).toEqual({
+            resourceTemplates: [
+                {
+                    uriTemplate: "uriTemplate",
+                    name: "name",
+                    title: "title",
+                    description: "description",
+                    mimeType: "mimeType",
+                },
+                {
+                    uriTemplate: "uriTemplate",
+                    name: "name",
+                    title: "title",
+                    description: "description",
+                    mimeType: "mimeType",
+                },
+            ],
+            nextCursor: "nextCursor",
+        });
+    });
+
+    test("listMcpResourceTemplates (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", errors: { key: "value" } };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/resources/templates/list")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpResourceTemplates("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.ValidationError);
+    });
+
+    test("listMcpResourceTemplates (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/resources/templates/list")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpResourceTemplates("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.CredentialForbiddenError);
+    });
+
+    test("listMcpResourceTemplates (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/resources/templates/list")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpResourceTemplates("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.NotFoundError);
+    });
+
+    test("listMcpResourceTemplates (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/resources/templates/list")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpResourceTemplates("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.ConflictError);
+    });
+
+    test("listMcpResourceTemplates (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/resources/templates/list")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpResourceTemplates("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.UnprocessableError);
+    });
+
+    test("readMcpResource (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { uri: "uri" };
+        const rawResponseBody = {
+            contents: [
+                { uri: "uri", mimeType: "mimeType", text: "text", blob: "blob" },
+                { uri: "uri", mimeType: "mimeType", text: "text", blob: "blob" },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/resources/read")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.pods.credentials.readMcpResource("pod_id", "credential_id", {
+            uri: "uri",
+        });
+        expect(response).toEqual({
+            contents: [
+                {
+                    uri: "uri",
+                    mimeType: "mimeType",
+                    text: "text",
+                    blob: "blob",
+                },
+                {
+                    uri: "uri",
+                    mimeType: "mimeType",
+                    text: "text",
+                    blob: "blob",
+                },
+            ],
+        });
+    });
+
+    test("readMcpResource (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { uri: "uri" };
+        const rawResponseBody = { name: "name", errors: { key: "value" } };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/resources/read")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.readMcpResource("pod_id", "credential_id", {
+                uri: "uri",
+            });
+        }).rejects.toThrow(AgentMail.ValidationError);
+    });
+
+    test("readMcpResource (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { uri: "uri" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/resources/read")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.readMcpResource("pod_id", "credential_id", {
+                uri: "uri",
+            });
+        }).rejects.toThrow(AgentMail.CredentialForbiddenError);
+    });
+
+    test("readMcpResource (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { uri: "uri" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/resources/read")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.readMcpResource("pod_id", "credential_id", {
+                uri: "uri",
+            });
+        }).rejects.toThrow(AgentMail.NotFoundError);
+    });
+
+    test("readMcpResource (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { uri: "uri" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/resources/read")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.readMcpResource("pod_id", "credential_id", {
+                uri: "uri",
+            });
+        }).rejects.toThrow(AgentMail.ConflictError);
+    });
+
+    test("readMcpResource (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { uri: "uri" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/resources/read")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.readMcpResource("pod_id", "credential_id", {
+                uri: "uri",
+            });
+        }).rejects.toThrow(AgentMail.UnprocessableError);
+    });
+
+    test("listMcpPrompts (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            prompts: [
+                {
+                    name: "name",
+                    title: "title",
+                    description: "description",
+                    arguments: [
+                        { name: "name", description: "description", required: true },
+                        { name: "name", description: "description", required: true },
+                    ],
+                },
+                {
+                    name: "name",
+                    title: "title",
+                    description: "description",
+                    arguments: [
+                        { name: "name", description: "description", required: true },
+                        { name: "name", description: "description", required: true },
+                    ],
+                },
+            ],
+            nextCursor: "nextCursor",
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/prompts/list")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.pods.credentials.listMcpPrompts("pod_id", "credential_id");
+        expect(response).toEqual({
+            prompts: [
+                {
+                    name: "name",
+                    title: "title",
+                    description: "description",
+                    arguments: [
+                        {
+                            name: "name",
+                            description: "description",
+                            required: true,
+                        },
+                        {
+                            name: "name",
+                            description: "description",
+                            required: true,
+                        },
+                    ],
+                },
+                {
+                    name: "name",
+                    title: "title",
+                    description: "description",
+                    arguments: [
+                        {
+                            name: "name",
+                            description: "description",
+                            required: true,
+                        },
+                        {
+                            name: "name",
+                            description: "description",
+                            required: true,
+                        },
+                    ],
+                },
+            ],
+            nextCursor: "nextCursor",
+        });
+    });
+
+    test("listMcpPrompts (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", errors: { key: "value" } };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/prompts/list")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpPrompts("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.ValidationError);
+    });
+
+    test("listMcpPrompts (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/prompts/list")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpPrompts("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.CredentialForbiddenError);
+    });
+
+    test("listMcpPrompts (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/prompts/list")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpPrompts("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.NotFoundError);
+    });
+
+    test("listMcpPrompts (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/prompts/list")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpPrompts("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.ConflictError);
+    });
+
+    test("listMcpPrompts (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/v0/pods/pod_id/credentials/credential_id/mcp/prompts/list")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.listMcpPrompts("pod_id", "credential_id");
+        }).rejects.toThrow(AgentMail.UnprocessableError);
+    });
+
+    test("getMcpPrompt (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { name: "name" };
+        const rawResponseBody = {
+            description: "description",
+            messages: [
+                {
+                    role: "user",
+                    content: {
+                        type: "type",
+                        text: "text",
+                        data: "data",
+                        mimeType: "mimeType",
+                        uri: "uri",
+                        resource: { resource: { key: "value" } },
+                    },
+                },
+                {
+                    role: "user",
+                    content: {
+                        type: "type",
+                        text: "text",
+                        data: "data",
+                        mimeType: "mimeType",
+                        uri: "uri",
+                        resource: { resource: { key: "value" } },
+                    },
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/prompts/get")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.pods.credentials.getMcpPrompt("pod_id", "credential_id", {
+            name: "name",
+        });
+        expect(response).toEqual({
+            description: "description",
+            messages: [
+                {
+                    role: "user",
+                    content: {
+                        type: "type",
+                        text: "text",
+                        data: "data",
+                        mimeType: "mimeType",
+                        uri: "uri",
+                        resource: {
+                            resource: {
+                                key: "value",
+                            },
+                        },
+                    },
+                },
+                {
+                    role: "user",
+                    content: {
+                        type: "type",
+                        text: "text",
+                        data: "data",
+                        mimeType: "mimeType",
+                        uri: "uri",
+                        resource: {
+                            resource: {
+                                key: "value",
+                            },
+                        },
+                    },
+                },
+            ],
+        });
+    });
+
+    test("getMcpPrompt (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { name: "name" };
+        const rawResponseBody = { name: "name", errors: { key: "value" } };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/prompts/get")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.getMcpPrompt("pod_id", "credential_id", {
+                name: "name",
+            });
+        }).rejects.toThrow(AgentMail.ValidationError);
+    });
+
+    test("getMcpPrompt (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { name: "name" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/prompts/get")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.getMcpPrompt("pod_id", "credential_id", {
+                name: "name",
+            });
+        }).rejects.toThrow(AgentMail.CredentialForbiddenError);
+    });
+
+    test("getMcpPrompt (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { name: "name" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/prompts/get")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.getMcpPrompt("pod_id", "credential_id", {
+                name: "name",
+            });
+        }).rejects.toThrow(AgentMail.NotFoundError);
+    });
+
+    test("getMcpPrompt (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { name: "name" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/prompts/get")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.getMcpPrompt("pod_id", "credential_id", {
+                name: "name",
+            });
+        }).rejects.toThrow(AgentMail.ConflictError);
+    });
+
+    test("getMcpPrompt (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { name: "name" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/pods/pod_id/credentials/credential_id/mcp/prompts/get")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.pods.credentials.getMcpPrompt("pod_id", "credential_id", {
+                name: "name",
             });
         }).rejects.toThrow(AgentMail.UnprocessableError);
     });

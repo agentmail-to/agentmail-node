@@ -3,22 +3,65 @@
 import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
-import { CredentialItem } from "./CredentialItem.js";
-import { CredentialPublicKey } from "./CredentialPublicKey.js";
+import { ApiKeyCredential } from "./ApiKeyCredential.js";
+import { OAuthCredential } from "./OAuthCredential.js";
+import { PasskeyCredential } from "./PasskeyCredential.js";
+import { PasswordCredential } from "./PasswordCredential.js";
+import { SecretCredential } from "./SecretCredential.js";
+import { SigningKeyCredential } from "./SigningKeyCredential.js";
+import { TotpCredential } from "./TotpCredential.js";
 
-export const Credential: core.serialization.ObjectSchema<serializers.Credential.Raw, AgentMail.Credential> =
+export const Credential: core.serialization.Schema<serializers.Credential.Raw, AgentMail.Credential> =
     core.serialization
-        .object({
-            publicKey: core.serialization.property("public_key", CredentialPublicKey.optional()),
-            version: core.serialization.number(),
-            lastUsedAt: core.serialization.property("last_used_at", core.serialization.date().optional()),
+        .union("type", {
+            password: PasswordCredential,
+            totp: TotpCredential,
+            secret: SecretCredential,
+            signing_key: SigningKeyCredential,
+            passkey: PasskeyCredential,
+            api_key: ApiKeyCredential,
+            oauth: OAuthCredential,
         })
-        .extend(CredentialItem);
+        .transform<AgentMail.Credential>({
+            transform: (value) => value,
+            untransform: (value) => value,
+        });
 
 export declare namespace Credential {
-    export interface Raw extends CredentialItem.Raw {
-        public_key?: CredentialPublicKey.Raw | null;
-        version: number;
-        last_used_at?: string | null;
+    export type Raw =
+        | Credential.Password
+        | Credential.Totp
+        | Credential.Secret
+        | Credential.SigningKey
+        | Credential.Passkey
+        | Credential.ApiKey
+        | Credential.Oauth;
+
+    export interface Password extends PasswordCredential.Raw {
+        type: "password";
+    }
+
+    export interface Totp extends TotpCredential.Raw {
+        type: "totp";
+    }
+
+    export interface Secret extends SecretCredential.Raw {
+        type: "secret";
+    }
+
+    export interface SigningKey extends SigningKeyCredential.Raw {
+        type: "signing_key";
+    }
+
+    export interface Passkey extends PasskeyCredential.Raw {
+        type: "passkey";
+    }
+
+    export interface ApiKey extends ApiKeyCredential.Raw {
+        type: "api_key";
+    }
+
+    export interface Oauth extends OAuthCredential.Raw {
+        type: "oauth";
     }
 }

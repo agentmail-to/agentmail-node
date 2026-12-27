@@ -7,7 +7,8 @@ export type CreateCredentialRequest =
     | AgentMail.CreateCredentialRequest.Totp
     | AgentMail.CreateCredentialRequest.Secret
     | AgentMail.CreateCredentialRequest.SigningKey
-    | AgentMail.CreateCredentialRequest.ApiKey;
+    | AgentMail.CreateCredentialRequest.ApiKey
+    | AgentMail.CreateCredentialRequest.Oauth;
 
 export namespace CreateCredentialRequest {
     export interface Password extends AgentMail.CreatePasswordCredential {
@@ -28,5 +29,9 @@ export namespace CreateCredentialRequest {
 
     export interface ApiKey extends AgentMail.CreateApiKeyCredential {
         type: "api_key";
+    }
+
+    export interface Oauth extends AgentMail.CreateOAuthCredential {
+        type: "oauth";
     }
 }

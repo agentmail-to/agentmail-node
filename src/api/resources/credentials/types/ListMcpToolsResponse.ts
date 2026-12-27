@@ -2,7 +2,7 @@
 
 import type * as AgentMail from "../../../index.js";
 
-export interface RotateSigningKeyCredential {
-    privateKey?: string;
-    expiresAt?: AgentMail.CredentialExpiresAt;
+export interface ListMcpToolsResponse {
+    tools: AgentMail.McpTool[];
+    nextCursor?: string;
 }

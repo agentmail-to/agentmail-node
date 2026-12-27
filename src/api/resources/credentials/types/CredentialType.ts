@@ -7,5 +7,6 @@ export const CredentialType = {
     SigningKey: "signing_key",
     Passkey: "passkey",
     ApiKey: "api_key",
+    Oauth: "oauth",
 } as const;
 export type CredentialType = (typeof CredentialType)[keyof typeof CredentialType];

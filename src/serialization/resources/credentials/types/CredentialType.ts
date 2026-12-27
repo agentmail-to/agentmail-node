@@ -5,8 +5,8 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
 export const CredentialType: core.serialization.Schema<serializers.CredentialType.Raw, AgentMail.CredentialType> =
-    core.serialization.enum_(["password", "totp", "secret", "signing_key", "passkey", "api_key"]);
+    core.serialization.enum_(["password", "totp", "secret", "signing_key", "passkey", "api_key", "oauth"]);
 
 export declare namespace CredentialType {
-    export type Raw = "password" | "totp" | "secret" | "signing_key" | "passkey" | "api_key";
+    export type Raw = "password" | "totp" | "secret" | "signing_key" | "passkey" | "api_key" | "oauth";
 }

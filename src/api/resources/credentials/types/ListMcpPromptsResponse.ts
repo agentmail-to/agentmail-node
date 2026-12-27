@@ -2,7 +2,7 @@
 
 import type * as AgentMail from "../../../index.js";
 
-export interface RotateApiKeyCredential {
-    value: string;
-    expiresAt?: AgentMail.CredentialExpiresAt;
+export interface ListMcpPromptsResponse {
+    prompts: AgentMail.McpPrompt[];
+    nextCursor?: string;
 }

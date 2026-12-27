@@ -2,31 +2,12 @@
 
 import type * as AgentMail from "../../../index.js";
 
-export type RotateCredentialRequest =
-    | AgentMail.RotateCredentialRequest.Password
-    | AgentMail.RotateCredentialRequest.Totp
-    | AgentMail.RotateCredentialRequest.Secret
-    | AgentMail.RotateCredentialRequest.SigningKey
-    | AgentMail.RotateCredentialRequest.ApiKey;
-
-export namespace RotateCredentialRequest {
-    export interface Password extends AgentMail.RotatePasswordCredential {
-        type: "password";
-    }
-
-    export interface Totp extends AgentMail.RotateTotpCredential {
-        type: "totp";
-    }
-
-    export interface Secret extends AgentMail.RotateSecretCredential {
-        type: "secret";
-    }
-
-    export interface SigningKey extends AgentMail.RotateSigningKeyCredential {
-        type: "signing_key";
-    }
-
-    export interface ApiKey extends AgentMail.RotateApiKeyCredential {
-        type: "api_key";
-    }
+export interface RotateCredentialRequest {
+    password?: string;
+    seed?: string;
+    otpauthUri?: string;
+    totp?: AgentMail.TotpSettings;
+    value?: string;
+    privateKey?: string;
+    expiresAt?: AgentMail.CredentialExpiresAt;
 }

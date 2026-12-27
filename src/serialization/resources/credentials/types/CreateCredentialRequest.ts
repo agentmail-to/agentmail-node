@@ -4,6 +4,7 @@ import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 import { CreateApiKeyCredential } from "./CreateApiKeyCredential.js";
+import { CreateOAuthCredential } from "./CreateOAuthCredential.js";
 import { CreatePasswordCredential } from "./CreatePasswordCredential.js";
 import { CreateSecretCredential } from "./CreateSecretCredential.js";
 import { CreateSigningKeyCredential } from "./CreateSigningKeyCredential.js";
@@ -19,6 +20,7 @@ export const CreateCredentialRequest: core.serialization.Schema<
         secret: CreateSecretCredential,
         signing_key: CreateSigningKeyCredential,
         api_key: CreateApiKeyCredential,
+        oauth: CreateOAuthCredential,
     })
     .transform<AgentMail.CreateCredentialRequest>({
         transform: (value) => value,
@@ -31,7 +33,8 @@ export declare namespace CreateCredentialRequest {
         | CreateCredentialRequest.Totp
         | CreateCredentialRequest.Secret
         | CreateCredentialRequest.SigningKey
-        | CreateCredentialRequest.ApiKey;
+        | CreateCredentialRequest.ApiKey
+        | CreateCredentialRequest.Oauth;
 
     export interface Password extends CreatePasswordCredential.Raw {
         type: "password";
@@ -51,5 +54,9 @@ export declare namespace CreateCredentialRequest {
 
     export interface ApiKey extends CreateApiKeyCredential.Raw {
         type: "api_key";
+    }
+
+    export interface Oauth extends CreateOAuthCredential.Raw {
+        type: "oauth";
     }
 }

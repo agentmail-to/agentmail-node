@@ -3,53 +3,30 @@
 import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
-import { RotateApiKeyCredential } from "./RotateApiKeyCredential.js";
-import { RotatePasswordCredential } from "./RotatePasswordCredential.js";
-import { RotateSecretCredential } from "./RotateSecretCredential.js";
-import { RotateSigningKeyCredential } from "./RotateSigningKeyCredential.js";
-import { RotateTotpCredential } from "./RotateTotpCredential.js";
+import { CredentialExpiresAt } from "./CredentialExpiresAt.js";
+import { TotpSettings } from "./TotpSettings.js";
 
-export const RotateCredentialRequest: core.serialization.Schema<
+export const RotateCredentialRequest: core.serialization.ObjectSchema<
     serializers.RotateCredentialRequest.Raw,
     AgentMail.RotateCredentialRequest
-> = core.serialization
-    .union("type", {
-        password: RotatePasswordCredential,
-        totp: RotateTotpCredential,
-        secret: RotateSecretCredential,
-        signing_key: RotateSigningKeyCredential,
-        api_key: RotateApiKeyCredential,
-    })
-    .transform<AgentMail.RotateCredentialRequest>({
-        transform: (value) => value,
-        untransform: (value) => value,
-    });
+> = core.serialization.object({
+    password: core.serialization.string().optional(),
+    seed: core.serialization.string().optional(),
+    otpauthUri: core.serialization.property("otpauth_uri", core.serialization.string().optional()),
+    totp: TotpSettings.optional(),
+    value: core.serialization.string().optional(),
+    privateKey: core.serialization.property("private_key", core.serialization.string().optional()),
+    expiresAt: core.serialization.property("expires_at", CredentialExpiresAt.optional()),
+});
 
 export declare namespace RotateCredentialRequest {
-    export type Raw =
-        | RotateCredentialRequest.Password
-        | RotateCredentialRequest.Totp
-        | RotateCredentialRequest.Secret
-        | RotateCredentialRequest.SigningKey
-        | RotateCredentialRequest.ApiKey;
-
-    export interface Password extends RotatePasswordCredential.Raw {
-        type: "password";
-    }
-
-    export interface Totp extends RotateTotpCredential.Raw {
-        type: "totp";
-    }
-
-    export interface Secret extends RotateSecretCredential.Raw {
-        type: "secret";
-    }
-
-    export interface SigningKey extends RotateSigningKeyCredential.Raw {
-        type: "signing_key";
-    }
-
-    export interface ApiKey extends RotateApiKeyCredential.Raw {
-        type: "api_key";
+    export interface Raw {
+        password?: string | null;
+        seed?: string | null;
+        otpauth_uri?: string | null;
+        totp?: TotpSettings.Raw | null;
+        value?: string | null;
+        private_key?: string | null;
+        expires_at?: CredentialExpiresAt.Raw | null;
     }
 }

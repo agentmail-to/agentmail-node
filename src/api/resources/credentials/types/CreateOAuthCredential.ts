@@ -2,7 +2,10 @@
 
 import type * as AgentMail from "../../../index.js";
 
-export interface RotateSecretCredential {
-    value: string;
+export interface CreateOAuthCredential {
+    name?: AgentMail.CredentialName;
+    key?: AgentMail.CredentialKey;
+    resource: string;
+    scopes?: string[];
     expiresAt?: AgentMail.CredentialExpiresAt;
 }

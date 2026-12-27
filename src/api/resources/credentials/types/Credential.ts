@@ -2,8 +2,41 @@
 
 import type * as AgentMail from "../../../index.js";
 
-export interface Credential extends AgentMail.CredentialItem {
-    publicKey?: AgentMail.CredentialPublicKey;
-    version: number;
-    lastUsedAt?: Date;
+export type Credential =
+    | AgentMail.Credential.Password
+    | AgentMail.Credential.Totp
+    | AgentMail.Credential.Secret
+    | AgentMail.Credential.SigningKey
+    | AgentMail.Credential.Passkey
+    | AgentMail.Credential.ApiKey
+    | AgentMail.Credential.Oauth;
+
+export namespace Credential {
+    export interface Password extends AgentMail.PasswordCredential {
+        type: "password";
+    }
+
+    export interface Totp extends AgentMail.TotpCredential {
+        type: "totp";
+    }
+
+    export interface Secret extends AgentMail.SecretCredential {
+        type: "secret";
+    }
+
+    export interface SigningKey extends AgentMail.SigningKeyCredential {
+        type: "signing_key";
+    }
+
+    export interface Passkey extends AgentMail.PasskeyCredential {
+        type: "passkey";
+    }
+
+    export interface ApiKey extends AgentMail.ApiKeyCredential {
+        type: "api_key";
+    }
+
+    export interface Oauth extends AgentMail.OAuthCredential {
+        type: "oauth";
+    }
 }

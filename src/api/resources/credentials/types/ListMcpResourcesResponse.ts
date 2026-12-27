@@ -2,7 +2,7 @@
 
 import type * as AgentMail from "../../../index.js";
 
-export interface RotatePasswordCredential {
-    password?: string;
-    expiresAt?: AgentMail.CredentialExpiresAt;
+export interface ListMcpResourcesResponse {
+    resources: AgentMail.McpResource[];
+    nextCursor?: string;
 }
