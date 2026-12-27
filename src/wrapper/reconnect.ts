@@ -57,12 +57,13 @@ export function enableAutoReconnect(socket: WebsocketsSocket, options: AutoRecon
     const closeSocket = rws.close.bind(rws);
     const reconnectSocket = rws.reconnect.bind(rws);
 
-    // Keyed by canonical JSON, in the order last sent. The server keeps one subscription per target and
-    // the last filter sent for it, so a new message takes its targets out of every earlier one: a
-    // replay can never put back a filter the caller has since changed.
-    const subscriptions = new Map<string, AgentMail.Subscribe>();
-    // Keys already sent on the current connection, e.g. by the user's own open handler.
-    const sentOnConnection = new Set<string>();
+    // Keep the original send order and grouping, but index ownership by target. Updating
+    // one inbox should not scan or copy every unrelated subscription on the socket.
+    const subscriptions = new Set<Subscription>();
+    const owners = new Map<string, Subscription>();
+    // A partial replacement does not change whether the surviving targets have already
+    // been sent on this connection (for example from the caller's open handler).
+    const sentOnConnection = new Set<Subscription>();
 
     let opened = rws.readyState === OPEN;
     let openedAt = opened ? Date.now() : undefined;
@@ -115,12 +116,13 @@ export function enableAutoReconnect(socket: WebsocketsSocket, options: AutoRecon
             opened = true;
             return;
         }
-        for (const [key, message] of subscriptions) {
+        for (const subscription of subscriptions) {
             if (isStopped() || rws.readyState !== OPEN) return;
-            if (sentOnConnection.has(key)) continue;
+            if (sentOnConnection.has(subscription)) continue;
             try {
-                sendSubscribe(message);
-                sentOnConnection.add(key);
+                compact(subscription);
+                sendSubscribe(subscription.message);
+                sentOnConnection.add(subscription);
             } catch (error) {
                 emitError(
                     `Failed to re-subscribe after reconnecting: ${error instanceof Error ? error.message : String(error)}`,
@@ -160,6 +162,8 @@ export function enableAutoReconnect(socket: WebsocketsSocket, options: AutoRecon
     rws.close = (code?: number, reason?: string): void => {
         stop();
         subscriptions.clear();
+        owners.clear();
+        sentOnConnection.clear();
         closeSocket(code, reason);
     };
 
@@ -173,18 +177,37 @@ export function enableAutoReconnect(socket: WebsocketsSocket, options: AutoRecon
     socket.sendSubscribe = (message: AgentMail.Subscribe): void => {
         sendSubscribe(message);
         const recorded = JSON.parse(JSON.stringify(message)) as AgentMail.Subscribe;
-        const covered = new Set(targetsOf(recorded));
-        const kept = [...subscriptions].flatMap(([key, cached]): Array<[string, AgentMail.Subscribe]> => {
-            const remaining = withoutTargets(cached, covered);
-            if (remaining === undefined) return [];
-            return [[remaining === cached ? key : subscriptionKey(remaining), remaining]];
-        });
-        const key = subscriptionKey(recorded);
-        subscriptions.clear();
-        for (const [keptKey, keptMessage] of kept) if (keptKey !== key) subscriptions.set(keptKey, keptMessage);
-        subscriptions.set(key, recorded);
-        sentOnConnection.add(key);
+        const targets = new Set(targetsOf(recorded));
+        // Explicit empty lists have no targets. Preserve their original deduplication
+        // without confusing them with a subscription to the credential's default scope.
+        if (!targets.size) targets.add(`empty:${subscriptionKey(recorded)}`);
+        const subscription: Subscription = { message: recorded, remaining: targets.size };
+        for (const target of targets) {
+            const previous = owners.get(target);
+            if (previous) {
+                previous.remaining--;
+                if (!previous.remaining) {
+                    subscriptions.delete(previous);
+                    sentOnConnection.delete(previous);
+                } else {
+                    previous.removed ??= new Set();
+                    previous.removed.add(target);
+                    // Don't rebuild a large group on every single-target update. Compact
+                    // when half is stale so even infrequent reconnects retain bounded state.
+                    if (previous.removed.size >= previous.remaining) compact(previous);
+                }
+            }
+            owners.set(target, subscription);
+        }
+        subscriptions.add(subscription);
+        sentOnConnection.add(subscription);
     };
+}
+
+interface Subscription {
+    message: AgentMail.Subscribe;
+    remaining: number;
+    removed?: Set<string>;
 }
 
 // What a subscribe message sets on the server: one subscription per inbox and per pod it names, or the
@@ -195,19 +218,19 @@ function targetsOf(message: AgentMail.Subscribe): string[] {
     return [...(message.inboxIds ?? []).map((id) => `inbox:${id}`), ...(message.podIds ?? []).map((id) => `pod:${id}`)];
 }
 
-// `message` without the covered targets; undefined once none of its targets is left.
-function withoutTargets(message: AgentMail.Subscribe, covered: Set<string>): AgentMail.Subscribe | undefined {
-    const targets = targetsOf(message);
-    if (!targets.some((target) => covered.has(target))) return message;
-    if (targets.every((target) => covered.has(target))) return undefined;
+// Keep the group's identity (and hence its sent status) when only some targets move.
+function compact(subscription: Subscription): void {
+    const { message, removed } = subscription;
+    if (!removed) return;
     const { inboxIds, podIds, ...rest } = message;
-    const keptInboxIds = inboxIds?.filter((id) => !covered.has(`inbox:${id}`));
-    const keptPodIds = podIds?.filter((id) => !covered.has(`pod:${id}`));
-    return {
+    const keptInboxIds = inboxIds?.filter((id) => !removed.has(`inbox:${id}`));
+    const keptPodIds = podIds?.filter((id) => !removed.has(`pod:${id}`));
+    subscription.message = {
         ...rest,
         ...(keptInboxIds?.length ? { inboxIds: keptInboxIds } : {}),
         ...(keptPodIds?.length ? { podIds: keptPodIds } : {}),
     };
+    subscription.removed = undefined;
 }
 
 // Canonical JSON (sorted object keys), so the same subscription written in a different key order dedupes.
