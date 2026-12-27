@@ -2,14 +2,14 @@
 
 import type * as AgentMail from "../../../index.js";
 
-export type ApiKeyAuth = AgentMail.ApiKeyAuth.Header | AgentMail.ApiKeyAuth.Query;
+export type ApiKeyAuth = AgentMail.credentials.ApiKeyAuth.Header | AgentMail.credentials.ApiKeyAuth.Query;
 
 export namespace ApiKeyAuth {
-    export interface Header extends AgentMail.ApiKeyHeaderAuth {
+    export interface Header extends AgentMail.credentials.ApiKeyHeaderAuth {
         in: "header";
     }
 
-    export interface Query extends AgentMail.ApiKeyQueryAuth {
+    export interface Query extends AgentMail.credentials.ApiKeyQueryAuth {
         in: "query";
     }
 }

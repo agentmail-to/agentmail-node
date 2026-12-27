@@ -6,8 +6,8 @@ import type * as serializers from "../../../index.js";
 import { ProxyBodyEncoding } from "./ProxyBodyEncoding.js";
 
 export const ProxyCredentialResponse: core.serialization.ObjectSchema<
-    serializers.ProxyCredentialResponse.Raw,
-    AgentMail.ProxyCredentialResponse
+    serializers.credentials.ProxyCredentialResponse.Raw,
+    AgentMail.credentials.ProxyCredentialResponse
 > = core.serialization.object({
     status: core.serialization.number(),
     headers: core.serialization.record(core.serialization.string(), core.serialization.string()),

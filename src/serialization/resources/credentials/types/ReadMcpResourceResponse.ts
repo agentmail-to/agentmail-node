@@ -6,8 +6,8 @@ import type * as serializers from "../../../index.js";
 import { McpResourceContents } from "./McpResourceContents.js";
 
 export const ReadMcpResourceResponse: core.serialization.ObjectSchema<
-    serializers.ReadMcpResourceResponse.Raw,
-    AgentMail.ReadMcpResourceResponse
+    serializers.credentials.ReadMcpResourceResponse.Raw,
+    AgentMail.credentials.ReadMcpResourceResponse
 > = core.serialization.object({
     contents: core.serialization.list(McpResourceContents),
 });

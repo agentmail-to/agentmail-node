@@ -7,8 +7,8 @@ import { McpContent } from "./McpContent.js";
 import { McpPromptRole } from "./McpPromptRole.js";
 
 export const McpPromptMessage: core.serialization.ObjectSchema<
-    serializers.McpPromptMessage.Raw,
-    AgentMail.McpPromptMessage
+    serializers.credentials.McpPromptMessage.Raw,
+    AgentMail.credentials.McpPromptMessage
 > = core.serialization.object({
     role: McpPromptRole,
     content: McpContent,

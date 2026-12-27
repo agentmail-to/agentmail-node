@@ -10,21 +10,23 @@ import { CredentialKey } from "./CredentialKey.js";
 import { CredentialName } from "./CredentialName.js";
 import { CredentialOrigin } from "./CredentialOrigin.js";
 
-export const BaseCredential: core.serialization.ObjectSchema<serializers.BaseCredential.Raw, AgentMail.BaseCredential> =
-    core.serialization.object({
-        credentialId: core.serialization.property("credential_id", CredentialId),
-        organizationId: core.serialization.property("organization_id", OrganizationId),
-        podId: core.serialization.property("pod_id", core.serialization.string().optional()),
-        inboxId: core.serialization.property("inbox_id", core.serialization.string().optional()),
-        key: CredentialKey.optional(),
-        name: CredentialName.optional(),
-        origins: core.serialization.list(CredentialOrigin),
-        expiresAt: core.serialization.property("expires_at", CredentialExpiresAt.optional()),
-        version: core.serialization.number(),
-        createdAt: core.serialization.property("created_at", core.serialization.date()),
-        updatedAt: core.serialization.property("updated_at", core.serialization.date()),
-        lastUsedAt: core.serialization.property("last_used_at", core.serialization.date().optional()),
-    });
+export const BaseCredential: core.serialization.ObjectSchema<
+    serializers.credentials.BaseCredential.Raw,
+    AgentMail.credentials.BaseCredential
+> = core.serialization.object({
+    credentialId: core.serialization.property("credential_id", CredentialId),
+    organizationId: core.serialization.property("organization_id", OrganizationId),
+    podId: core.serialization.property("pod_id", core.serialization.string().optional()),
+    inboxId: core.serialization.property("inbox_id", core.serialization.string().optional()),
+    key: CredentialKey.optional(),
+    name: CredentialName.optional(),
+    origins: core.serialization.list(CredentialOrigin),
+    expiresAt: core.serialization.property("expires_at", CredentialExpiresAt.optional()),
+    version: core.serialization.number(),
+    createdAt: core.serialization.property("created_at", core.serialization.date()),
+    updatedAt: core.serialization.property("updated_at", core.serialization.date()),
+    lastUsedAt: core.serialization.property("last_used_at", core.serialization.date().optional()),
+});
 
 export declare namespace BaseCredential {
     export interface Raw {

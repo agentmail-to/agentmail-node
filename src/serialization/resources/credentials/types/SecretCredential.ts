@@ -6,8 +6,8 @@ import type * as serializers from "../../../index.js";
 import { BaseCredential } from "./BaseCredential.js";
 
 export const SecretCredential: core.serialization.ObjectSchema<
-    serializers.SecretCredential.Raw,
-    AgentMail.SecretCredential
+    serializers.credentials.SecretCredential.Raw,
+    AgentMail.credentials.SecretCredential
 > = core.serialization.object({}).extend(BaseCredential);
 
 export declare namespace SecretCredential {

@@ -5,8 +5,8 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
 export const SignCredentialRequest: core.serialization.ObjectSchema<
-    serializers.SignCredentialRequest.Raw,
-    AgentMail.SignCredentialRequest
+    serializers.credentials.SignCredentialRequest.Raw,
+    AgentMail.credentials.SignCredentialRequest
 > = core.serialization.object({
     data: core.serialization.string(),
 });

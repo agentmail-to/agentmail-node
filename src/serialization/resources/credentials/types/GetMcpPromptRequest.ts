@@ -5,8 +5,8 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
 export const GetMcpPromptRequest: core.serialization.ObjectSchema<
-    serializers.GetMcpPromptRequest.Raw,
-    AgentMail.GetMcpPromptRequest
+    serializers.credentials.GetMcpPromptRequest.Raw,
+    AgentMail.credentials.GetMcpPromptRequest
 > = core.serialization.object({
     name: core.serialization.string(),
     arguments: core.serialization.record(core.serialization.string(), core.serialization.string()).optional(),

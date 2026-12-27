@@ -5,8 +5,8 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
 export const AuthenticatorAttestationResponse: core.serialization.ObjectSchema<
-    serializers.AuthenticatorAttestationResponse.Raw,
-    AgentMail.AuthenticatorAttestationResponse
+    serializers.credentials.AuthenticatorAttestationResponse.Raw,
+    AgentMail.credentials.AuthenticatorAttestationResponse
 > = core.serialization.object({
     clientDataJson: core.serialization.property("clientDataJSON", core.serialization.string()),
     attestationObject: core.serialization.string(),

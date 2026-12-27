@@ -3,12 +3,12 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface UpdateCredentialRequest {
-    origins?: AgentMail.CredentialOrigin[];
-    addOrigins?: AgentMail.CredentialOrigin[];
-    removeOrigins?: AgentMail.CredentialOrigin[];
-    name?: AgentMail.CredentialName | null;
-    user?: AgentMail.UpdateCredentialUser;
-    rp?: AgentMail.UpdateCredentialRp;
-    totp?: AgentMail.UpdateCredentialTotp;
-    expiresAt?: AgentMail.CredentialExpiresAt | null;
+    origins?: AgentMail.credentials.CredentialOrigin[];
+    addOrigins?: AgentMail.credentials.CredentialOrigin[];
+    removeOrigins?: AgentMail.credentials.CredentialOrigin[];
+    name?: AgentMail.credentials.CredentialName | null;
+    user?: AgentMail.credentials.UpdateCredentialUser;
+    rp?: AgentMail.credentials.UpdateCredentialRp;
+    totp?: AgentMail.credentials.UpdateCredentialTotp;
+    expiresAt?: AgentMail.credentials.CredentialExpiresAt | null;
 }

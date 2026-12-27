@@ -4,11 +4,13 @@ import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
-export const TotpUser: core.serialization.ObjectSchema<serializers.TotpUser.Raw, AgentMail.TotpUser> =
-    core.serialization.object({
-        name: core.serialization.string().optional(),
-        displayName: core.serialization.property("display_name", core.serialization.string().optional()),
-    });
+export const TotpUser: core.serialization.ObjectSchema<
+    serializers.credentials.TotpUser.Raw,
+    AgentMail.credentials.TotpUser
+> = core.serialization.object({
+    name: core.serialization.string().optional(),
+    displayName: core.serialization.property("display_name", core.serialization.string().optional()),
+});
 
 export declare namespace TotpUser {
     export interface Raw {

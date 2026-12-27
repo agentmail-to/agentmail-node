@@ -2,6 +2,6 @@
 
 import type * as AgentMail from "../../../index.js";
 
-export interface ApiKeyCredential extends AgentMail.BaseCredential {
-    auth: AgentMail.ApiKeyAuth;
+export interface ApiKeyCredential extends AgentMail.credentials.BaseCredential {
+    auth: AgentMail.credentials.ApiKeyAuth;
 }

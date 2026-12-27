@@ -2,7 +2,7 @@
 
 import type * as AgentMail from "../../../index.js";
 
-export interface TotpCredential extends AgentMail.BaseCredential {
-    user?: AgentMail.TotpUser;
-    totp: AgentMail.TotpSettings;
+export interface TotpCredential extends AgentMail.credentials.BaseCredential {
+    user?: AgentMail.credentials.TotpUser;
+    totp: AgentMail.credentials.TotpSettings;
 }

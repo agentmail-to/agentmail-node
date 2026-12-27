@@ -5,8 +5,8 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
 export const RetrieveCredentialRequest: core.serialization.ObjectSchema<
-    serializers.RetrieveCredentialRequest.Raw,
-    AgentMail.RetrieveCredentialRequest
+    serializers.credentials.RetrieveCredentialRequest.Raw,
+    AgentMail.credentials.RetrieveCredentialRequest
 > = core.serialization.object({
     origin: core.serialization.string().optional(),
 });

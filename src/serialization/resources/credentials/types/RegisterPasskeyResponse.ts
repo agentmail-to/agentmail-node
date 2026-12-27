@@ -7,8 +7,8 @@ import { Credential } from "./Credential.js";
 import { RegistrationResponse } from "./RegistrationResponse.js";
 
 export const RegisterPasskeyResponse: core.serialization.ObjectSchema<
-    serializers.RegisterPasskeyResponse.Raw,
-    AgentMail.RegisterPasskeyResponse
+    serializers.credentials.RegisterPasskeyResponse.Raw,
+    AgentMail.credentials.RegisterPasskeyResponse
 > = core.serialization.object({
     credential: Credential,
     registration: RegistrationResponse,

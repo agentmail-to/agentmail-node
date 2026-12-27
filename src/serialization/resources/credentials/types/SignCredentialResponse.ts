@@ -6,8 +6,8 @@ import type * as serializers from "../../../index.js";
 import { SigningAlgorithm } from "./SigningAlgorithm.js";
 
 export const SignCredentialResponse: core.serialization.ObjectSchema<
-    serializers.SignCredentialResponse.Raw,
-    AgentMail.SignCredentialResponse
+    serializers.credentials.SignCredentialResponse.Raw,
+    AgentMail.credentials.SignCredentialResponse
 > = core.serialization.object({
     type: core.serialization.stringLiteral("signing_key"),
     signature: core.serialization.string(),

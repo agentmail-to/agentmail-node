@@ -7,8 +7,8 @@ import { ApiKeyAuth } from "./ApiKeyAuth.js";
 import { BaseCredential } from "./BaseCredential.js";
 
 export const ApiKeyCredential: core.serialization.ObjectSchema<
-    serializers.ApiKeyCredential.Raw,
-    AgentMail.ApiKeyCredential
+    serializers.credentials.ApiKeyCredential.Raw,
+    AgentMail.credentials.ApiKeyCredential
 > = core.serialization
     .object({
         auth: ApiKeyAuth,

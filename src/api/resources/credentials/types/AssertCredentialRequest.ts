@@ -4,6 +4,6 @@ import type * as AgentMail from "../../../index.js";
 
 export interface AssertCredentialRequest {
     origin: string;
-    options: AgentMail.PublicKeyCredentialRequestOptions;
-    credentialId?: AgentMail.CredentialId;
+    options: AgentMail.credentials.PublicKeyCredentialRequestOptions;
+    credentialId?: AgentMail.credentials.CredentialId;
 }

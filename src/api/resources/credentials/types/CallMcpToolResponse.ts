@@ -3,7 +3,7 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface CallMcpToolResponse {
-    content: AgentMail.McpContent[];
+    content: AgentMail.credentials.McpContent[];
     structuredContent?: Record<string, unknown>;
     isError?: boolean;
 }

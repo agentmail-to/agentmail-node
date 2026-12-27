@@ -3,9 +3,9 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface CreateOAuthCredential {
-    name?: AgentMail.CredentialName;
-    key?: AgentMail.CredentialKey;
+    name?: AgentMail.credentials.CredentialName;
+    key?: AgentMail.credentials.CredentialKey;
     resource: string;
     scopes?: string[];
-    expiresAt?: AgentMail.CredentialExpiresAt;
+    expiresAt?: AgentMail.credentials.CredentialExpiresAt;
 }

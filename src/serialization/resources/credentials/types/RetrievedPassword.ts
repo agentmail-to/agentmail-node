@@ -6,8 +6,8 @@ import type * as serializers from "../../../index.js";
 import { CredentialUser } from "./CredentialUser.js";
 
 export const RetrievedPassword: core.serialization.ObjectSchema<
-    serializers.RetrievedPassword.Raw,
-    AgentMail.RetrievedPassword
+    serializers.credentials.RetrievedPassword.Raw,
+    AgentMail.credentials.RetrievedPassword
 > = core.serialization.object({
     user: CredentialUser,
     password: core.serialization.string(),

@@ -34,69 +34,33 @@ export declare namespace InboxesClient {
 
 export class InboxesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<InboxesClient.Options>;
-    protected _threads: ThreadsClient | undefined;
-    protected _messages: MessagesClient | undefined;
-    protected _drafts: DraftsClient | undefined;
-    protected _webhooks: WebhooksClient | undefined;
     protected _credentials: CredentialsClient | undefined;
-    protected _browsers: BrowsersClient | undefined;
-    protected _lists: ListsClient | undefined;
-    protected _forwarding: ForwardingClient | undefined;
-    protected _smartLabels: SmartLabelsClient | undefined;
-    protected _metrics: MetricsClient | undefined;
-    protected _events: EventsClient | undefined;
+    protected _accounts: AccountsClient | undefined;
     protected _aliases: AliasesClient | undefined;
     protected _apiKeys: ApiKeysClient | undefined;
-    protected _accounts: AccountsClient | undefined;
+    protected _browsers: BrowsersClient | undefined;
     protected _calendar: CalendarClient | undefined;
+    protected _drafts: DraftsClient | undefined;
+    protected _events: EventsClient | undefined;
     protected _files: FilesClient | undefined;
+    protected _forwarding: ForwardingClient | undefined;
+    protected _lists: ListsClient | undefined;
+    protected _messages: MessagesClient | undefined;
+    protected _metrics: MetricsClient | undefined;
+    protected _smartLabels: SmartLabelsClient | undefined;
+    protected _threads: ThreadsClient | undefined;
+    protected _webhooks: WebhooksClient | undefined;
 
     constructor(options: InboxesClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
-    }
-
-    public get threads(): ThreadsClient {
-        return (this._threads ??= new ThreadsClient(this._options));
-    }
-
-    public get messages(): MessagesClient {
-        return (this._messages ??= new MessagesClient(this._options));
-    }
-
-    public get drafts(): DraftsClient {
-        return (this._drafts ??= new DraftsClient(this._options));
-    }
-
-    public get webhooks(): WebhooksClient {
-        return (this._webhooks ??= new WebhooksClient(this._options));
     }
 
     public get credentials(): CredentialsClient {
         return (this._credentials ??= new CredentialsClient(this._options));
     }
 
-    public get browsers(): BrowsersClient {
-        return (this._browsers ??= new BrowsersClient(this._options));
-    }
-
-    public get lists(): ListsClient {
-        return (this._lists ??= new ListsClient(this._options));
-    }
-
-    public get forwarding(): ForwardingClient {
-        return (this._forwarding ??= new ForwardingClient(this._options));
-    }
-
-    public get smartLabels(): SmartLabelsClient {
-        return (this._smartLabels ??= new SmartLabelsClient(this._options));
-    }
-
-    public get metrics(): MetricsClient {
-        return (this._metrics ??= new MetricsClient(this._options));
-    }
-
-    public get events(): EventsClient {
-        return (this._events ??= new EventsClient(this._options));
+    public get accounts(): AccountsClient {
+        return (this._accounts ??= new AccountsClient(this._options));
     }
 
     public get aliases(): AliasesClient {
@@ -107,16 +71,52 @@ export class InboxesClient {
         return (this._apiKeys ??= new ApiKeysClient(this._options));
     }
 
-    public get accounts(): AccountsClient {
-        return (this._accounts ??= new AccountsClient(this._options));
+    public get browsers(): BrowsersClient {
+        return (this._browsers ??= new BrowsersClient(this._options));
     }
 
     public get calendar(): CalendarClient {
         return (this._calendar ??= new CalendarClient(this._options));
     }
 
+    public get drafts(): DraftsClient {
+        return (this._drafts ??= new DraftsClient(this._options));
+    }
+
+    public get events(): EventsClient {
+        return (this._events ??= new EventsClient(this._options));
+    }
+
     public get files(): FilesClient {
         return (this._files ??= new FilesClient(this._options));
+    }
+
+    public get forwarding(): ForwardingClient {
+        return (this._forwarding ??= new ForwardingClient(this._options));
+    }
+
+    public get lists(): ListsClient {
+        return (this._lists ??= new ListsClient(this._options));
+    }
+
+    public get messages(): MessagesClient {
+        return (this._messages ??= new MessagesClient(this._options));
+    }
+
+    public get metrics(): MetricsClient {
+        return (this._metrics ??= new MetricsClient(this._options));
+    }
+
+    public get smartLabels(): SmartLabelsClient {
+        return (this._smartLabels ??= new SmartLabelsClient(this._options));
+    }
+
+    public get threads(): ThreadsClient {
+        return (this._threads ??= new ThreadsClient(this._options));
+    }
+
+    public get webhooks(): WebhooksClient {
+        return (this._webhooks ??= new WebhooksClient(this._options));
     }
 
     /**

@@ -4,17 +4,19 @@ import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
-export const McpResource: core.serialization.ObjectSchema<serializers.McpResource.Raw, AgentMail.McpResource> =
-    core.serialization
-        .object({
-            uri: core.serialization.string(),
-            name: core.serialization.string(),
-            title: core.serialization.string().optional(),
-            description: core.serialization.string().optional(),
-            mimeType: core.serialization.string().optional(),
-            size: core.serialization.number().optional(),
-        })
-        .passthrough();
+export const McpResource: core.serialization.ObjectSchema<
+    serializers.credentials.McpResource.Raw,
+    AgentMail.credentials.McpResource
+> = core.serialization
+    .object({
+        uri: core.serialization.string(),
+        name: core.serialization.string(),
+        title: core.serialization.string().optional(),
+        description: core.serialization.string().optional(),
+        mimeType: core.serialization.string().optional(),
+        size: core.serialization.number().optional(),
+    })
+    .passthrough();
 
 export declare namespace McpResource {
     export interface Raw {

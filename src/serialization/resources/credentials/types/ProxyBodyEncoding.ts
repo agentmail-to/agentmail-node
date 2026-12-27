@@ -5,8 +5,8 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
 export const ProxyBodyEncoding: core.serialization.Schema<
-    serializers.ProxyBodyEncoding.Raw,
-    AgentMail.ProxyBodyEncoding
+    serializers.credentials.ProxyBodyEncoding.Raw,
+    AgentMail.credentials.ProxyBodyEncoding
 > = core.serialization.enum_(["utf8", "base64"]);
 
 export declare namespace ProxyBodyEncoding {

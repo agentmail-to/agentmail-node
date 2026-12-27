@@ -6,8 +6,8 @@ import type * as serializers from "../../../index.js";
 import { ProxyMethod } from "./ProxyMethod.js";
 
 export const ProxyCredentialRequest: core.serialization.ObjectSchema<
-    serializers.ProxyCredentialRequest.Raw,
-    AgentMail.ProxyCredentialRequest
+    serializers.credentials.ProxyCredentialRequest.Raw,
+    AgentMail.credentials.ProxyCredentialRequest
 > = core.serialization.object({
     method: ProxyMethod.optional(),
     url: core.serialization.string(),

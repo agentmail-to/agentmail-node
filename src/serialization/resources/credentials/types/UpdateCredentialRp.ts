@@ -5,8 +5,8 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
 export const UpdateCredentialRp: core.serialization.ObjectSchema<
-    serializers.UpdateCredentialRp.Raw,
-    AgentMail.UpdateCredentialRp
+    serializers.credentials.UpdateCredentialRp.Raw,
+    AgentMail.credentials.UpdateCredentialRp
 > = core.serialization.object({
     name: core.serialization.string().optionalNullable(),
 });

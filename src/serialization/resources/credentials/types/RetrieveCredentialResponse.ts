@@ -8,15 +8,15 @@ import { RetrievedSecret } from "./RetrievedSecret.js";
 import { RetrievedTotp } from "./RetrievedTotp.js";
 
 export const RetrieveCredentialResponse: core.serialization.Schema<
-    serializers.RetrieveCredentialResponse.Raw,
-    AgentMail.RetrieveCredentialResponse
+    serializers.credentials.RetrieveCredentialResponse.Raw,
+    AgentMail.credentials.RetrieveCredentialResponse
 > = core.serialization
     .union("type", {
         password: RetrievedPassword,
         totp: RetrievedTotp,
         secret: RetrievedSecret,
     })
-    .transform<AgentMail.RetrieveCredentialResponse>({
+    .transform<AgentMail.credentials.RetrieveCredentialResponse>({
         transform: (value) => value,
         untransform: (value) => value,
     });

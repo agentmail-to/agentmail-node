@@ -7,8 +7,8 @@ import { BaseCredential } from "./BaseCredential.js";
 import { PasswordUser } from "./PasswordUser.js";
 
 export const PasswordCredential: core.serialization.ObjectSchema<
-    serializers.PasswordCredential.Raw,
-    AgentMail.PasswordCredential
+    serializers.credentials.PasswordCredential.Raw,
+    AgentMail.credentials.PasswordCredential
 > = core.serialization
     .object({
         user: PasswordUser,

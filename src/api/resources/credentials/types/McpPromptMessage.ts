@@ -3,6 +3,6 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface McpPromptMessage {
-    role: AgentMail.McpPromptRole;
-    content: AgentMail.McpContent;
+    role: AgentMail.credentials.McpPromptRole;
+    content: AgentMail.credentials.McpContent;
 }

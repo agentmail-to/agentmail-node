@@ -9,8 +9,8 @@ import { PublicKeyCredentialRpEntity } from "./PublicKeyCredentialRpEntity.js";
 import { PublicKeyCredentialUserEntity } from "./PublicKeyCredentialUserEntity.js";
 
 export const PublicKeyCredentialCreationOptions: core.serialization.ObjectSchema<
-    serializers.PublicKeyCredentialCreationOptions.Raw,
-    AgentMail.PublicKeyCredentialCreationOptions
+    serializers.credentials.PublicKeyCredentialCreationOptions.Raw,
+    AgentMail.credentials.PublicKeyCredentialCreationOptions
 > = core.serialization
     .object({
         rp: PublicKeyCredentialRpEntity,

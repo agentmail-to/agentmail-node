@@ -3,19 +3,19 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface CredentialItem {
-    credentialId: AgentMail.CredentialId;
+    credentialId: AgentMail.credentials.CredentialId;
     organizationId: AgentMail.OrganizationId;
     podId?: string;
     inboxId?: string;
-    key?: AgentMail.CredentialKey;
-    type: AgentMail.CredentialType;
-    name?: AgentMail.CredentialName;
-    origins: AgentMail.CredentialOrigin[];
-    user?: AgentMail.CredentialUser;
-    rp?: AgentMail.CredentialRp;
-    totp?: AgentMail.TotpSettings;
-    auth?: AgentMail.ApiKeyAuth;
-    expiresAt?: AgentMail.CredentialExpiresAt;
+    key?: AgentMail.credentials.CredentialKey;
+    type: AgentMail.credentials.CredentialType;
+    name?: AgentMail.credentials.CredentialName;
+    origins: AgentMail.credentials.CredentialOrigin[];
+    user?: AgentMail.credentials.CredentialUser;
+    rp?: AgentMail.credentials.CredentialRp;
+    totp?: AgentMail.credentials.TotpSettings;
+    auth?: AgentMail.credentials.ApiKeyAuth;
+    expiresAt?: AgentMail.credentials.CredentialExpiresAt;
     createdAt: Date;
     updatedAt: Date;
 }

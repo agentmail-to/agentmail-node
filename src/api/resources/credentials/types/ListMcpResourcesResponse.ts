@@ -3,6 +3,6 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface ListMcpResourcesResponse {
-    resources: AgentMail.McpResource[];
+    resources: AgentMail.credentials.McpResource[];
     nextCursor?: string;
 }

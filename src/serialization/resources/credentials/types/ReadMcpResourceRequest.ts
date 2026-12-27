@@ -5,8 +5,8 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
 export const ReadMcpResourceRequest: core.serialization.ObjectSchema<
-    serializers.ReadMcpResourceRequest.Raw,
-    AgentMail.ReadMcpResourceRequest
+    serializers.credentials.ReadMcpResourceRequest.Raw,
+    AgentMail.credentials.ReadMcpResourceRequest
 > = core.serialization.object({
     uri: core.serialization.string(),
 });

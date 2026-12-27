@@ -4,8 +4,10 @@ import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
-export const OAuthStatus: core.serialization.Schema<serializers.OAuthStatus.Raw, AgentMail.OAuthStatus> =
-    core.serialization.enum_(["pending", "active", "needs_reauth"]);
+export const OAuthStatus: core.serialization.Schema<
+    serializers.credentials.OAuthStatus.Raw,
+    AgentMail.credentials.OAuthStatus
+> = core.serialization.enum_(["pending", "active", "needs_reauth"]);
 
 export declare namespace OAuthStatus {
     export type Raw = "pending" | "active" | "needs_reauth";

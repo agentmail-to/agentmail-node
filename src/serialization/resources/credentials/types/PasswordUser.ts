@@ -4,11 +4,13 @@ import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
-export const PasswordUser: core.serialization.ObjectSchema<serializers.PasswordUser.Raw, AgentMail.PasswordUser> =
-    core.serialization.object({
-        name: core.serialization.string(),
-        displayName: core.serialization.property("display_name", core.serialization.string().optional()),
-    });
+export const PasswordUser: core.serialization.ObjectSchema<
+    serializers.credentials.PasswordUser.Raw,
+    AgentMail.credentials.PasswordUser
+> = core.serialization.object({
+    name: core.serialization.string(),
+    displayName: core.serialization.property("display_name", core.serialization.string().optional()),
+});
 
 export declare namespace PasswordUser {
     export interface Raw {

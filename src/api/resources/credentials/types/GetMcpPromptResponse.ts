@@ -4,5 +4,5 @@ import type * as AgentMail from "../../../index.js";
 
 export interface GetMcpPromptResponse {
     description?: string;
-    messages: AgentMail.McpPromptMessage[];
+    messages: AgentMail.credentials.McpPromptMessage[];
 }

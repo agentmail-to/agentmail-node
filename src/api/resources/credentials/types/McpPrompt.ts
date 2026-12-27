@@ -6,7 +6,7 @@ export interface McpPrompt {
     name: string;
     title?: string;
     description?: string;
-    arguments?: AgentMail.McpPromptArgument[];
+    arguments?: AgentMail.credentials.McpPromptArgument[];
     /** Accepts any additional properties */
     [key: string]: any;
 }

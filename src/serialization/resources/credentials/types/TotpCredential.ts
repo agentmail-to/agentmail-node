@@ -7,13 +7,15 @@ import { BaseCredential } from "./BaseCredential.js";
 import { TotpSettings } from "./TotpSettings.js";
 import { TotpUser } from "./TotpUser.js";
 
-export const TotpCredential: core.serialization.ObjectSchema<serializers.TotpCredential.Raw, AgentMail.TotpCredential> =
-    core.serialization
-        .object({
-            user: TotpUser.optional(),
-            totp: TotpSettings,
-        })
-        .extend(BaseCredential);
+export const TotpCredential: core.serialization.ObjectSchema<
+    serializers.credentials.TotpCredential.Raw,
+    AgentMail.credentials.TotpCredential
+> = core.serialization
+    .object({
+        user: TotpUser.optional(),
+        totp: TotpSettings,
+    })
+    .extend(BaseCredential);
 
 export declare namespace TotpCredential {
     export interface Raw extends BaseCredential.Raw {

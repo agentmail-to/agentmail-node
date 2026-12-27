@@ -7,8 +7,8 @@ import { BaseCredential } from "./BaseCredential.js";
 import { CredentialPublicKey } from "./CredentialPublicKey.js";
 
 export const SigningKeyCredential: core.serialization.ObjectSchema<
-    serializers.SigningKeyCredential.Raw,
-    AgentMail.SigningKeyCredential
+    serializers.credentials.SigningKeyCredential.Raw,
+    AgentMail.credentials.SigningKeyCredential
 > = core.serialization
     .object({
         publicKey: core.serialization.property("public_key", CredentialPublicKey),

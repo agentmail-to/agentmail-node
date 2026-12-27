@@ -4,8 +4,10 @@ import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
-export const ProxyMethod: core.serialization.Schema<serializers.ProxyMethod.Raw, AgentMail.ProxyMethod> =
-    core.serialization.enum_(["GET", "POST", "PUT", "PATCH", "DELETE"]);
+export const ProxyMethod: core.serialization.Schema<
+    serializers.credentials.ProxyMethod.Raw,
+    AgentMail.credentials.ProxyMethod
+> = core.serialization.enum_(["GET", "POST", "PUT", "PATCH", "DELETE"]);
 
 export declare namespace ProxyMethod {
     export type Raw = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";

@@ -3,6 +3,6 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface RegisterPasskeyResponse {
-    credential: AgentMail.Credential;
-    registration: AgentMail.RegistrationResponse;
+    credential: AgentMail.credentials.Credential;
+    registration: AgentMail.credentials.RegistrationResponse;
 }

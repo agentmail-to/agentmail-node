@@ -3,7 +3,7 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface ProxyCredentialRequest {
-    method?: AgentMail.ProxyMethod;
+    method?: AgentMail.credentials.ProxyMethod;
     url: string;
     headers?: Record<string, string>;
     body?: string;

@@ -9,8 +9,8 @@ import { CredentialRp } from "./CredentialRp.js";
 import { CredentialUser } from "./CredentialUser.js";
 
 export const PasskeyCredential: core.serialization.ObjectSchema<
-    serializers.PasskeyCredential.Raw,
-    AgentMail.PasskeyCredential
+    serializers.credentials.PasskeyCredential.Raw,
+    AgentMail.credentials.PasskeyCredential
 > = core.serialization
     .object({
         user: CredentialUser,

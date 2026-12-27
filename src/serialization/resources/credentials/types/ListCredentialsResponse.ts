@@ -9,8 +9,8 @@ import { PageToken } from "../../../types/PageToken.js";
 import { CredentialItem } from "./CredentialItem.js";
 
 export const ListCredentialsResponse: core.serialization.ObjectSchema<
-    serializers.ListCredentialsResponse.Raw,
-    AgentMail.ListCredentialsResponse
+    serializers.credentials.ListCredentialsResponse.Raw,
+    AgentMail.credentials.ListCredentialsResponse
 > = core.serialization.object({
     count: Count,
     limit: Limit.optional(),

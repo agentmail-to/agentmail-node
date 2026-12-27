@@ -45,7 +45,13 @@ Instantiate and use the client with the following:
 import { AgentMailClient } from "agentmail";
 
 const client = new AgentMailClient({ apiKey: "YOUR_API_KEY" });
-await client.inboxes.create(undefined);
+await client.credentials.create({
+    type: "password",
+    origins: ["origins", "origins"],
+    user: {
+        name: "name"
+    }
+});
 ```
 
 ## Environments
@@ -68,7 +74,7 @@ following namespace:
 ```typescript
 import { AgentMail } from "agentmail";
 
-const request: AgentMail.ListInboxesRequest = {
+const request: AgentMail.ListCredentialsRequest = {
     ...
 };
 ```
@@ -82,7 +88,7 @@ will be thrown.
 import { AgentMailError } from "agentmail";
 
 try {
-    await client.inboxes.create(...);
+    await client.credentials.create(...);
 } catch (err) {
     if (err instanceof AgentMailError) {
         console.log(err.statusCode);
@@ -489,9 +495,9 @@ const text = new TextDecoder().decode(bytes);
 This SDK supports direct imports of subpackage clients, which allows JavaScript bundlers to tree-shake and include only the imported subpackage code. This results in much smaller bundle sizes.
 
 ```typescript
-import { InboxesClient } from 'agentmail/inboxes';
+import { CredentialsClient } from 'agentmail/credentials';
 
-const client = new InboxesClient({...});
+const client = new CredentialsClient({...});
 ```
 
 ### Additional Headers
@@ -508,7 +514,7 @@ const client = new AgentMailClient({
     }
 });
 
-const response = await client.inboxes.create(..., {
+const response = await client.credentials.create(..., {
     headers: {
         'X-Custom-Header': 'custom value'
     }
@@ -520,7 +526,7 @@ const response = await client.inboxes.create(..., {
 If you would like to send additional query string parameters as part of the request, use the `queryParams` request option.
 
 ```typescript
-const response = await client.inboxes.create(..., {
+const response = await client.credentials.create(..., {
     queryParams: {
         'customQueryParamKey': 'custom query param value'
     }
@@ -550,7 +556,7 @@ Which status codes are retried depends on the `retryStatusCodes` generator confi
 Use the `maxRetries` request option to configure this behavior.
 
 ```typescript
-const response = await client.inboxes.create(..., {
+const response = await client.credentials.create(..., {
     maxRetries: 0 // override maxRetries at the request level
 });
 ```
@@ -560,7 +566,7 @@ const response = await client.inboxes.create(..., {
 The SDK defaults to a 60 second timeout. Use the `timeoutInSeconds` option to configure this behavior.
 
 ```typescript
-const response = await client.inboxes.create(..., {
+const response = await client.credentials.create(..., {
     timeoutInSeconds: 30 // override timeout to 30s
 });
 ```
@@ -571,7 +577,7 @@ The SDK allows users to abort requests at any point by passing in an abort signa
 
 ```typescript
 const controller = new AbortController();
-const response = await client.inboxes.create(..., {
+const response = await client.credentials.create(..., {
     abortSignal: controller.signal
 });
 controller.abort(); // aborts the request
@@ -583,7 +589,7 @@ The SDK provides access to raw response data, including headers, through the `.w
 The `.withRawResponse()` method returns a promise that results to an object with a `data` and a `rawResponse` property.
 
 ```typescript
-const { data, rawResponse } = await client.inboxes.create(...).withRawResponse();
+const { data, rawResponse } = await client.credentials.create(...).withRawResponse();
 
 console.log(data);
 console.log(rawResponse.headers['X-My-Header']);

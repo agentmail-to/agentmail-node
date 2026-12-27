@@ -5,15 +5,17 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 import { McpPromptArgument } from "./McpPromptArgument.js";
 
-export const McpPrompt: core.serialization.ObjectSchema<serializers.McpPrompt.Raw, AgentMail.McpPrompt> =
-    core.serialization
-        .object({
-            name: core.serialization.string(),
-            title: core.serialization.string().optional(),
-            description: core.serialization.string().optional(),
-            arguments: core.serialization.list(McpPromptArgument).optional(),
-        })
-        .passthrough();
+export const McpPrompt: core.serialization.ObjectSchema<
+    serializers.credentials.McpPrompt.Raw,
+    AgentMail.credentials.McpPrompt
+> = core.serialization
+    .object({
+        name: core.serialization.string(),
+        title: core.serialization.string().optional(),
+        description: core.serialization.string().optional(),
+        arguments: core.serialization.list(McpPromptArgument).optional(),
+    })
+    .passthrough();
 
 export declare namespace McpPrompt {
     export interface Raw {

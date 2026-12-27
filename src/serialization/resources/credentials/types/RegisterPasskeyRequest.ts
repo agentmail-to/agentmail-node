@@ -8,8 +8,8 @@ import { CredentialName } from "./CredentialName.js";
 import { PublicKeyCredentialCreationOptions } from "./PublicKeyCredentialCreationOptions.js";
 
 export const RegisterPasskeyRequest: core.serialization.ObjectSchema<
-    serializers.RegisterPasskeyRequest.Raw,
-    AgentMail.RegisterPasskeyRequest
+    serializers.credentials.RegisterPasskeyRequest.Raw,
+    AgentMail.credentials.RegisterPasskeyRequest
 > = core.serialization.object({
     name: CredentialName.optional(),
     key: CredentialKey.optional(),

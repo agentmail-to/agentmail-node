@@ -6,16 +6,18 @@ import type * as serializers from "../../../index.js";
 import { ApiKeyHeaderAuth } from "./ApiKeyHeaderAuth.js";
 import { ApiKeyQueryAuth } from "./ApiKeyQueryAuth.js";
 
-export const ApiKeyAuth: core.serialization.Schema<serializers.ApiKeyAuth.Raw, AgentMail.ApiKeyAuth> =
-    core.serialization
-        .union("in", {
-            header: ApiKeyHeaderAuth,
-            query: ApiKeyQueryAuth,
-        })
-        .transform<AgentMail.ApiKeyAuth>({
-            transform: (value) => value,
-            untransform: (value) => value,
-        });
+export const ApiKeyAuth: core.serialization.Schema<
+    serializers.credentials.ApiKeyAuth.Raw,
+    AgentMail.credentials.ApiKeyAuth
+> = core.serialization
+    .union("in", {
+        header: ApiKeyHeaderAuth,
+        query: ApiKeyQueryAuth,
+    })
+    .transform<AgentMail.credentials.ApiKeyAuth>({
+        transform: (value) => value,
+        untransform: (value) => value,
+    });
 
 export declare namespace ApiKeyAuth {
     export type Raw = ApiKeyAuth.Header | ApiKeyAuth.Query;

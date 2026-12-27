@@ -5,13 +5,15 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 import { TotpAlgorithm } from "./TotpAlgorithm.js";
 
-export const TotpSettings: core.serialization.ObjectSchema<serializers.TotpSettings.Raw, AgentMail.TotpSettings> =
-    core.serialization.object({
-        algorithm: TotpAlgorithm.optional(),
-        digits: core.serialization.number().optional(),
-        period: core.serialization.number().optional(),
-        issuer: core.serialization.string().optional(),
-    });
+export const TotpSettings: core.serialization.ObjectSchema<
+    serializers.credentials.TotpSettings.Raw,
+    AgentMail.credentials.TotpSettings
+> = core.serialization.object({
+    algorithm: TotpAlgorithm.optional(),
+    digits: core.serialization.number().optional(),
+    period: core.serialization.number().optional(),
+    issuer: core.serialization.string().optional(),
+});
 
 export declare namespace TotpSettings {
     export interface Raw {

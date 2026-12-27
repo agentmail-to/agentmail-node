@@ -9,7 +9,6 @@ export * from "./browsers/client/requests/index.js";
 export * as browsers from "./browsers/index.js";
 export * from "./calendar/client/requests/index.js";
 export * as calendar from "./calendar/index.js";
-export * from "./credentials/client/requests/index.js";
 export * as credentials from "./credentials/index.js";
 export * from "./drafts/client/requests/index.js";
 export * as drafts from "./drafts/index.js";

@@ -5,8 +5,8 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
 export const PublicKeyCredentialUserEntity: core.serialization.ObjectSchema<
-    serializers.PublicKeyCredentialUserEntity.Raw,
-    AgentMail.PublicKeyCredentialUserEntity
+    serializers.credentials.PublicKeyCredentialUserEntity.Raw,
+    AgentMail.credentials.PublicKeyCredentialUserEntity
 > = core.serialization
     .object({
         id: core.serialization.string(),

@@ -5,8 +5,8 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
 export const McpPromptArgument: core.serialization.ObjectSchema<
-    serializers.McpPromptArgument.Raw,
-    AgentMail.McpPromptArgument
+    serializers.credentials.McpPromptArgument.Raw,
+    AgentMail.credentials.McpPromptArgument
 > = core.serialization
     .object({
         name: core.serialization.string(),

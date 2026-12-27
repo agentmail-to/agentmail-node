@@ -11,8 +11,8 @@ import { CreateSigningKeyCredential } from "./CreateSigningKeyCredential.js";
 import { CreateTotpCredential } from "./CreateTotpCredential.js";
 
 export const CreateCredentialRequest: core.serialization.Schema<
-    serializers.CreateCredentialRequest.Raw,
-    AgentMail.CreateCredentialRequest
+    serializers.credentials.CreateCredentialRequest.Raw,
+    AgentMail.credentials.CreateCredentialRequest
 > = core.serialization
     .union("type", {
         password: CreatePasswordCredential,
@@ -22,7 +22,7 @@ export const CreateCredentialRequest: core.serialization.Schema<
         api_key: CreateApiKeyCredential,
         oauth: CreateOAuthCredential,
     })
-    .transform<AgentMail.CreateCredentialRequest>({
+    .transform<AgentMail.credentials.CreateCredentialRequest>({
         transform: (value) => value,
         untransform: (value) => value,
     });

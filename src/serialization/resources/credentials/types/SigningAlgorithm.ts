@@ -4,8 +4,10 @@ import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
-export const SigningAlgorithm: core.serialization.Schema<serializers.SigningAlgorithm.Raw, AgentMail.SigningAlgorithm> =
-    core.serialization.enum_(["ECDSA_SHA_256", "ED25519"]);
+export const SigningAlgorithm: core.serialization.Schema<
+    serializers.credentials.SigningAlgorithm.Raw,
+    AgentMail.credentials.SigningAlgorithm
+> = core.serialization.enum_(["ECDSA_SHA_256", "ED25519"]);
 
 export declare namespace SigningAlgorithm {
     export type Raw = "ECDSA_SHA_256" | "ED25519";

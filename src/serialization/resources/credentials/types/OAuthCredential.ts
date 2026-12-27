@@ -7,8 +7,8 @@ import { BaseCredential } from "./BaseCredential.js";
 import { OAuthStatus } from "./OAuthStatus.js";
 
 export const OAuthCredential: core.serialization.ObjectSchema<
-    serializers.OAuthCredential.Raw,
-    AgentMail.OAuthCredential
+    serializers.credentials.OAuthCredential.Raw,
+    AgentMail.credentials.OAuthCredential
 > = core.serialization
     .object({
         resource: core.serialization.string(),

@@ -6,8 +6,8 @@ export interface RotateCredentialRequest {
     password?: string;
     seed?: string;
     otpauthUri?: string;
-    totp?: AgentMail.TotpSettings;
+    totp?: AgentMail.credentials.TotpSettings;
     value?: string;
     privateKey?: string;
-    expiresAt?: AgentMail.CredentialExpiresAt;
+    expiresAt?: AgentMail.credentials.CredentialExpiresAt;
 }

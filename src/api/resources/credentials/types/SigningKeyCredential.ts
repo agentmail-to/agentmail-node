@@ -2,6 +2,6 @@
 
 import type * as AgentMail from "../../../index.js";
 
-export interface SigningKeyCredential extends AgentMail.BaseCredential {
-    publicKey: AgentMail.CredentialPublicKey;
+export interface SigningKeyCredential extends AgentMail.credentials.BaseCredential {
+    publicKey: AgentMail.credentials.CredentialPublicKey;
 }

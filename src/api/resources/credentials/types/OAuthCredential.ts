@@ -2,9 +2,9 @@
 
 import type * as AgentMail from "../../../index.js";
 
-export interface OAuthCredential extends AgentMail.BaseCredential {
+export interface OAuthCredential extends AgentMail.credentials.BaseCredential {
     resource: string;
-    status?: AgentMail.OAuthStatus;
+    status?: AgentMail.credentials.OAuthStatus;
     grantedScopes?: string[];
     authorizationUrl?: string;
     authorizationExpiresAt?: Date;

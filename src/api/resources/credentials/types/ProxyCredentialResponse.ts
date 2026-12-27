@@ -6,5 +6,5 @@ export interface ProxyCredentialResponse {
     status: number;
     headers: Record<string, string>;
     body: string;
-    bodyEncoding: AgentMail.ProxyBodyEncoding;
+    bodyEncoding: AgentMail.credentials.ProxyBodyEncoding;
 }

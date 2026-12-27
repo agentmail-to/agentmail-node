@@ -5,7 +5,7 @@ import type * as AgentMail from "../../../index.js";
 export interface PublicKeyCredentialRequestOptions {
     challenge: string;
     rpId?: string;
-    allowCredentials?: AgentMail.PublicKeyCredentialDescriptor[];
+    allowCredentials?: AgentMail.credentials.PublicKeyCredentialDescriptor[];
     /** Accepts any additional properties */
     [key: string]: any;
 }

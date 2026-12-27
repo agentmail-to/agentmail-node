@@ -6,8 +6,8 @@ import type * as serializers from "../../../index.js";
 import { McpPrompt } from "./McpPrompt.js";
 
 export const ListMcpPromptsResponse: core.serialization.ObjectSchema<
-    serializers.ListMcpPromptsResponse.Raw,
-    AgentMail.ListMcpPromptsResponse
+    serializers.credentials.ListMcpPromptsResponse.Raw,
+    AgentMail.credentials.ListMcpPromptsResponse
 > = core.serialization.object({
     prompts: core.serialization.list(McpPrompt),
     nextCursor: core.serialization.string().optional(),

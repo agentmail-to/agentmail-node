@@ -7,8 +7,8 @@ import { CredentialId } from "./CredentialId.js";
 import { PublicKeyCredentialRequestOptions } from "./PublicKeyCredentialRequestOptions.js";
 
 export const AssertCredentialRequest: core.serialization.ObjectSchema<
-    serializers.AssertCredentialRequest.Raw,
-    AgentMail.AssertCredentialRequest
+    serializers.credentials.AssertCredentialRequest.Raw,
+    AgentMail.credentials.AssertCredentialRequest
 > = core.serialization.object({
     origin: core.serialization.string(),
     options: PublicKeyCredentialRequestOptions,

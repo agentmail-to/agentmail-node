@@ -4,7 +4,10 @@ import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
-export const McpTool: core.serialization.ObjectSchema<serializers.McpTool.Raw, AgentMail.McpTool> = core.serialization
+export const McpTool: core.serialization.ObjectSchema<
+    serializers.credentials.McpTool.Raw,
+    AgentMail.credentials.McpTool
+> = core.serialization
     .object({
         name: core.serialization.string(),
         title: core.serialization.string().optional(),

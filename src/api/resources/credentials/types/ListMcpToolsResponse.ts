@@ -3,6 +3,6 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface ListMcpToolsResponse {
-    tools: AgentMail.McpTool[];
+    tools: AgentMail.credentials.McpTool[];
     nextCursor?: string;
 }

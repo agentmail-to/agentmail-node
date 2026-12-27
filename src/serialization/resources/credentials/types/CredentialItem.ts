@@ -15,24 +15,26 @@ import { CredentialType } from "./CredentialType.js";
 import { CredentialUser } from "./CredentialUser.js";
 import { TotpSettings } from "./TotpSettings.js";
 
-export const CredentialItem: core.serialization.ObjectSchema<serializers.CredentialItem.Raw, AgentMail.CredentialItem> =
-    core.serialization.object({
-        credentialId: core.serialization.property("credential_id", CredentialId),
-        organizationId: core.serialization.property("organization_id", OrganizationId),
-        podId: core.serialization.property("pod_id", core.serialization.string().optional()),
-        inboxId: core.serialization.property("inbox_id", core.serialization.string().optional()),
-        key: CredentialKey.optional(),
-        type: CredentialType,
-        name: CredentialName.optional(),
-        origins: core.serialization.list(CredentialOrigin),
-        user: CredentialUser.optional(),
-        rp: CredentialRp.optional(),
-        totp: TotpSettings.optional(),
-        auth: ApiKeyAuth.optional(),
-        expiresAt: core.serialization.property("expires_at", CredentialExpiresAt.optional()),
-        createdAt: core.serialization.property("created_at", core.serialization.date()),
-        updatedAt: core.serialization.property("updated_at", core.serialization.date()),
-    });
+export const CredentialItem: core.serialization.ObjectSchema<
+    serializers.credentials.CredentialItem.Raw,
+    AgentMail.credentials.CredentialItem
+> = core.serialization.object({
+    credentialId: core.serialization.property("credential_id", CredentialId),
+    organizationId: core.serialization.property("organization_id", OrganizationId),
+    podId: core.serialization.property("pod_id", core.serialization.string().optional()),
+    inboxId: core.serialization.property("inbox_id", core.serialization.string().optional()),
+    key: CredentialKey.optional(),
+    type: CredentialType,
+    name: CredentialName.optional(),
+    origins: core.serialization.list(CredentialOrigin),
+    user: CredentialUser.optional(),
+    rp: CredentialRp.optional(),
+    totp: TotpSettings.optional(),
+    auth: ApiKeyAuth.optional(),
+    expiresAt: core.serialization.property("expires_at", CredentialExpiresAt.optional()),
+    createdAt: core.serialization.property("created_at", core.serialization.date()),
+    updatedAt: core.serialization.property("updated_at", core.serialization.date()),
+});
 
 export declare namespace CredentialItem {
     export interface Raw {

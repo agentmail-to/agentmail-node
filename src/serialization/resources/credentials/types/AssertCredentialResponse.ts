@@ -7,8 +7,8 @@ import { AuthenticationResponse } from "./AuthenticationResponse.js";
 import { CredentialId } from "./CredentialId.js";
 
 export const AssertCredentialResponse: core.serialization.ObjectSchema<
-    serializers.AssertCredentialResponse.Raw,
-    AgentMail.AssertCredentialResponse
+    serializers.credentials.AssertCredentialResponse.Raw,
+    AgentMail.credentials.AssertCredentialResponse
 > = core.serialization.object({
     credentialId: core.serialization.property("credential_id", CredentialId),
     assertion: AuthenticationResponse,

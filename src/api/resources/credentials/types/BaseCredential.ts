@@ -3,14 +3,14 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface BaseCredential {
-    credentialId: AgentMail.CredentialId;
+    credentialId: AgentMail.credentials.CredentialId;
     organizationId: AgentMail.OrganizationId;
     podId?: string;
     inboxId?: string;
-    key?: AgentMail.CredentialKey;
-    name?: AgentMail.CredentialName;
-    origins: AgentMail.CredentialOrigin[];
-    expiresAt?: AgentMail.CredentialExpiresAt;
+    key?: AgentMail.credentials.CredentialKey;
+    name?: AgentMail.credentials.CredentialName;
+    origins: AgentMail.credentials.CredentialOrigin[];
+    expiresAt?: AgentMail.credentials.CredentialExpiresAt;
     version: number;
     createdAt: Date;
     updatedAt: Date;

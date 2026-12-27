@@ -4,8 +4,10 @@ import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
-export const McpPromptRole: core.serialization.Schema<serializers.McpPromptRole.Raw, AgentMail.McpPromptRole> =
-    core.serialization.enum_(["user", "assistant"]);
+export const McpPromptRole: core.serialization.Schema<
+    serializers.credentials.McpPromptRole.Raw,
+    AgentMail.credentials.McpPromptRole
+> = core.serialization.enum_(["user", "assistant"]);
 
 export declare namespace McpPromptRole {
     export type Raw = "user" | "assistant";

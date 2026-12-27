@@ -1,6 +1,6 @@
 {
     "name": "agentmail",
-    "version": "0.5.68",
+    "version": "0.5.69",
     "private": false,
     "repository": {
         "type": "git",
@@ -34,6 +34,17 @@
             },
             "default": "./dist/cjs/serialization/index.js"
         },
+        "./credentials": {
+            "import": {
+                "types": "./dist/esm/api/resources/credentials/exports.d.mts",
+                "default": "./dist/esm/api/resources/credentials/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/credentials/exports.d.ts",
+                "default": "./dist/cjs/api/resources/credentials/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/credentials/exports.js"
+        },
         "./inboxes": {
             "import": {
                 "types": "./dist/esm/api/resources/inboxes/exports.d.mts",
@@ -45,6 +56,17 @@
             },
             "default": "./dist/cjs/api/resources/inboxes/exports.js"
         },
+        "./inboxes/credentials": {
+            "import": {
+                "types": "./dist/esm/api/resources/inboxes/resources/credentials/exports.d.mts",
+                "default": "./dist/esm/api/resources/inboxes/resources/credentials/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/inboxes/resources/credentials/exports.d.ts",
+                "default": "./dist/cjs/api/resources/inboxes/resources/credentials/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/inboxes/resources/credentials/exports.js"
+        },
         "./pods": {
             "import": {
                 "types": "./dist/esm/api/resources/pods/exports.d.mts",
@@ -55,6 +77,17 @@
                 "default": "./dist/cjs/api/resources/pods/exports.js"
             },
             "default": "./dist/cjs/api/resources/pods/exports.js"
+        },
+        "./pods/credentials": {
+            "import": {
+                "types": "./dist/esm/api/resources/pods/resources/credentials/exports.d.mts",
+                "default": "./dist/esm/api/resources/pods/resources/credentials/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/pods/resources/credentials/exports.d.ts",
+                "default": "./dist/cjs/api/resources/pods/resources/credentials/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/pods/resources/credentials/exports.js"
         },
         "./webhooks": {
             "import": {
@@ -155,16 +188,16 @@
             },
             "default": "./dist/cjs/api/resources/browsers/exports.js"
         },
-        "./credentials": {
+        "./credentials/mcp": {
             "import": {
-                "types": "./dist/esm/api/resources/credentials/exports.d.mts",
-                "default": "./dist/esm/api/resources/credentials/exports.mjs"
+                "types": "./dist/esm/api/resources/credentials/resources/mcp/exports.d.mts",
+                "default": "./dist/esm/api/resources/credentials/resources/mcp/exports.mjs"
             },
             "require": {
-                "types": "./dist/cjs/api/resources/credentials/exports.d.ts",
-                "default": "./dist/cjs/api/resources/credentials/exports.js"
+                "types": "./dist/cjs/api/resources/credentials/resources/mcp/exports.d.ts",
+                "default": "./dist/cjs/api/resources/credentials/resources/mcp/exports.js"
             },
-            "default": "./dist/cjs/api/resources/credentials/exports.js"
+            "default": "./dist/cjs/api/resources/credentials/resources/mcp/exports.js"
         },
         "./domains": {
             "import": {
@@ -254,16 +287,16 @@
             },
             "default": "./dist/cjs/api/resources/inboxes/resources/calendar/exports.js"
         },
-        "./inboxes/credentials": {
+        "./inboxes/credentials/mcp": {
             "import": {
-                "types": "./dist/esm/api/resources/inboxes/resources/credentials/exports.d.mts",
-                "default": "./dist/esm/api/resources/inboxes/resources/credentials/exports.mjs"
+                "types": "./dist/esm/api/resources/inboxes/resources/credentials/resources/mcp/exports.d.mts",
+                "default": "./dist/esm/api/resources/inboxes/resources/credentials/resources/mcp/exports.mjs"
             },
             "require": {
-                "types": "./dist/cjs/api/resources/inboxes/resources/credentials/exports.d.ts",
-                "default": "./dist/cjs/api/resources/inboxes/resources/credentials/exports.js"
+                "types": "./dist/cjs/api/resources/inboxes/resources/credentials/resources/mcp/exports.d.ts",
+                "default": "./dist/cjs/api/resources/inboxes/resources/credentials/resources/mcp/exports.js"
             },
-            "default": "./dist/cjs/api/resources/inboxes/resources/credentials/exports.js"
+            "default": "./dist/cjs/api/resources/inboxes/resources/credentials/resources/mcp/exports.js"
         },
         "./inboxes/drafts": {
             "import": {
@@ -474,16 +507,16 @@
             },
             "default": "./dist/cjs/api/resources/pods/resources/browsers/exports.js"
         },
-        "./pods/credentials": {
+        "./pods/credentials/mcp": {
             "import": {
-                "types": "./dist/esm/api/resources/pods/resources/credentials/exports.d.mts",
-                "default": "./dist/esm/api/resources/pods/resources/credentials/exports.mjs"
+                "types": "./dist/esm/api/resources/pods/resources/credentials/resources/mcp/exports.d.mts",
+                "default": "./dist/esm/api/resources/pods/resources/credentials/resources/mcp/exports.mjs"
             },
             "require": {
-                "types": "./dist/cjs/api/resources/pods/resources/credentials/exports.d.ts",
-                "default": "./dist/cjs/api/resources/pods/resources/credentials/exports.js"
+                "types": "./dist/cjs/api/resources/pods/resources/credentials/resources/mcp/exports.d.ts",
+                "default": "./dist/cjs/api/resources/pods/resources/credentials/resources/mcp/exports.js"
             },
-            "default": "./dist/cjs/api/resources/pods/resources/credentials/exports.js"
+            "default": "./dist/cjs/api/resources/pods/resources/credentials/resources/mcp/exports.js"
         },
         "./pods/domains": {
             "import": {

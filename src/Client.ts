@@ -34,6 +34,7 @@ export declare namespace AgentMailClient {
 
 export class AgentMailClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<AgentMailClient.Options>;
+    protected _credentials: CredentialsClient | undefined;
     protected _inboxes: InboxesClient | undefined;
     protected _pods: PodsClient | undefined;
     protected _webhooks: WebhooksClient | undefined;
@@ -45,7 +46,6 @@ export class AgentMailClient {
     protected _auditLogs: AuditLogsClient | undefined;
     protected _auth: AuthClient | undefined;
     protected _browsers: BrowsersClient | undefined;
-    protected _credentials: CredentialsClient | undefined;
     protected _domains: DomainsClient | undefined;
     protected _drafts: DraftsClient | undefined;
     protected _forwarding: ForwardingClient | undefined;
@@ -58,6 +58,10 @@ export class AgentMailClient {
 
     constructor(options: AgentMailClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
+    }
+
+    public get credentials(): CredentialsClient {
+        return (this._credentials ??= new CredentialsClient(this._options));
     }
 
     public get inboxes(): InboxesClient {
@@ -102,10 +106,6 @@ export class AgentMailClient {
 
     public get browsers(): BrowsersClient {
         return (this._browsers ??= new BrowsersClient(this._options));
-    }
-
-    public get credentials(): CredentialsClient {
-        return (this._credentials ??= new CredentialsClient(this._options));
     }
 
     public get domains(): DomainsClient {

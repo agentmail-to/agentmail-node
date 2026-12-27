@@ -21,7 +21,6 @@ export * from "./browsers/types/index.js";
 export * as calendar from "./calendar/index.js";
 export * from "./calendar/types/index.js";
 export * as credentials from "./credentials/index.js";
-export * from "./credentials/types/index.js";
 export * as domains from "./domains/index.js";
 export * from "./domains/types/index.js";
 export * as drafts from "./drafts/index.js";

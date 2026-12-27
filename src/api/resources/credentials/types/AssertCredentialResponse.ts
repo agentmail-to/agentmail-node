@@ -3,6 +3,6 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface AssertCredentialResponse {
-    credentialId: AgentMail.CredentialId;
-    assertion: AgentMail.AuthenticationResponse;
+    credentialId: AgentMail.credentials.CredentialId;
+    assertion: AgentMail.credentials.AuthenticationResponse;
 }

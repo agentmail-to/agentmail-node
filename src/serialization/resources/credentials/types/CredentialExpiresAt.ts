@@ -5,8 +5,8 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
 export const CredentialExpiresAt: core.serialization.Schema<
-    serializers.CredentialExpiresAt.Raw,
-    AgentMail.CredentialExpiresAt
+    serializers.credentials.CredentialExpiresAt.Raw,
+    AgentMail.credentials.CredentialExpiresAt
 > = core.serialization.date();
 
 export declare namespace CredentialExpiresAt {

@@ -2,6 +2,6 @@
 
 import type * as AgentMail from "../../../index.js";
 
-export interface PasswordCredential extends AgentMail.BaseCredential {
-    user: AgentMail.PasswordUser;
+export interface PasswordCredential extends AgentMail.credentials.BaseCredential {
+    user: AgentMail.credentials.PasswordUser;
 }

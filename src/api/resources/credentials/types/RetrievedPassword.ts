@@ -3,6 +3,6 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface RetrievedPassword {
-    user: AgentMail.CredentialUser;
+    user: AgentMail.credentials.CredentialUser;
     password: string;
 }

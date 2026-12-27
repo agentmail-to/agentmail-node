@@ -4,8 +4,10 @@ import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
-export const CredentialId: core.serialization.Schema<serializers.CredentialId.Raw, AgentMail.CredentialId> =
-    core.serialization.string();
+export const CredentialId: core.serialization.Schema<
+    serializers.credentials.CredentialId.Raw,
+    AgentMail.credentials.CredentialId
+> = core.serialization.string();
 
 export declare namespace CredentialId {
     export type Raw = string;

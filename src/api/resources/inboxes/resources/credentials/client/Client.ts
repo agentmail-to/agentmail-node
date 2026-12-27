@@ -9,6 +9,7 @@ import { handleNonStatusCodeError } from "../../../../../../errors/handleNonStat
 import * as errors from "../../../../../../errors/index.js";
 import * as serializers from "../../../../../../serialization/index.js";
 import * as AgentMail from "../../../../../index.js";
+import { McpClient } from "../resources/mcp/client/Client.js";
 
 export declare namespace CredentialsClient {
     export type Options = BaseClientOptions;
@@ -18,18 +19,23 @@ export declare namespace CredentialsClient {
 
 export class CredentialsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<CredentialsClient.Options>;
+    protected _mcp: McpClient | undefined;
 
     constructor(options: CredentialsClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
+    public get mcp(): McpClient {
+        return (this._mcp ??= new McpClient(this._options));
+    }
+
     /**
      * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.inboxes.ListInboxCredentialsRequest} request
+     * @param {AgentMail.inboxes.credentials.ListInboxCredentialsRequest} request
      * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link AgentMail.ValidationError}
-     * @throws {@link AgentMail.CredentialForbiddenError}
+     * @throws {@link AgentMail.credentials.CredentialForbiddenError}
      * @throws {@link AgentMail.NotFoundError}
      *
      * @example
@@ -37,17 +43,17 @@ export class CredentialsClient {
      */
     public list(
         inbox_id: AgentMail.inboxes.InboxId,
-        request: AgentMail.inboxes.ListInboxCredentialsRequest = {},
+        request: AgentMail.inboxes.credentials.ListInboxCredentialsRequest = {},
         requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.ListCredentialsResponse> {
+    ): core.HttpResponsePromise<AgentMail.credentials.ListCredentialsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__list(inbox_id, request, requestOptions));
     }
 
     private async __list(
         inbox_id: AgentMail.inboxes.InboxId,
-        request: AgentMail.inboxes.ListInboxCredentialsRequest = {},
+        request: AgentMail.inboxes.credentials.ListInboxCredentialsRequest = {},
         requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.ListCredentialsResponse>> {
+    ): Promise<core.WithRawResponse<AgentMail.credentials.ListCredentialsResponse>> {
         const { limit, pageToken, ascending, origin, rpId, site, name } = request;
         const _queryParams: Record<string, unknown> = {
             limit,
@@ -86,7 +92,7 @@ export class CredentialsClient {
         });
         if (_response.ok) {
             return {
-                data: serializers.ListCredentialsResponse.parseOrThrow(_response.body, {
+                data: serializers.credentials.ListCredentialsResponse.parseOrThrow(_response.body, {
                     unrecognizedObjectKeys: "passthrough",
                     allowUnrecognizedUnionMembers: true,
                     allowUnrecognizedEnumValues: true,
@@ -111,7 +117,7 @@ export class CredentialsClient {
                         _response.rawResponse,
                     );
                 case 403:
-                    throw new AgentMail.CredentialForbiddenError(
+                    throw new AgentMail.credentials.CredentialForbiddenError(
                         serializers.ErrorResponse.parseOrThrow(_response.error.body, {
                             unrecognizedObjectKeys: "passthrough",
                             allowUnrecognizedUnionMembers: true,
@@ -151,11 +157,11 @@ export class CredentialsClient {
 
     /**
      * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.inboxes.SearchInboxCredentialsRequest} request
+     * @param {AgentMail.inboxes.credentials.SearchInboxCredentialsRequest} request
      * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link AgentMail.ValidationError}
-     * @throws {@link AgentMail.CredentialForbiddenError}
+     * @throws {@link AgentMail.credentials.CredentialForbiddenError}
      * @throws {@link AgentMail.NotFoundError}
      *
      * @example
@@ -165,17 +171,17 @@ export class CredentialsClient {
      */
     public search(
         inbox_id: AgentMail.inboxes.InboxId,
-        request: AgentMail.inboxes.SearchInboxCredentialsRequest,
+        request: AgentMail.inboxes.credentials.SearchInboxCredentialsRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.ListCredentialsResponse> {
+    ): core.HttpResponsePromise<AgentMail.credentials.ListCredentialsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__search(inbox_id, request, requestOptions));
     }
 
     private async __search(
         inbox_id: AgentMail.inboxes.InboxId,
-        request: AgentMail.inboxes.SearchInboxCredentialsRequest,
+        request: AgentMail.inboxes.credentials.SearchInboxCredentialsRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.ListCredentialsResponse>> {
+    ): Promise<core.WithRawResponse<AgentMail.credentials.ListCredentialsResponse>> {
         const { q, limit, pageToken } = request;
         const _queryParams: Record<string, unknown> = {
             q,
@@ -210,7 +216,7 @@ export class CredentialsClient {
         });
         if (_response.ok) {
             return {
-                data: serializers.ListCredentialsResponse.parseOrThrow(_response.body, {
+                data: serializers.credentials.ListCredentialsResponse.parseOrThrow(_response.body, {
                     unrecognizedObjectKeys: "passthrough",
                     allowUnrecognizedUnionMembers: true,
                     allowUnrecognizedEnumValues: true,
@@ -235,7 +241,7 @@ export class CredentialsClient {
                         _response.rawResponse,
                     );
                 case 403:
-                    throw new AgentMail.CredentialForbiddenError(
+                    throw new AgentMail.credentials.CredentialForbiddenError(
                         serializers.ErrorResponse.parseOrThrow(_response.error.body, {
                             unrecognizedObjectKeys: "passthrough",
                             allowUnrecognizedUnionMembers: true,
@@ -275,11 +281,11 @@ export class CredentialsClient {
 
     /**
      * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.CreateCredentialRequest} request
+     * @param {AgentMail.credentials.CreateCredentialRequest} request
      * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link AgentMail.ValidationError}
-     * @throws {@link AgentMail.CredentialForbiddenError}
+     * @throws {@link AgentMail.credentials.CredentialForbiddenError}
      * @throws {@link AgentMail.NotFoundError}
      * @throws {@link AgentMail.ConflictError}
      *
@@ -294,17 +300,17 @@ export class CredentialsClient {
      */
     public create(
         inbox_id: AgentMail.inboxes.InboxId,
-        request: AgentMail.CreateCredentialRequest,
+        request: AgentMail.credentials.CreateCredentialRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.Credential> {
+    ): core.HttpResponsePromise<AgentMail.credentials.Credential> {
         return core.HttpResponsePromise.fromPromise(this.__create(inbox_id, request, requestOptions));
     }
 
     private async __create(
         inbox_id: AgentMail.inboxes.InboxId,
-        request: AgentMail.CreateCredentialRequest,
+        request: AgentMail.credentials.CreateCredentialRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.Credential>> {
+    ): Promise<core.WithRawResponse<AgentMail.credentials.Credential>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -323,7 +329,7 @@ export class CredentialsClient {
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: serializers.CreateCredentialRequest.jsonOrThrow(request, {
+            body: serializers.credentials.CreateCredentialRequest.jsonOrThrow(request, {
                 unrecognizedObjectKeys: "strip",
                 omitUndefined: true,
             }),
@@ -335,7 +341,7 @@ export class CredentialsClient {
         });
         if (_response.ok) {
             return {
-                data: serializers.Credential.parseOrThrow(_response.body, {
+                data: serializers.credentials.Credential.parseOrThrow(_response.body, {
                     unrecognizedObjectKeys: "passthrough",
                     allowUnrecognizedUnionMembers: true,
                     allowUnrecognizedEnumValues: true,
@@ -360,7 +366,7 @@ export class CredentialsClient {
                         _response.rawResponse,
                     );
                 case 403:
-                    throw new AgentMail.CredentialForbiddenError(
+                    throw new AgentMail.credentials.CredentialForbiddenError(
                         serializers.ErrorResponse.parseOrThrow(_response.error.body, {
                             unrecognizedObjectKeys: "passthrough",
                             allowUnrecognizedUnionMembers: true,
@@ -411,11 +417,11 @@ export class CredentialsClient {
 
     /**
      * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.RegisterPasskeyRequest} request
+     * @param {AgentMail.credentials.RegisterPasskeyRequest} request
      * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link AgentMail.ValidationError}
-     * @throws {@link AgentMail.CredentialForbiddenError}
+     * @throws {@link AgentMail.credentials.CredentialForbiddenError}
      * @throws {@link AgentMail.NotFoundError}
      * @throws {@link AgentMail.ConflictError}
      *
@@ -433,17 +439,17 @@ export class CredentialsClient {
      */
     public register(
         inbox_id: AgentMail.inboxes.InboxId,
-        request: AgentMail.RegisterPasskeyRequest,
+        request: AgentMail.credentials.RegisterPasskeyRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.RegisterPasskeyResponse> {
+    ): core.HttpResponsePromise<AgentMail.credentials.RegisterPasskeyResponse> {
         return core.HttpResponsePromise.fromPromise(this.__register(inbox_id, request, requestOptions));
     }
 
     private async __register(
         inbox_id: AgentMail.inboxes.InboxId,
-        request: AgentMail.RegisterPasskeyRequest,
+        request: AgentMail.credentials.RegisterPasskeyRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.RegisterPasskeyResponse>> {
+    ): Promise<core.WithRawResponse<AgentMail.credentials.RegisterPasskeyResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -462,7 +468,7 @@ export class CredentialsClient {
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: serializers.RegisterPasskeyRequest.jsonOrThrow(request, {
+            body: serializers.credentials.RegisterPasskeyRequest.jsonOrThrow(request, {
                 unrecognizedObjectKeys: "strip",
                 omitUndefined: true,
             }),
@@ -474,7 +480,7 @@ export class CredentialsClient {
         });
         if (_response.ok) {
             return {
-                data: serializers.RegisterPasskeyResponse.parseOrThrow(_response.body, {
+                data: serializers.credentials.RegisterPasskeyResponse.parseOrThrow(_response.body, {
                     unrecognizedObjectKeys: "passthrough",
                     allowUnrecognizedUnionMembers: true,
                     allowUnrecognizedEnumValues: true,
@@ -499,7 +505,7 @@ export class CredentialsClient {
                         _response.rawResponse,
                     );
                 case 403:
-                    throw new AgentMail.CredentialForbiddenError(
+                    throw new AgentMail.credentials.CredentialForbiddenError(
                         serializers.ErrorResponse.parseOrThrow(_response.error.body, {
                             unrecognizedObjectKeys: "passthrough",
                             allowUnrecognizedUnionMembers: true,
@@ -550,11 +556,11 @@ export class CredentialsClient {
 
     /**
      * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.AssertCredentialRequest} request
+     * @param {AgentMail.credentials.AssertCredentialRequest} request
      * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link AgentMail.ValidationError}
-     * @throws {@link AgentMail.CredentialForbiddenError}
+     * @throws {@link AgentMail.credentials.CredentialForbiddenError}
      * @throws {@link AgentMail.NotFoundError}
      * @throws {@link AgentMail.ConflictError}
      *
@@ -568,17 +574,17 @@ export class CredentialsClient {
      */
     public assert(
         inbox_id: AgentMail.inboxes.InboxId,
-        request: AgentMail.AssertCredentialRequest,
+        request: AgentMail.credentials.AssertCredentialRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.AssertCredentialResponse> {
+    ): core.HttpResponsePromise<AgentMail.credentials.AssertCredentialResponse> {
         return core.HttpResponsePromise.fromPromise(this.__assert(inbox_id, request, requestOptions));
     }
 
     private async __assert(
         inbox_id: AgentMail.inboxes.InboxId,
-        request: AgentMail.AssertCredentialRequest,
+        request: AgentMail.credentials.AssertCredentialRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.AssertCredentialResponse>> {
+    ): Promise<core.WithRawResponse<AgentMail.credentials.AssertCredentialResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -597,7 +603,7 @@ export class CredentialsClient {
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: serializers.AssertCredentialRequest.jsonOrThrow(request, {
+            body: serializers.credentials.AssertCredentialRequest.jsonOrThrow(request, {
                 unrecognizedObjectKeys: "strip",
                 omitUndefined: true,
             }),
@@ -609,7 +615,7 @@ export class CredentialsClient {
         });
         if (_response.ok) {
             return {
-                data: serializers.AssertCredentialResponse.parseOrThrow(_response.body, {
+                data: serializers.credentials.AssertCredentialResponse.parseOrThrow(_response.body, {
                     unrecognizedObjectKeys: "passthrough",
                     allowUnrecognizedUnionMembers: true,
                     allowUnrecognizedEnumValues: true,
@@ -634,7 +640,7 @@ export class CredentialsClient {
                         _response.rawResponse,
                     );
                 case 403:
-                    throw new AgentMail.CredentialForbiddenError(
+                    throw new AgentMail.credentials.CredentialForbiddenError(
                         serializers.ErrorResponse.parseOrThrow(_response.error.body, {
                             unrecognizedObjectKeys: "passthrough",
                             allowUnrecognizedUnionMembers: true,
@@ -685,10 +691,10 @@ export class CredentialsClient {
 
     /**
      * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.CredentialId} credential_id
+     * @param {AgentMail.credentials.CredentialId} credential_id
      * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link AgentMail.CredentialForbiddenError}
+     * @throws {@link AgentMail.credentials.CredentialForbiddenError}
      * @throws {@link AgentMail.NotFoundError}
      *
      * @example
@@ -696,17 +702,17 @@ export class CredentialsClient {
      */
     public get(
         inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
+        credential_id: AgentMail.credentials.CredentialId,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.Credential> {
+    ): core.HttpResponsePromise<AgentMail.credentials.Credential> {
         return core.HttpResponsePromise.fromPromise(this.__get(inbox_id, credential_id, requestOptions));
     }
 
     private async __get(
         inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
+        credential_id: AgentMail.credentials.CredentialId,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.Credential>> {
+    ): Promise<core.WithRawResponse<AgentMail.credentials.Credential>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -718,7 +724,7 @@ export class CredentialsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     ((await core.Supplier.get(this._options.environment)) ?? environments.AgentMailEnvironment.Prod)
                         .http,
-                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}`,
+                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.credentials.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}`,
             ),
             method: "GET",
             headers: _headers,
@@ -731,7 +737,7 @@ export class CredentialsClient {
         });
         if (_response.ok) {
             return {
-                data: serializers.Credential.parseOrThrow(_response.body, {
+                data: serializers.credentials.Credential.parseOrThrow(_response.body, {
                     unrecognizedObjectKeys: "passthrough",
                     allowUnrecognizedUnionMembers: true,
                     allowUnrecognizedEnumValues: true,
@@ -745,7 +751,7 @@ export class CredentialsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 403:
-                    throw new AgentMail.CredentialForbiddenError(
+                    throw new AgentMail.credentials.CredentialForbiddenError(
                         serializers.ErrorResponse.parseOrThrow(_response.error.body, {
                             unrecognizedObjectKeys: "passthrough",
                             allowUnrecognizedUnionMembers: true,
@@ -785,12 +791,12 @@ export class CredentialsClient {
 
     /**
      * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.CredentialId} credential_id
-     * @param {AgentMail.UpdateCredentialRequest} request
+     * @param {AgentMail.credentials.CredentialId} credential_id
+     * @param {AgentMail.credentials.UpdateCredentialRequest} request
      * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link AgentMail.ValidationError}
-     * @throws {@link AgentMail.CredentialForbiddenError}
+     * @throws {@link AgentMail.credentials.CredentialForbiddenError}
      * @throws {@link AgentMail.NotFoundError}
      * @throws {@link AgentMail.ConflictError}
      *
@@ -799,19 +805,19 @@ export class CredentialsClient {
      */
     public update(
         inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.UpdateCredentialRequest,
+        credential_id: AgentMail.credentials.CredentialId,
+        request: AgentMail.credentials.UpdateCredentialRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.Credential> {
+    ): core.HttpResponsePromise<AgentMail.credentials.Credential> {
         return core.HttpResponsePromise.fromPromise(this.__update(inbox_id, credential_id, request, requestOptions));
     }
 
     private async __update(
         inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.UpdateCredentialRequest,
+        credential_id: AgentMail.credentials.CredentialId,
+        request: AgentMail.credentials.UpdateCredentialRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.Credential>> {
+    ): Promise<core.WithRawResponse<AgentMail.credentials.Credential>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -823,14 +829,14 @@ export class CredentialsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     ((await core.Supplier.get(this._options.environment)) ?? environments.AgentMailEnvironment.Prod)
                         .http,
-                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}`,
+                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.credentials.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}`,
             ),
             method: "PATCH",
             headers: _headers,
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: serializers.UpdateCredentialRequest.jsonOrThrow(request, {
+            body: serializers.credentials.UpdateCredentialRequest.jsonOrThrow(request, {
                 unrecognizedObjectKeys: "strip",
                 omitUndefined: true,
             }),
@@ -842,7 +848,7 @@ export class CredentialsClient {
         });
         if (_response.ok) {
             return {
-                data: serializers.Credential.parseOrThrow(_response.body, {
+                data: serializers.credentials.Credential.parseOrThrow(_response.body, {
                     unrecognizedObjectKeys: "passthrough",
                     allowUnrecognizedUnionMembers: true,
                     allowUnrecognizedEnumValues: true,
@@ -867,7 +873,7 @@ export class CredentialsClient {
                         _response.rawResponse,
                     );
                 case 403:
-                    throw new AgentMail.CredentialForbiddenError(
+                    throw new AgentMail.credentials.CredentialForbiddenError(
                         serializers.ErrorResponse.parseOrThrow(_response.error.body, {
                             unrecognizedObjectKeys: "passthrough",
                             allowUnrecognizedUnionMembers: true,
@@ -918,12 +924,12 @@ export class CredentialsClient {
 
     /**
      * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.CredentialId} credential_id
-     * @param {AgentMail.RotateCredentialRequest} request
+     * @param {AgentMail.credentials.CredentialId} credential_id
+     * @param {AgentMail.credentials.RotateCredentialRequest} request
      * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link AgentMail.ValidationError}
-     * @throws {@link AgentMail.CredentialForbiddenError}
+     * @throws {@link AgentMail.credentials.CredentialForbiddenError}
      * @throws {@link AgentMail.NotFoundError}
      * @throws {@link AgentMail.ConflictError}
      *
@@ -932,19 +938,19 @@ export class CredentialsClient {
      */
     public rotate(
         inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request?: AgentMail.RotateCredentialRequest,
+        credential_id: AgentMail.credentials.CredentialId,
+        request?: AgentMail.credentials.RotateCredentialRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.Credential> {
+    ): core.HttpResponsePromise<AgentMail.credentials.Credential> {
         return core.HttpResponsePromise.fromPromise(this.__rotate(inbox_id, credential_id, request, requestOptions));
     }
 
     private async __rotate(
         inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request?: AgentMail.RotateCredentialRequest,
+        credential_id: AgentMail.credentials.CredentialId,
+        request?: AgentMail.credentials.RotateCredentialRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.Credential>> {
+    ): Promise<core.WithRawResponse<AgentMail.credentials.Credential>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -956,7 +962,7 @@ export class CredentialsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     ((await core.Supplier.get(this._options.environment)) ?? environments.AgentMailEnvironment.Prod)
                         .http,
-                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}/rotate`,
+                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.credentials.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}/rotate`,
             ),
             method: "POST",
             headers: _headers,
@@ -975,7 +981,7 @@ export class CredentialsClient {
         });
         if (_response.ok) {
             return {
-                data: serializers.Credential.parseOrThrow(_response.body, {
+                data: serializers.credentials.Credential.parseOrThrow(_response.body, {
                     unrecognizedObjectKeys: "passthrough",
                     allowUnrecognizedUnionMembers: true,
                     allowUnrecognizedEnumValues: true,
@@ -1000,7 +1006,7 @@ export class CredentialsClient {
                         _response.rawResponse,
                     );
                 case 403:
-                    throw new AgentMail.CredentialForbiddenError(
+                    throw new AgentMail.credentials.CredentialForbiddenError(
                         serializers.ErrorResponse.parseOrThrow(_response.error.body, {
                             unrecognizedObjectKeys: "passthrough",
                             allowUnrecognizedUnionMembers: true,
@@ -1051,10 +1057,10 @@ export class CredentialsClient {
 
     /**
      * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.CredentialId} credential_id
+     * @param {AgentMail.credentials.CredentialId} credential_id
      * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link AgentMail.CredentialForbiddenError}
+     * @throws {@link AgentMail.credentials.CredentialForbiddenError}
      * @throws {@link AgentMail.NotFoundError}
      *
      * @example
@@ -1062,7 +1068,7 @@ export class CredentialsClient {
      */
     public delete(
         inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
+        credential_id: AgentMail.credentials.CredentialId,
         requestOptions?: CredentialsClient.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__delete(inbox_id, credential_id, requestOptions));
@@ -1070,7 +1076,7 @@ export class CredentialsClient {
 
     private async __delete(
         inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
+        credential_id: AgentMail.credentials.CredentialId,
         requestOptions?: CredentialsClient.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
@@ -1084,7 +1090,7 @@ export class CredentialsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     ((await core.Supplier.get(this._options.environment)) ?? environments.AgentMailEnvironment.Prod)
                         .http,
-                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}`,
+                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.credentials.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -1102,7 +1108,7 @@ export class CredentialsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 403:
-                    throw new AgentMail.CredentialForbiddenError(
+                    throw new AgentMail.credentials.CredentialForbiddenError(
                         serializers.ErrorResponse.parseOrThrow(_response.error.body, {
                             unrecognizedObjectKeys: "passthrough",
                             allowUnrecognizedUnionMembers: true,
@@ -1142,12 +1148,12 @@ export class CredentialsClient {
 
     /**
      * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.CredentialId} credential_id
-     * @param {AgentMail.RetrieveCredentialRequest} request
+     * @param {AgentMail.credentials.CredentialId} credential_id
+     * @param {AgentMail.credentials.RetrieveCredentialRequest} request
      * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link AgentMail.ValidationError}
-     * @throws {@link AgentMail.CredentialForbiddenError}
+     * @throws {@link AgentMail.credentials.CredentialForbiddenError}
      * @throws {@link AgentMail.NotFoundError}
      * @throws {@link AgentMail.ConflictError}
      *
@@ -1156,19 +1162,19 @@ export class CredentialsClient {
      */
     public retrieve(
         inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.RetrieveCredentialRequest,
+        credential_id: AgentMail.credentials.CredentialId,
+        request: AgentMail.credentials.RetrieveCredentialRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.RetrieveCredentialResponse> {
+    ): core.HttpResponsePromise<AgentMail.credentials.RetrieveCredentialResponse> {
         return core.HttpResponsePromise.fromPromise(this.__retrieve(inbox_id, credential_id, request, requestOptions));
     }
 
     private async __retrieve(
         inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.RetrieveCredentialRequest,
+        credential_id: AgentMail.credentials.CredentialId,
+        request: AgentMail.credentials.RetrieveCredentialRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.RetrieveCredentialResponse>> {
+    ): Promise<core.WithRawResponse<AgentMail.credentials.RetrieveCredentialResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1180,14 +1186,14 @@ export class CredentialsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     ((await core.Supplier.get(this._options.environment)) ?? environments.AgentMailEnvironment.Prod)
                         .http,
-                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}/retrieve`,
+                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.credentials.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}/retrieve`,
             ),
             method: "POST",
             headers: _headers,
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: serializers.RetrieveCredentialRequest.jsonOrThrow(request, {
+            body: serializers.credentials.RetrieveCredentialRequest.jsonOrThrow(request, {
                 unrecognizedObjectKeys: "strip",
                 omitUndefined: true,
             }),
@@ -1199,7 +1205,7 @@ export class CredentialsClient {
         });
         if (_response.ok) {
             return {
-                data: serializers.RetrieveCredentialResponse.parseOrThrow(_response.body, {
+                data: serializers.credentials.RetrieveCredentialResponse.parseOrThrow(_response.body, {
                     unrecognizedObjectKeys: "passthrough",
                     allowUnrecognizedUnionMembers: true,
                     allowUnrecognizedEnumValues: true,
@@ -1224,7 +1230,7 @@ export class CredentialsClient {
                         _response.rawResponse,
                     );
                 case 403:
-                    throw new AgentMail.CredentialForbiddenError(
+                    throw new AgentMail.credentials.CredentialForbiddenError(
                         serializers.ErrorResponse.parseOrThrow(_response.error.body, {
                             unrecognizedObjectKeys: "passthrough",
                             allowUnrecognizedUnionMembers: true,
@@ -1275,12 +1281,12 @@ export class CredentialsClient {
 
     /**
      * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.CredentialId} credential_id
-     * @param {AgentMail.SignCredentialRequest} request
+     * @param {AgentMail.credentials.CredentialId} credential_id
+     * @param {AgentMail.credentials.SignCredentialRequest} request
      * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link AgentMail.ValidationError}
-     * @throws {@link AgentMail.CredentialForbiddenError}
+     * @throws {@link AgentMail.credentials.CredentialForbiddenError}
      * @throws {@link AgentMail.NotFoundError}
      * @throws {@link AgentMail.ConflictError}
      *
@@ -1291,19 +1297,19 @@ export class CredentialsClient {
      */
     public sign(
         inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.SignCredentialRequest,
+        credential_id: AgentMail.credentials.CredentialId,
+        request: AgentMail.credentials.SignCredentialRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.SignCredentialResponse> {
+    ): core.HttpResponsePromise<AgentMail.credentials.SignCredentialResponse> {
         return core.HttpResponsePromise.fromPromise(this.__sign(inbox_id, credential_id, request, requestOptions));
     }
 
     private async __sign(
         inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.SignCredentialRequest,
+        credential_id: AgentMail.credentials.CredentialId,
+        request: AgentMail.credentials.SignCredentialRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.SignCredentialResponse>> {
+    ): Promise<core.WithRawResponse<AgentMail.credentials.SignCredentialResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1315,14 +1321,14 @@ export class CredentialsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     ((await core.Supplier.get(this._options.environment)) ?? environments.AgentMailEnvironment.Prod)
                         .http,
-                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}/sign`,
+                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.credentials.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}/sign`,
             ),
             method: "POST",
             headers: _headers,
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: serializers.SignCredentialRequest.jsonOrThrow(request, {
+            body: serializers.credentials.SignCredentialRequest.jsonOrThrow(request, {
                 unrecognizedObjectKeys: "strip",
                 omitUndefined: true,
             }),
@@ -1334,7 +1340,7 @@ export class CredentialsClient {
         });
         if (_response.ok) {
             return {
-                data: serializers.SignCredentialResponse.parseOrThrow(_response.body, {
+                data: serializers.credentials.SignCredentialResponse.parseOrThrow(_response.body, {
                     unrecognizedObjectKeys: "passthrough",
                     allowUnrecognizedUnionMembers: true,
                     allowUnrecognizedEnumValues: true,
@@ -1359,7 +1365,7 @@ export class CredentialsClient {
                         _response.rawResponse,
                     );
                 case 403:
-                    throw new AgentMail.CredentialForbiddenError(
+                    throw new AgentMail.credentials.CredentialForbiddenError(
                         serializers.ErrorResponse.parseOrThrow(_response.error.body, {
                             unrecognizedObjectKeys: "passthrough",
                             allowUnrecognizedUnionMembers: true,
@@ -1414,12 +1420,12 @@ export class CredentialsClient {
      * To stream the answer, or to call the API with its own SDK, use the stream route instead: see [Streaming API Calls With a Stored Key](https://docs.agentmail.to/proxy-stream).
      *
      * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.CredentialId} credential_id
-     * @param {AgentMail.ProxyCredentialRequest} request
+     * @param {AgentMail.credentials.CredentialId} credential_id
+     * @param {AgentMail.credentials.ProxyCredentialRequest} request
      * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link AgentMail.ValidationError}
-     * @throws {@link AgentMail.CredentialForbiddenError}
+     * @throws {@link AgentMail.credentials.CredentialForbiddenError}
      * @throws {@link AgentMail.NotFoundError}
      * @throws {@link AgentMail.ConflictError}
      * @throws {@link AgentMail.UnprocessableError}
@@ -1431,19 +1437,19 @@ export class CredentialsClient {
      */
     public proxy(
         inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.ProxyCredentialRequest,
+        credential_id: AgentMail.credentials.CredentialId,
+        request: AgentMail.credentials.ProxyCredentialRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.ProxyCredentialResponse> {
+    ): core.HttpResponsePromise<AgentMail.credentials.ProxyCredentialResponse> {
         return core.HttpResponsePromise.fromPromise(this.__proxy(inbox_id, credential_id, request, requestOptions));
     }
 
     private async __proxy(
         inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.ProxyCredentialRequest,
+        credential_id: AgentMail.credentials.CredentialId,
+        request: AgentMail.credentials.ProxyCredentialRequest,
         requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.ProxyCredentialResponse>> {
+    ): Promise<core.WithRawResponse<AgentMail.credentials.ProxyCredentialResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1455,14 +1461,14 @@ export class CredentialsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     ((await core.Supplier.get(this._options.environment)) ?? environments.AgentMailEnvironment.Prod)
                         .http,
-                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}/proxy`,
+                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.credentials.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}/proxy`,
             ),
             method: "POST",
             headers: _headers,
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: serializers.ProxyCredentialRequest.jsonOrThrow(request, {
+            body: serializers.credentials.ProxyCredentialRequest.jsonOrThrow(request, {
                 unrecognizedObjectKeys: "strip",
                 omitUndefined: true,
             }),
@@ -1474,7 +1480,7 @@ export class CredentialsClient {
         });
         if (_response.ok) {
             return {
-                data: serializers.ProxyCredentialResponse.parseOrThrow(_response.body, {
+                data: serializers.credentials.ProxyCredentialResponse.parseOrThrow(_response.body, {
                     unrecognizedObjectKeys: "passthrough",
                     allowUnrecognizedUnionMembers: true,
                     allowUnrecognizedEnumValues: true,
@@ -1499,7 +1505,7 @@ export class CredentialsClient {
                         _response.rawResponse,
                     );
                 case 403:
-                    throw new AgentMail.CredentialForbiddenError(
+                    throw new AgentMail.credentials.CredentialForbiddenError(
                         serializers.ErrorResponse.parseOrThrow(_response.error.body, {
                             unrecognizedObjectKeys: "passthrough",
                             allowUnrecognizedUnionMembers: true,
@@ -1556,1049 +1562,6 @@ export class CredentialsClient {
             _response.rawResponse,
             "POST",
             "/v0/inboxes/{inbox_id}/credentials/{credential_id}/proxy",
-        );
-    }
-
-    /**
-     * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.CredentialId} credential_id
-     * @param {AgentMail.inboxes.ListInboxMcpToolsRequest} request
-     * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link AgentMail.ValidationError}
-     * @throws {@link AgentMail.CredentialForbiddenError}
-     * @throws {@link AgentMail.NotFoundError}
-     * @throws {@link AgentMail.ConflictError}
-     * @throws {@link AgentMail.UnprocessableError}
-     *
-     * @example
-     *     await client.inboxes.credentials.listMcpTools("inbox_id", "credential_id")
-     */
-    public listMcpTools(
-        inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.inboxes.ListInboxMcpToolsRequest = {},
-        requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.ListMcpToolsResponse> {
-        return core.HttpResponsePromise.fromPromise(
-            this.__listMcpTools(inbox_id, credential_id, request, requestOptions),
-        );
-    }
-
-    private async __listMcpTools(
-        inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.inboxes.ListInboxMcpToolsRequest = {},
-        requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.ListMcpToolsResponse>> {
-        const { cursor } = request;
-        const _queryParams: Record<string, unknown> = {
-            cursor,
-        };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    ((await core.Supplier.get(this._options.environment)) ?? environments.AgentMailEnvironment.Prod)
-                        .http,
-                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}/mcp/tools/list`,
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return {
-                data: serializers.ListMcpToolsResponse.parseOrThrow(_response.body, {
-                    unrecognizedObjectKeys: "passthrough",
-                    allowUnrecognizedUnionMembers: true,
-                    allowUnrecognizedEnumValues: true,
-                    skipValidation: true,
-                    breadcrumbsPrefix: ["response"],
-                }),
-                rawResponse: _response.rawResponse,
-            };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 400:
-                    throw new AgentMail.ValidationError(
-                        serializers.ValidationErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 403:
-                    throw new AgentMail.CredentialForbiddenError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 404:
-                    throw new AgentMail.NotFoundError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 409:
-                    throw new AgentMail.ConflictError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 422:
-                    throw new AgentMail.UnprocessableError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.AgentMailError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "GET",
-            "/v0/inboxes/{inbox_id}/credentials/{credential_id}/mcp/tools/list",
-        );
-    }
-
-    /**
-     * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.CredentialId} credential_id
-     * @param {AgentMail.CallMcpToolRequest} request
-     * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link AgentMail.ValidationError}
-     * @throws {@link AgentMail.CredentialForbiddenError}
-     * @throws {@link AgentMail.NotFoundError}
-     * @throws {@link AgentMail.ConflictError}
-     * @throws {@link AgentMail.UnprocessableError}
-     *
-     * @example
-     *     await client.inboxes.credentials.callMcpTool("inbox_id", "credential_id", {
-     *         name: "name"
-     *     })
-     */
-    public callMcpTool(
-        inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.CallMcpToolRequest,
-        requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.CallMcpToolResponse> {
-        return core.HttpResponsePromise.fromPromise(
-            this.__callMcpTool(inbox_id, credential_id, request, requestOptions),
-        );
-    }
-
-    private async __callMcpTool(
-        inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.CallMcpToolRequest,
-        requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.CallMcpToolResponse>> {
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    ((await core.Supplier.get(this._options.environment)) ?? environments.AgentMailEnvironment.Prod)
-                        .http,
-                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}/mcp/tools/call`,
-            ),
-            method: "POST",
-            headers: _headers,
-            contentType: "application/json",
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            requestType: "json",
-            body: serializers.CallMcpToolRequest.jsonOrThrow(request, {
-                unrecognizedObjectKeys: "strip",
-                omitUndefined: true,
-            }),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return {
-                data: serializers.CallMcpToolResponse.parseOrThrow(_response.body, {
-                    unrecognizedObjectKeys: "passthrough",
-                    allowUnrecognizedUnionMembers: true,
-                    allowUnrecognizedEnumValues: true,
-                    skipValidation: true,
-                    breadcrumbsPrefix: ["response"],
-                }),
-                rawResponse: _response.rawResponse,
-            };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 400:
-                    throw new AgentMail.ValidationError(
-                        serializers.ValidationErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 403:
-                    throw new AgentMail.CredentialForbiddenError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 404:
-                    throw new AgentMail.NotFoundError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 409:
-                    throw new AgentMail.ConflictError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 422:
-                    throw new AgentMail.UnprocessableError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.AgentMailError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "POST",
-            "/v0/inboxes/{inbox_id}/credentials/{credential_id}/mcp/tools/call",
-        );
-    }
-
-    /**
-     * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.CredentialId} credential_id
-     * @param {AgentMail.inboxes.ListInboxMcpResourcesRequest} request
-     * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link AgentMail.ValidationError}
-     * @throws {@link AgentMail.CredentialForbiddenError}
-     * @throws {@link AgentMail.NotFoundError}
-     * @throws {@link AgentMail.ConflictError}
-     * @throws {@link AgentMail.UnprocessableError}
-     *
-     * @example
-     *     await client.inboxes.credentials.listMcpResources("inbox_id", "credential_id")
-     */
-    public listMcpResources(
-        inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.inboxes.ListInboxMcpResourcesRequest = {},
-        requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.ListMcpResourcesResponse> {
-        return core.HttpResponsePromise.fromPromise(
-            this.__listMcpResources(inbox_id, credential_id, request, requestOptions),
-        );
-    }
-
-    private async __listMcpResources(
-        inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.inboxes.ListInboxMcpResourcesRequest = {},
-        requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.ListMcpResourcesResponse>> {
-        const { cursor } = request;
-        const _queryParams: Record<string, unknown> = {
-            cursor,
-        };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    ((await core.Supplier.get(this._options.environment)) ?? environments.AgentMailEnvironment.Prod)
-                        .http,
-                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}/mcp/resources/list`,
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return {
-                data: serializers.ListMcpResourcesResponse.parseOrThrow(_response.body, {
-                    unrecognizedObjectKeys: "passthrough",
-                    allowUnrecognizedUnionMembers: true,
-                    allowUnrecognizedEnumValues: true,
-                    skipValidation: true,
-                    breadcrumbsPrefix: ["response"],
-                }),
-                rawResponse: _response.rawResponse,
-            };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 400:
-                    throw new AgentMail.ValidationError(
-                        serializers.ValidationErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 403:
-                    throw new AgentMail.CredentialForbiddenError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 404:
-                    throw new AgentMail.NotFoundError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 409:
-                    throw new AgentMail.ConflictError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 422:
-                    throw new AgentMail.UnprocessableError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.AgentMailError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "GET",
-            "/v0/inboxes/{inbox_id}/credentials/{credential_id}/mcp/resources/list",
-        );
-    }
-
-    /**
-     * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.CredentialId} credential_id
-     * @param {AgentMail.inboxes.ListInboxMcpResourceTemplatesRequest} request
-     * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link AgentMail.ValidationError}
-     * @throws {@link AgentMail.CredentialForbiddenError}
-     * @throws {@link AgentMail.NotFoundError}
-     * @throws {@link AgentMail.ConflictError}
-     * @throws {@link AgentMail.UnprocessableError}
-     *
-     * @example
-     *     await client.inboxes.credentials.listMcpResourceTemplates("inbox_id", "credential_id")
-     */
-    public listMcpResourceTemplates(
-        inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.inboxes.ListInboxMcpResourceTemplatesRequest = {},
-        requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.ListMcpResourceTemplatesResponse> {
-        return core.HttpResponsePromise.fromPromise(
-            this.__listMcpResourceTemplates(inbox_id, credential_id, request, requestOptions),
-        );
-    }
-
-    private async __listMcpResourceTemplates(
-        inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.inboxes.ListInboxMcpResourceTemplatesRequest = {},
-        requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.ListMcpResourceTemplatesResponse>> {
-        const { cursor } = request;
-        const _queryParams: Record<string, unknown> = {
-            cursor,
-        };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    ((await core.Supplier.get(this._options.environment)) ?? environments.AgentMailEnvironment.Prod)
-                        .http,
-                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}/mcp/resources/templates/list`,
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return {
-                data: serializers.ListMcpResourceTemplatesResponse.parseOrThrow(_response.body, {
-                    unrecognizedObjectKeys: "passthrough",
-                    allowUnrecognizedUnionMembers: true,
-                    allowUnrecognizedEnumValues: true,
-                    skipValidation: true,
-                    breadcrumbsPrefix: ["response"],
-                }),
-                rawResponse: _response.rawResponse,
-            };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 400:
-                    throw new AgentMail.ValidationError(
-                        serializers.ValidationErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 403:
-                    throw new AgentMail.CredentialForbiddenError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 404:
-                    throw new AgentMail.NotFoundError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 409:
-                    throw new AgentMail.ConflictError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 422:
-                    throw new AgentMail.UnprocessableError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.AgentMailError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "GET",
-            "/v0/inboxes/{inbox_id}/credentials/{credential_id}/mcp/resources/templates/list",
-        );
-    }
-
-    /**
-     * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.CredentialId} credential_id
-     * @param {AgentMail.ReadMcpResourceRequest} request
-     * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link AgentMail.ValidationError}
-     * @throws {@link AgentMail.CredentialForbiddenError}
-     * @throws {@link AgentMail.NotFoundError}
-     * @throws {@link AgentMail.ConflictError}
-     * @throws {@link AgentMail.UnprocessableError}
-     *
-     * @example
-     *     await client.inboxes.credentials.readMcpResource("inbox_id", "credential_id", {
-     *         uri: "uri"
-     *     })
-     */
-    public readMcpResource(
-        inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.ReadMcpResourceRequest,
-        requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.ReadMcpResourceResponse> {
-        return core.HttpResponsePromise.fromPromise(
-            this.__readMcpResource(inbox_id, credential_id, request, requestOptions),
-        );
-    }
-
-    private async __readMcpResource(
-        inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.ReadMcpResourceRequest,
-        requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.ReadMcpResourceResponse>> {
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    ((await core.Supplier.get(this._options.environment)) ?? environments.AgentMailEnvironment.Prod)
-                        .http,
-                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}/mcp/resources/read`,
-            ),
-            method: "POST",
-            headers: _headers,
-            contentType: "application/json",
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            requestType: "json",
-            body: serializers.ReadMcpResourceRequest.jsonOrThrow(request, {
-                unrecognizedObjectKeys: "strip",
-                omitUndefined: true,
-            }),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return {
-                data: serializers.ReadMcpResourceResponse.parseOrThrow(_response.body, {
-                    unrecognizedObjectKeys: "passthrough",
-                    allowUnrecognizedUnionMembers: true,
-                    allowUnrecognizedEnumValues: true,
-                    skipValidation: true,
-                    breadcrumbsPrefix: ["response"],
-                }),
-                rawResponse: _response.rawResponse,
-            };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 400:
-                    throw new AgentMail.ValidationError(
-                        serializers.ValidationErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 403:
-                    throw new AgentMail.CredentialForbiddenError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 404:
-                    throw new AgentMail.NotFoundError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 409:
-                    throw new AgentMail.ConflictError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 422:
-                    throw new AgentMail.UnprocessableError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.AgentMailError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "POST",
-            "/v0/inboxes/{inbox_id}/credentials/{credential_id}/mcp/resources/read",
-        );
-    }
-
-    /**
-     * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.CredentialId} credential_id
-     * @param {AgentMail.inboxes.ListInboxMcpPromptsRequest} request
-     * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link AgentMail.ValidationError}
-     * @throws {@link AgentMail.CredentialForbiddenError}
-     * @throws {@link AgentMail.NotFoundError}
-     * @throws {@link AgentMail.ConflictError}
-     * @throws {@link AgentMail.UnprocessableError}
-     *
-     * @example
-     *     await client.inboxes.credentials.listMcpPrompts("inbox_id", "credential_id")
-     */
-    public listMcpPrompts(
-        inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.inboxes.ListInboxMcpPromptsRequest = {},
-        requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.ListMcpPromptsResponse> {
-        return core.HttpResponsePromise.fromPromise(
-            this.__listMcpPrompts(inbox_id, credential_id, request, requestOptions),
-        );
-    }
-
-    private async __listMcpPrompts(
-        inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.inboxes.ListInboxMcpPromptsRequest = {},
-        requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.ListMcpPromptsResponse>> {
-        const { cursor } = request;
-        const _queryParams: Record<string, unknown> = {
-            cursor,
-        };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    ((await core.Supplier.get(this._options.environment)) ?? environments.AgentMailEnvironment.Prod)
-                        .http,
-                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}/mcp/prompts/list`,
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return {
-                data: serializers.ListMcpPromptsResponse.parseOrThrow(_response.body, {
-                    unrecognizedObjectKeys: "passthrough",
-                    allowUnrecognizedUnionMembers: true,
-                    allowUnrecognizedEnumValues: true,
-                    skipValidation: true,
-                    breadcrumbsPrefix: ["response"],
-                }),
-                rawResponse: _response.rawResponse,
-            };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 400:
-                    throw new AgentMail.ValidationError(
-                        serializers.ValidationErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 403:
-                    throw new AgentMail.CredentialForbiddenError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 404:
-                    throw new AgentMail.NotFoundError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 409:
-                    throw new AgentMail.ConflictError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 422:
-                    throw new AgentMail.UnprocessableError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.AgentMailError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "GET",
-            "/v0/inboxes/{inbox_id}/credentials/{credential_id}/mcp/prompts/list",
-        );
-    }
-
-    /**
-     * @param {AgentMail.inboxes.InboxId} inbox_id
-     * @param {AgentMail.CredentialId} credential_id
-     * @param {AgentMail.GetMcpPromptRequest} request
-     * @param {CredentialsClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link AgentMail.ValidationError}
-     * @throws {@link AgentMail.CredentialForbiddenError}
-     * @throws {@link AgentMail.NotFoundError}
-     * @throws {@link AgentMail.ConflictError}
-     * @throws {@link AgentMail.UnprocessableError}
-     *
-     * @example
-     *     await client.inboxes.credentials.getMcpPrompt("inbox_id", "credential_id", {
-     *         name: "name"
-     *     })
-     */
-    public getMcpPrompt(
-        inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.GetMcpPromptRequest,
-        requestOptions?: CredentialsClient.RequestOptions,
-    ): core.HttpResponsePromise<AgentMail.GetMcpPromptResponse> {
-        return core.HttpResponsePromise.fromPromise(
-            this.__getMcpPrompt(inbox_id, credential_id, request, requestOptions),
-        );
-    }
-
-    private async __getMcpPrompt(
-        inbox_id: AgentMail.inboxes.InboxId,
-        credential_id: AgentMail.CredentialId,
-        request: AgentMail.GetMcpPromptRequest,
-        requestOptions?: CredentialsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<AgentMail.GetMcpPromptResponse>> {
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    ((await core.Supplier.get(this._options.environment)) ?? environments.AgentMailEnvironment.Prod)
-                        .http,
-                `/v0/inboxes/${core.url.encodePathParam(serializers.inboxes.InboxId.jsonOrThrow(inbox_id, { omitUndefined: true }))}/credentials/${core.url.encodePathParam(serializers.CredentialId.jsonOrThrow(credential_id, { omitUndefined: true }))}/mcp/prompts/get`,
-            ),
-            method: "POST",
-            headers: _headers,
-            contentType: "application/json",
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            requestType: "json",
-            body: serializers.GetMcpPromptRequest.jsonOrThrow(request, {
-                unrecognizedObjectKeys: "strip",
-                omitUndefined: true,
-            }),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return {
-                data: serializers.GetMcpPromptResponse.parseOrThrow(_response.body, {
-                    unrecognizedObjectKeys: "passthrough",
-                    allowUnrecognizedUnionMembers: true,
-                    allowUnrecognizedEnumValues: true,
-                    skipValidation: true,
-                    breadcrumbsPrefix: ["response"],
-                }),
-                rawResponse: _response.rawResponse,
-            };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 400:
-                    throw new AgentMail.ValidationError(
-                        serializers.ValidationErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 403:
-                    throw new AgentMail.CredentialForbiddenError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 404:
-                    throw new AgentMail.NotFoundError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 409:
-                    throw new AgentMail.ConflictError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                case 422:
-                    throw new AgentMail.UnprocessableError(
-                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
-                            unrecognizedObjectKeys: "passthrough",
-                            allowUnrecognizedUnionMembers: true,
-                            allowUnrecognizedEnumValues: true,
-                            skipValidation: true,
-                            breadcrumbsPrefix: ["response"],
-                        }),
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.AgentMailError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "POST",
-            "/v0/inboxes/{inbox_id}/credentials/{credential_id}/mcp/prompts/get",
         );
     }
 }

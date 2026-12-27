@@ -7,7 +7,7 @@ import { RotateCredentialRequest } from "../types/RotateCredentialRequest.js";
 
 export const Request: core.serialization.Schema<
     serializers.credentials.rotate.Request.Raw,
-    AgentMail.RotateCredentialRequest | undefined
+    AgentMail.credentials.RotateCredentialRequest | undefined
 > = RotateCredentialRequest.optional();
 
 export declare namespace Request {

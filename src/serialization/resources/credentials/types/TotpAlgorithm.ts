@@ -4,8 +4,10 @@ import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
-export const TotpAlgorithm: core.serialization.Schema<serializers.TotpAlgorithm.Raw, AgentMail.TotpAlgorithm> =
-    core.serialization.enum_(["SHA1", "SHA256", "SHA512"]);
+export const TotpAlgorithm: core.serialization.Schema<
+    serializers.credentials.TotpAlgorithm.Raw,
+    AgentMail.credentials.TotpAlgorithm
+> = core.serialization.enum_(["SHA1", "SHA256", "SHA512"]);
 
 export declare namespace TotpAlgorithm {
     export type Raw = "SHA1" | "SHA256" | "SHA512";

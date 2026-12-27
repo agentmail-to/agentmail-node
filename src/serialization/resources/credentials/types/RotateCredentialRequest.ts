@@ -7,8 +7,8 @@ import { CredentialExpiresAt } from "./CredentialExpiresAt.js";
 import { TotpSettings } from "./TotpSettings.js";
 
 export const RotateCredentialRequest: core.serialization.ObjectSchema<
-    serializers.RotateCredentialRequest.Raw,
-    AgentMail.RotateCredentialRequest
+    serializers.credentials.RotateCredentialRequest.Raw,
+    AgentMail.credentials.RotateCredentialRequest
 > = core.serialization.object({
     password: core.serialization.string().optional(),
     seed: core.serialization.string().optional(),

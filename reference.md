@@ -1,4 +1,675 @@
 # Reference
+## Credentials
+<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">list</a>({ ...params }) -> AgentMail.ListCredentialsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.credentials.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.credentials.ListCredentialsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">search</a>({ ...params }) -> AgentMail.ListCredentialsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.credentials.search({
+    q: "q"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.credentials.SearchCredentialsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">get</a>(credential_id) -> AgentMail.Credential</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.credentials.get("credential_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">create</a>({ ...params }) -> AgentMail.Credential</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.credentials.create({
+    type: "password",
+    origins: ["origins", "origins"],
+    user: {
+        name: "name"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.CreateCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">register</a>({ ...params }) -> AgentMail.RegisterPasskeyResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.credentials.register({
+    origin: "origin",
+    options: {
+        rp: {},
+        user: {
+            id: "id"
+        },
+        challenge: "challenge"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.RegisterPasskeyRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">update</a>(credential_id, { ...params }) -> AgentMail.Credential</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.credentials.update("credential_id", {});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.UpdateCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">rotate</a>(credential_id, { ...params }) -> AgentMail.Credential</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.credentials.rotate("credential_id", undefined);
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.RotateCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">delete</a>(credential_id) -> void</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.credentials.delete("credential_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">retrieve</a>(credential_id, { ...params }) -> AgentMail.RetrieveCredentialResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.credentials.retrieve("credential_id", {});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.RetrieveCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">sign</a>(credential_id, { ...params }) -> AgentMail.SignCredentialResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.credentials.sign("credential_id", {
+    data: "data"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.SignCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">assert</a>({ ...params }) -> AgentMail.AssertCredentialResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.credentials.assert({
+    origin: "origin",
+    options: {
+        challenge: "challenge"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.AssertCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">proxy</a>(credential_id, { ...params }) -> AgentMail.ProxyCredentialResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends one request to the credential's API with its stored key added, and returns the API's whole answer as JSON.
+
+To stream the answer, or to call the API with its own SDK, use the stream route instead: see [Streaming API Calls With a Stored Key](https://docs.agentmail.to/proxy-stream).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.credentials.proxy("credential_id", {
+    url: "url"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.ProxyCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Inboxes
 <details><summary><code>client.inboxes.<a href="/src/api/resources/inboxes/client/Client.ts">list</a>({ ...params }) -> AgentMail.ListInboxesResponse</code></summary>
 <dl>
@@ -494,6 +1165,773 @@ await client.inboxes.authorize("inbox_id", {
 </dl>
 </details>
 
+## Inboxes Credentials
+<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">list</a>(inbox_id, { ...params }) -> AgentMail.ListCredentialsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.credentials.list("inbox_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.inboxes.credentials.ListInboxCredentialsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">search</a>(inbox_id, { ...params }) -> AgentMail.ListCredentialsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.credentials.search("inbox_id", {
+    q: "q"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.inboxes.credentials.SearchInboxCredentialsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">create</a>(inbox_id, { ...params }) -> AgentMail.Credential</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.credentials.create("inbox_id", {
+    type: "password",
+    origins: ["origins", "origins"],
+    user: {
+        name: "name"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.CreateCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">register</a>(inbox_id, { ...params }) -> AgentMail.RegisterPasskeyResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.credentials.register("inbox_id", {
+    origin: "origin",
+    options: {
+        rp: {},
+        user: {
+            id: "id"
+        },
+        challenge: "challenge"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.RegisterPasskeyRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">assert</a>(inbox_id, { ...params }) -> AgentMail.AssertCredentialResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.credentials.assert("inbox_id", {
+    origin: "origin",
+    options: {
+        challenge: "challenge"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.AssertCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">get</a>(inbox_id, credential_id) -> AgentMail.Credential</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.credentials.get("inbox_id", "credential_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">update</a>(inbox_id, credential_id, { ...params }) -> AgentMail.Credential</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.credentials.update("inbox_id", "credential_id", {});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.UpdateCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">rotate</a>(inbox_id, credential_id, { ...params }) -> AgentMail.Credential</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.credentials.rotate("inbox_id", "credential_id", undefined);
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.RotateCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">delete</a>(inbox_id, credential_id) -> void</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.credentials.delete("inbox_id", "credential_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">retrieve</a>(inbox_id, credential_id, { ...params }) -> AgentMail.RetrieveCredentialResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.credentials.retrieve("inbox_id", "credential_id", {});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.RetrieveCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">sign</a>(inbox_id, credential_id, { ...params }) -> AgentMail.SignCredentialResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.credentials.sign("inbox_id", "credential_id", {
+    data: "data"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.SignCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">proxy</a>(inbox_id, credential_id, { ...params }) -> AgentMail.ProxyCredentialResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends one request to the credential's API with its stored key added, and returns the API's whole answer as JSON.
+
+To stream the answer, or to call the API with its own SDK, use the stream route instead: see [Streaming API Calls With a Stored Key](https://docs.agentmail.to/proxy-stream).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.credentials.proxy("inbox_id", "credential_id", {
+    url: "url"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.ProxyCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Pods
 <details><summary><code>client.pods.<a href="/src/api/resources/pods/client/Client.ts">list</a>({ ...params }) -> AgentMail.ListPodsResponse</code></summary>
 <dl>
@@ -799,6 +2237,773 @@ await client.pods.delete("pod_id");
 <dd>
 
 **requestOptions:** `PodsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Pods Credentials
+<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">list</a>(pod_id, { ...params }) -> AgentMail.ListCredentialsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.credentials.list("pod_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.pods.credentials.ListPodCredentialsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">search</a>(pod_id, { ...params }) -> AgentMail.ListCredentialsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.credentials.search("pod_id", {
+    q: "q"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.pods.credentials.SearchPodCredentialsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">create</a>(pod_id, { ...params }) -> AgentMail.Credential</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.credentials.create("pod_id", {
+    type: "password",
+    origins: ["origins", "origins"],
+    user: {
+        name: "name"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.CreateCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">register</a>(pod_id, { ...params }) -> AgentMail.RegisterPasskeyResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.credentials.register("pod_id", {
+    origin: "origin",
+    options: {
+        rp: {},
+        user: {
+            id: "id"
+        },
+        challenge: "challenge"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.RegisterPasskeyRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">assert</a>(pod_id, { ...params }) -> AgentMail.AssertCredentialResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.credentials.assert("pod_id", {
+    origin: "origin",
+    options: {
+        challenge: "challenge"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.AssertCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">get</a>(pod_id, credential_id) -> AgentMail.Credential</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.credentials.get("pod_id", "credential_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">update</a>(pod_id, credential_id, { ...params }) -> AgentMail.Credential</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.credentials.update("pod_id", "credential_id", {});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.UpdateCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">rotate</a>(pod_id, credential_id, { ...params }) -> AgentMail.Credential</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.credentials.rotate("pod_id", "credential_id", undefined);
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.RotateCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">delete</a>(pod_id, credential_id) -> void</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.credentials.delete("pod_id", "credential_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">retrieve</a>(pod_id, credential_id, { ...params }) -> AgentMail.RetrieveCredentialResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.credentials.retrieve("pod_id", "credential_id", {});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.RetrieveCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">sign</a>(pod_id, credential_id, { ...params }) -> AgentMail.SignCredentialResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.credentials.sign("pod_id", "credential_id", {
+    data: "data"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.SignCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">proxy</a>(pod_id, credential_id, { ...params }) -> AgentMail.ProxyCredentialResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends one request to the credential's API with its stored key added, and returns the API's whole answer as JSON.
+
+To stream the answer, or to call the API with its own SDK, use the stream route instead: see [Streaming API Calls With a Stored Key](https://docs.agentmail.to/proxy-stream).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.credentials.proxy("pod_id", "credential_id", {
+    url: "url"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credential_id:** `AgentMail.CredentialId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.ProxyCredentialRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CredentialsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -2912,8 +5117,8 @@ await client.browsers.update("browser_id", {
 </dl>
 </details>
 
-## Credentials
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">list</a>({ ...params }) -> AgentMail.ListCredentialsResponse</code></summary>
+## MCP
+<details><summary><code>client.credentials.mcp.<a href="/src/api/resources/credentials/resources/mcp/client/Client.ts">listTools</a>(credential_id, { ...params }) -> AgentMail.ListMcpToolsResponse</code></summary>
 <dl>
 <dd>
 
@@ -2926,107 +5131,7 @@ await client.browsers.update("browser_id", {
 <dd>
 
 ```typescript
-await client.credentials.list();
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.ListCredentialsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">search</a>({ ...params }) -> AgentMail.ListCredentialsResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.credentials.search({
-    q: "q"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.SearchCredentialsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">get</a>(credential_id) -> AgentMail.Credential</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.credentials.get("credential_id");
+await client.credentials.mcp.listTools("credential_id");
 
 ```
 </dd>
@@ -3050,7 +5155,15 @@ await client.credentials.get("credential_id");
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**request:** `AgentMail.credentials.ListMcpToolsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3062,7 +5175,7 @@ await client.credentials.get("credential_id");
 </dl>
 </details>
 
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">create</a>({ ...params }) -> AgentMail.Credential</code></summary>
+<details><summary><code>client.credentials.mcp.<a href="/src/api/resources/credentials/resources/mcp/client/Client.ts">callTool</a>(credential_id, { ...params }) -> AgentMail.CallMcpToolResponse</code></summary>
 <dl>
 <dd>
 
@@ -3075,585 +5188,7 @@ await client.credentials.get("credential_id");
 <dd>
 
 ```typescript
-await client.credentials.create({
-    type: "password",
-    origins: ["origins", "origins"],
-    user: {
-        name: "name"
-    }
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.CreateCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">register</a>({ ...params }) -> AgentMail.RegisterPasskeyResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.credentials.register({
-    origin: "origin",
-    options: {
-        rp: {},
-        user: {
-            id: "id"
-        },
-        challenge: "challenge"
-    }
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.RegisterPasskeyRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">update</a>(credential_id, { ...params }) -> AgentMail.Credential</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.credentials.update("credential_id", {});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.UpdateCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">rotate</a>(credential_id, { ...params }) -> AgentMail.Credential</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.credentials.rotate("credential_id", undefined);
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.RotateCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">delete</a>(credential_id) -> void</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.credentials.delete("credential_id");
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">retrieve</a>(credential_id, { ...params }) -> AgentMail.RetrieveCredentialResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.credentials.retrieve("credential_id", {});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.RetrieveCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">sign</a>(credential_id, { ...params }) -> AgentMail.SignCredentialResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.credentials.sign("credential_id", {
-    data: "data"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.SignCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">assert</a>({ ...params }) -> AgentMail.AssertCredentialResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.credentials.assert({
-    origin: "origin",
-    options: {
-        challenge: "challenge"
-    }
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.AssertCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">proxy</a>(credential_id, { ...params }) -> AgentMail.ProxyCredentialResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Sends one request to the credential's API with its stored key added, and returns the API's whole answer as JSON.
-
-To stream the answer, or to call the API with its own SDK, use the stream route instead: see [Streaming API Calls With a Stored Key](https://docs.agentmail.to/proxy-stream).
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.credentials.proxy("credential_id", {
-    url: "url"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.ProxyCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">listMcpTools</a>(credential_id, { ...params }) -> AgentMail.ListMcpToolsResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.credentials.listMcpTools("credential_id");
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.ListMcpToolsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">callMcpTool</a>(credential_id, { ...params }) -> AgentMail.CallMcpToolResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.credentials.callMcpTool("credential_id", {
+await client.credentials.mcp.callTool("credential_id", {
     name: "name"
 });
 
@@ -3687,7 +5222,7 @@ await client.credentials.callMcpTool("credential_id", {
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3699,7 +5234,7 @@ await client.credentials.callMcpTool("credential_id", {
 </dl>
 </details>
 
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">listMcpResources</a>(credential_id, { ...params }) -> AgentMail.ListMcpResourcesResponse</code></summary>
+<details><summary><code>client.credentials.mcp.<a href="/src/api/resources/credentials/resources/mcp/client/Client.ts">listResources</a>(credential_id, { ...params }) -> AgentMail.ListMcpResourcesResponse</code></summary>
 <dl>
 <dd>
 
@@ -3712,7 +5247,7 @@ await client.credentials.callMcpTool("credential_id", {
 <dd>
 
 ```typescript
-await client.credentials.listMcpResources("credential_id");
+await client.credentials.mcp.listResources("credential_id");
 
 ```
 </dd>
@@ -3736,7 +5271,7 @@ await client.credentials.listMcpResources("credential_id");
 <dl>
 <dd>
 
-**request:** `AgentMail.ListMcpResourcesRequest` 
+**request:** `AgentMail.credentials.ListMcpResourcesRequest` 
     
 </dd>
 </dl>
@@ -3744,7 +5279,7 @@ await client.credentials.listMcpResources("credential_id");
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3756,7 +5291,7 @@ await client.credentials.listMcpResources("credential_id");
 </dl>
 </details>
 
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">listMcpResourceTemplates</a>(credential_id, { ...params }) -> AgentMail.ListMcpResourceTemplatesResponse</code></summary>
+<details><summary><code>client.credentials.mcp.<a href="/src/api/resources/credentials/resources/mcp/client/Client.ts">listResourceTemplates</a>(credential_id, { ...params }) -> AgentMail.ListMcpResourceTemplatesResponse</code></summary>
 <dl>
 <dd>
 
@@ -3769,7 +5304,7 @@ await client.credentials.listMcpResources("credential_id");
 <dd>
 
 ```typescript
-await client.credentials.listMcpResourceTemplates("credential_id");
+await client.credentials.mcp.listResourceTemplates("credential_id");
 
 ```
 </dd>
@@ -3793,7 +5328,7 @@ await client.credentials.listMcpResourceTemplates("credential_id");
 <dl>
 <dd>
 
-**request:** `AgentMail.ListMcpResourceTemplatesRequest` 
+**request:** `AgentMail.credentials.ListMcpResourceTemplatesRequest` 
     
 </dd>
 </dl>
@@ -3801,7 +5336,7 @@ await client.credentials.listMcpResourceTemplates("credential_id");
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3813,7 +5348,7 @@ await client.credentials.listMcpResourceTemplates("credential_id");
 </dl>
 </details>
 
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">readMcpResource</a>(credential_id, { ...params }) -> AgentMail.ReadMcpResourceResponse</code></summary>
+<details><summary><code>client.credentials.mcp.<a href="/src/api/resources/credentials/resources/mcp/client/Client.ts">readResource</a>(credential_id, { ...params }) -> AgentMail.ReadMcpResourceResponse</code></summary>
 <dl>
 <dd>
 
@@ -3826,7 +5361,7 @@ await client.credentials.listMcpResourceTemplates("credential_id");
 <dd>
 
 ```typescript
-await client.credentials.readMcpResource("credential_id", {
+await client.credentials.mcp.readResource("credential_id", {
     uri: "uri"
 });
 
@@ -3860,7 +5395,7 @@ await client.credentials.readMcpResource("credential_id", {
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3872,7 +5407,7 @@ await client.credentials.readMcpResource("credential_id", {
 </dl>
 </details>
 
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">listMcpPrompts</a>(credential_id, { ...params }) -> AgentMail.ListMcpPromptsResponse</code></summary>
+<details><summary><code>client.credentials.mcp.<a href="/src/api/resources/credentials/resources/mcp/client/Client.ts">listPrompts</a>(credential_id, { ...params }) -> AgentMail.ListMcpPromptsResponse</code></summary>
 <dl>
 <dd>
 
@@ -3885,7 +5420,7 @@ await client.credentials.readMcpResource("credential_id", {
 <dd>
 
 ```typescript
-await client.credentials.listMcpPrompts("credential_id");
+await client.credentials.mcp.listPrompts("credential_id");
 
 ```
 </dd>
@@ -3909,7 +5444,7 @@ await client.credentials.listMcpPrompts("credential_id");
 <dl>
 <dd>
 
-**request:** `AgentMail.ListMcpPromptsRequest` 
+**request:** `AgentMail.credentials.ListMcpPromptsRequest` 
     
 </dd>
 </dl>
@@ -3917,7 +5452,7 @@ await client.credentials.listMcpPrompts("credential_id");
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3929,7 +5464,7 @@ await client.credentials.listMcpPrompts("credential_id");
 </dl>
 </details>
 
-<details><summary><code>client.credentials.<a href="/src/api/resources/credentials/client/Client.ts">getMcpPrompt</a>(credential_id, { ...params }) -> AgentMail.GetMcpPromptResponse</code></summary>
+<details><summary><code>client.credentials.mcp.<a href="/src/api/resources/credentials/resources/mcp/client/Client.ts">getPrompt</a>(credential_id, { ...params }) -> AgentMail.GetMcpPromptResponse</code></summary>
 <dl>
 <dd>
 
@@ -3942,7 +5477,7 @@ await client.credentials.listMcpPrompts("credential_id");
 <dd>
 
 ```typescript
-await client.credentials.getMcpPrompt("credential_id", {
+await client.credentials.mcp.getPrompt("credential_id", {
     name: "name"
 });
 
@@ -3976,7 +5511,7 @@ await client.credentials.getMcpPrompt("credential_id", {
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -6914,8 +8449,8 @@ await client.inboxes.calendar.respondToEvent("scheduler@agentmail.to", "a1d5c7e9
 </dl>
 </details>
 
-## Inboxes Credentials
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">list</a>(inbox_id, { ...params }) -> AgentMail.ListCredentialsResponse</code></summary>
+## MCP
+<details><summary><code>client.inboxes.credentials.mcp.<a href="/src/api/resources/inboxes/resources/credentials/resources/mcp/client/Client.ts">listTools</a>(inbox_id, credential_id, { ...params }) -> AgentMail.ListMcpToolsResponse</code></summary>
 <dl>
 <dd>
 
@@ -6928,314 +8463,7 @@ await client.inboxes.calendar.respondToEvent("scheduler@agentmail.to", "a1d5c7e9
 <dd>
 
 ```typescript
-await client.inboxes.credentials.list("inbox_id");
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**inbox_id:** `AgentMail.InboxId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.inboxes.ListInboxCredentialsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">search</a>(inbox_id, { ...params }) -> AgentMail.ListCredentialsResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.inboxes.credentials.search("inbox_id", {
-    q: "q"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**inbox_id:** `AgentMail.InboxId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.inboxes.SearchInboxCredentialsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">create</a>(inbox_id, { ...params }) -> AgentMail.Credential</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.inboxes.credentials.create("inbox_id", {
-    type: "password",
-    origins: ["origins", "origins"],
-    user: {
-        name: "name"
-    }
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**inbox_id:** `AgentMail.InboxId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.CreateCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">register</a>(inbox_id, { ...params }) -> AgentMail.RegisterPasskeyResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.inboxes.credentials.register("inbox_id", {
-    origin: "origin",
-    options: {
-        rp: {},
-        user: {
-            id: "id"
-        },
-        challenge: "challenge"
-    }
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**inbox_id:** `AgentMail.InboxId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.RegisterPasskeyRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">assert</a>(inbox_id, { ...params }) -> AgentMail.AssertCredentialResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.inboxes.credentials.assert("inbox_id", {
-    origin: "origin",
-    options: {
-        challenge: "challenge"
-    }
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**inbox_id:** `AgentMail.InboxId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.AssertCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">get</a>(inbox_id, credential_id) -> AgentMail.Credential</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.inboxes.credentials.get("inbox_id", "credential_id");
+await client.inboxes.credentials.mcp.listTools("inbox_id", "credential_id");
 
 ```
 </dd>
@@ -7267,7 +8495,15 @@ await client.inboxes.credentials.get("inbox_id", "credential_id");
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**request:** `AgentMail.inboxes.credentials.ListInboxMcpToolsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -7279,7 +8515,7 @@ await client.inboxes.credentials.get("inbox_id", "credential_id");
 </dl>
 </details>
 
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">update</a>(inbox_id, credential_id, { ...params }) -> AgentMail.Credential</code></summary>
+<details><summary><code>client.inboxes.credentials.mcp.<a href="/src/api/resources/inboxes/resources/credentials/resources/mcp/client/Client.ts">callTool</a>(inbox_id, credential_id, { ...params }) -> AgentMail.CallMcpToolResponse</code></summary>
 <dl>
 <dd>
 
@@ -7292,474 +8528,7 @@ await client.inboxes.credentials.get("inbox_id", "credential_id");
 <dd>
 
 ```typescript
-await client.inboxes.credentials.update("inbox_id", "credential_id", {});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**inbox_id:** `AgentMail.InboxId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.UpdateCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">rotate</a>(inbox_id, credential_id, { ...params }) -> AgentMail.Credential</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.inboxes.credentials.rotate("inbox_id", "credential_id", undefined);
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**inbox_id:** `AgentMail.InboxId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.RotateCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">delete</a>(inbox_id, credential_id) -> void</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.inboxes.credentials.delete("inbox_id", "credential_id");
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**inbox_id:** `AgentMail.InboxId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">retrieve</a>(inbox_id, credential_id, { ...params }) -> AgentMail.RetrieveCredentialResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.inboxes.credentials.retrieve("inbox_id", "credential_id", {});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**inbox_id:** `AgentMail.InboxId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.RetrieveCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">sign</a>(inbox_id, credential_id, { ...params }) -> AgentMail.SignCredentialResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.inboxes.credentials.sign("inbox_id", "credential_id", {
-    data: "data"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**inbox_id:** `AgentMail.InboxId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.SignCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">proxy</a>(inbox_id, credential_id, { ...params }) -> AgentMail.ProxyCredentialResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Sends one request to the credential's API with its stored key added, and returns the API's whole answer as JSON.
-
-To stream the answer, or to call the API with its own SDK, use the stream route instead: see [Streaming API Calls With a Stored Key](https://docs.agentmail.to/proxy-stream).
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.inboxes.credentials.proxy("inbox_id", "credential_id", {
-    url: "url"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**inbox_id:** `AgentMail.InboxId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.ProxyCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">listMcpTools</a>(inbox_id, credential_id, { ...params }) -> AgentMail.ListMcpToolsResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.inboxes.credentials.listMcpTools("inbox_id", "credential_id");
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**inbox_id:** `AgentMail.InboxId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.inboxes.ListInboxMcpToolsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">callMcpTool</a>(inbox_id, credential_id, { ...params }) -> AgentMail.CallMcpToolResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.inboxes.credentials.callMcpTool("inbox_id", "credential_id", {
+await client.inboxes.credentials.mcp.callTool("inbox_id", "credential_id", {
     name: "name"
 });
 
@@ -7801,7 +8570,7 @@ await client.inboxes.credentials.callMcpTool("inbox_id", "credential_id", {
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -7813,7 +8582,7 @@ await client.inboxes.credentials.callMcpTool("inbox_id", "credential_id", {
 </dl>
 </details>
 
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">listMcpResources</a>(inbox_id, credential_id, { ...params }) -> AgentMail.ListMcpResourcesResponse</code></summary>
+<details><summary><code>client.inboxes.credentials.mcp.<a href="/src/api/resources/inboxes/resources/credentials/resources/mcp/client/Client.ts">listResources</a>(inbox_id, credential_id, { ...params }) -> AgentMail.ListMcpResourcesResponse</code></summary>
 <dl>
 <dd>
 
@@ -7826,7 +8595,7 @@ await client.inboxes.credentials.callMcpTool("inbox_id", "credential_id", {
 <dd>
 
 ```typescript
-await client.inboxes.credentials.listMcpResources("inbox_id", "credential_id");
+await client.inboxes.credentials.mcp.listResources("inbox_id", "credential_id");
 
 ```
 </dd>
@@ -7858,7 +8627,7 @@ await client.inboxes.credentials.listMcpResources("inbox_id", "credential_id");
 <dl>
 <dd>
 
-**request:** `AgentMail.inboxes.ListInboxMcpResourcesRequest` 
+**request:** `AgentMail.inboxes.credentials.ListInboxMcpResourcesRequest` 
     
 </dd>
 </dl>
@@ -7866,7 +8635,7 @@ await client.inboxes.credentials.listMcpResources("inbox_id", "credential_id");
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -7878,7 +8647,7 @@ await client.inboxes.credentials.listMcpResources("inbox_id", "credential_id");
 </dl>
 </details>
 
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">listMcpResourceTemplates</a>(inbox_id, credential_id, { ...params }) -> AgentMail.ListMcpResourceTemplatesResponse</code></summary>
+<details><summary><code>client.inboxes.credentials.mcp.<a href="/src/api/resources/inboxes/resources/credentials/resources/mcp/client/Client.ts">listResourceTemplates</a>(inbox_id, credential_id, { ...params }) -> AgentMail.ListMcpResourceTemplatesResponse</code></summary>
 <dl>
 <dd>
 
@@ -7891,7 +8660,7 @@ await client.inboxes.credentials.listMcpResources("inbox_id", "credential_id");
 <dd>
 
 ```typescript
-await client.inboxes.credentials.listMcpResourceTemplates("inbox_id", "credential_id");
+await client.inboxes.credentials.mcp.listResourceTemplates("inbox_id", "credential_id");
 
 ```
 </dd>
@@ -7923,7 +8692,7 @@ await client.inboxes.credentials.listMcpResourceTemplates("inbox_id", "credentia
 <dl>
 <dd>
 
-**request:** `AgentMail.inboxes.ListInboxMcpResourceTemplatesRequest` 
+**request:** `AgentMail.inboxes.credentials.ListInboxMcpResourceTemplatesRequest` 
     
 </dd>
 </dl>
@@ -7931,7 +8700,7 @@ await client.inboxes.credentials.listMcpResourceTemplates("inbox_id", "credentia
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -7943,7 +8712,7 @@ await client.inboxes.credentials.listMcpResourceTemplates("inbox_id", "credentia
 </dl>
 </details>
 
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">readMcpResource</a>(inbox_id, credential_id, { ...params }) -> AgentMail.ReadMcpResourceResponse</code></summary>
+<details><summary><code>client.inboxes.credentials.mcp.<a href="/src/api/resources/inboxes/resources/credentials/resources/mcp/client/Client.ts">readResource</a>(inbox_id, credential_id, { ...params }) -> AgentMail.ReadMcpResourceResponse</code></summary>
 <dl>
 <dd>
 
@@ -7956,7 +8725,7 @@ await client.inboxes.credentials.listMcpResourceTemplates("inbox_id", "credentia
 <dd>
 
 ```typescript
-await client.inboxes.credentials.readMcpResource("inbox_id", "credential_id", {
+await client.inboxes.credentials.mcp.readResource("inbox_id", "credential_id", {
     uri: "uri"
 });
 
@@ -7998,7 +8767,7 @@ await client.inboxes.credentials.readMcpResource("inbox_id", "credential_id", {
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -8010,7 +8779,7 @@ await client.inboxes.credentials.readMcpResource("inbox_id", "credential_id", {
 </dl>
 </details>
 
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">listMcpPrompts</a>(inbox_id, credential_id, { ...params }) -> AgentMail.ListMcpPromptsResponse</code></summary>
+<details><summary><code>client.inboxes.credentials.mcp.<a href="/src/api/resources/inboxes/resources/credentials/resources/mcp/client/Client.ts">listPrompts</a>(inbox_id, credential_id, { ...params }) -> AgentMail.ListMcpPromptsResponse</code></summary>
 <dl>
 <dd>
 
@@ -8023,7 +8792,7 @@ await client.inboxes.credentials.readMcpResource("inbox_id", "credential_id", {
 <dd>
 
 ```typescript
-await client.inboxes.credentials.listMcpPrompts("inbox_id", "credential_id");
+await client.inboxes.credentials.mcp.listPrompts("inbox_id", "credential_id");
 
 ```
 </dd>
@@ -8055,7 +8824,7 @@ await client.inboxes.credentials.listMcpPrompts("inbox_id", "credential_id");
 <dl>
 <dd>
 
-**request:** `AgentMail.inboxes.ListInboxMcpPromptsRequest` 
+**request:** `AgentMail.inboxes.credentials.ListInboxMcpPromptsRequest` 
     
 </dd>
 </dl>
@@ -8063,7 +8832,7 @@ await client.inboxes.credentials.listMcpPrompts("inbox_id", "credential_id");
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -8075,7 +8844,7 @@ await client.inboxes.credentials.listMcpPrompts("inbox_id", "credential_id");
 </dl>
 </details>
 
-<details><summary><code>client.inboxes.credentials.<a href="/src/api/resources/inboxes/resources/credentials/client/Client.ts">getMcpPrompt</a>(inbox_id, credential_id, { ...params }) -> AgentMail.GetMcpPromptResponse</code></summary>
+<details><summary><code>client.inboxes.credentials.mcp.<a href="/src/api/resources/inboxes/resources/credentials/resources/mcp/client/Client.ts">getPrompt</a>(inbox_id, credential_id, { ...params }) -> AgentMail.GetMcpPromptResponse</code></summary>
 <dl>
 <dd>
 
@@ -8088,7 +8857,7 @@ await client.inboxes.credentials.listMcpPrompts("inbox_id", "credential_id");
 <dd>
 
 ```typescript
-await client.inboxes.credentials.getMcpPrompt("inbox_id", "credential_id", {
+await client.inboxes.credentials.mcp.getPrompt("inbox_id", "credential_id", {
     name: "name"
 });
 
@@ -8130,7 +8899,7 @@ await client.inboxes.credentials.getMcpPrompt("inbox_id", "credential_id", {
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -14483,8 +15252,8 @@ await client.pods.browsers.update("pod_id", "browser_id", {
 </dl>
 </details>
 
-## Pods Credentials
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">list</a>(pod_id, { ...params }) -> AgentMail.ListCredentialsResponse</code></summary>
+## MCP
+<details><summary><code>client.pods.credentials.mcp.<a href="/src/api/resources/pods/resources/credentials/resources/mcp/client/Client.ts">listTools</a>(pod_id, credential_id, { ...params }) -> AgentMail.ListMcpToolsResponse</code></summary>
 <dl>
 <dd>
 
@@ -14497,314 +15266,7 @@ await client.pods.browsers.update("pod_id", "browser_id", {
 <dd>
 
 ```typescript
-await client.pods.credentials.list("pod_id");
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pod_id:** `AgentMail.PodId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.pods.ListPodCredentialsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">search</a>(pod_id, { ...params }) -> AgentMail.ListCredentialsResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.pods.credentials.search("pod_id", {
-    q: "q"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pod_id:** `AgentMail.PodId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.pods.SearchPodCredentialsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">create</a>(pod_id, { ...params }) -> AgentMail.Credential</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.pods.credentials.create("pod_id", {
-    type: "password",
-    origins: ["origins", "origins"],
-    user: {
-        name: "name"
-    }
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pod_id:** `AgentMail.PodId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.CreateCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">register</a>(pod_id, { ...params }) -> AgentMail.RegisterPasskeyResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.pods.credentials.register("pod_id", {
-    origin: "origin",
-    options: {
-        rp: {},
-        user: {
-            id: "id"
-        },
-        challenge: "challenge"
-    }
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pod_id:** `AgentMail.PodId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.RegisterPasskeyRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">assert</a>(pod_id, { ...params }) -> AgentMail.AssertCredentialResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.pods.credentials.assert("pod_id", {
-    origin: "origin",
-    options: {
-        challenge: "challenge"
-    }
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pod_id:** `AgentMail.PodId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.AssertCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">get</a>(pod_id, credential_id) -> AgentMail.Credential</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.pods.credentials.get("pod_id", "credential_id");
+await client.pods.credentials.mcp.listTools("pod_id", "credential_id");
 
 ```
 </dd>
@@ -14836,7 +15298,15 @@ await client.pods.credentials.get("pod_id", "credential_id");
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**request:** `AgentMail.pods.credentials.ListPodMcpToolsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -14848,7 +15318,7 @@ await client.pods.credentials.get("pod_id", "credential_id");
 </dl>
 </details>
 
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">update</a>(pod_id, credential_id, { ...params }) -> AgentMail.Credential</code></summary>
+<details><summary><code>client.pods.credentials.mcp.<a href="/src/api/resources/pods/resources/credentials/resources/mcp/client/Client.ts">callTool</a>(pod_id, credential_id, { ...params }) -> AgentMail.CallMcpToolResponse</code></summary>
 <dl>
 <dd>
 
@@ -14861,474 +15331,7 @@ await client.pods.credentials.get("pod_id", "credential_id");
 <dd>
 
 ```typescript
-await client.pods.credentials.update("pod_id", "credential_id", {});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pod_id:** `AgentMail.PodId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.UpdateCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">rotate</a>(pod_id, credential_id, { ...params }) -> AgentMail.Credential</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.pods.credentials.rotate("pod_id", "credential_id", undefined);
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pod_id:** `AgentMail.PodId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.RotateCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">delete</a>(pod_id, credential_id) -> void</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.pods.credentials.delete("pod_id", "credential_id");
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pod_id:** `AgentMail.PodId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">retrieve</a>(pod_id, credential_id, { ...params }) -> AgentMail.RetrieveCredentialResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.pods.credentials.retrieve("pod_id", "credential_id", {});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pod_id:** `AgentMail.PodId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.RetrieveCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">sign</a>(pod_id, credential_id, { ...params }) -> AgentMail.SignCredentialResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.pods.credentials.sign("pod_id", "credential_id", {
-    data: "data"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pod_id:** `AgentMail.PodId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.SignCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">proxy</a>(pod_id, credential_id, { ...params }) -> AgentMail.ProxyCredentialResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Sends one request to the credential's API with its stored key added, and returns the API's whole answer as JSON.
-
-To stream the answer, or to call the API with its own SDK, use the stream route instead: see [Streaming API Calls With a Stored Key](https://docs.agentmail.to/proxy-stream).
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.pods.credentials.proxy("pod_id", "credential_id", {
-    url: "url"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pod_id:** `AgentMail.PodId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.ProxyCredentialRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">listMcpTools</a>(pod_id, credential_id, { ...params }) -> AgentMail.ListMcpToolsResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.pods.credentials.listMcpTools("pod_id", "credential_id");
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pod_id:** `AgentMail.PodId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**credential_id:** `AgentMail.CredentialId` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `AgentMail.pods.ListPodMcpToolsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CredentialsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">callMcpTool</a>(pod_id, credential_id, { ...params }) -> AgentMail.CallMcpToolResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.pods.credentials.callMcpTool("pod_id", "credential_id", {
+await client.pods.credentials.mcp.callTool("pod_id", "credential_id", {
     name: "name"
 });
 
@@ -15370,7 +15373,7 @@ await client.pods.credentials.callMcpTool("pod_id", "credential_id", {
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -15382,7 +15385,7 @@ await client.pods.credentials.callMcpTool("pod_id", "credential_id", {
 </dl>
 </details>
 
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">listMcpResources</a>(pod_id, credential_id, { ...params }) -> AgentMail.ListMcpResourcesResponse</code></summary>
+<details><summary><code>client.pods.credentials.mcp.<a href="/src/api/resources/pods/resources/credentials/resources/mcp/client/Client.ts">listResources</a>(pod_id, credential_id, { ...params }) -> AgentMail.ListMcpResourcesResponse</code></summary>
 <dl>
 <dd>
 
@@ -15395,7 +15398,7 @@ await client.pods.credentials.callMcpTool("pod_id", "credential_id", {
 <dd>
 
 ```typescript
-await client.pods.credentials.listMcpResources("pod_id", "credential_id");
+await client.pods.credentials.mcp.listResources("pod_id", "credential_id");
 
 ```
 </dd>
@@ -15427,7 +15430,7 @@ await client.pods.credentials.listMcpResources("pod_id", "credential_id");
 <dl>
 <dd>
 
-**request:** `AgentMail.pods.ListPodMcpResourcesRequest` 
+**request:** `AgentMail.pods.credentials.ListPodMcpResourcesRequest` 
     
 </dd>
 </dl>
@@ -15435,7 +15438,7 @@ await client.pods.credentials.listMcpResources("pod_id", "credential_id");
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -15447,7 +15450,7 @@ await client.pods.credentials.listMcpResources("pod_id", "credential_id");
 </dl>
 </details>
 
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">listMcpResourceTemplates</a>(pod_id, credential_id, { ...params }) -> AgentMail.ListMcpResourceTemplatesResponse</code></summary>
+<details><summary><code>client.pods.credentials.mcp.<a href="/src/api/resources/pods/resources/credentials/resources/mcp/client/Client.ts">listResourceTemplates</a>(pod_id, credential_id, { ...params }) -> AgentMail.ListMcpResourceTemplatesResponse</code></summary>
 <dl>
 <dd>
 
@@ -15460,7 +15463,7 @@ await client.pods.credentials.listMcpResources("pod_id", "credential_id");
 <dd>
 
 ```typescript
-await client.pods.credentials.listMcpResourceTemplates("pod_id", "credential_id");
+await client.pods.credentials.mcp.listResourceTemplates("pod_id", "credential_id");
 
 ```
 </dd>
@@ -15492,7 +15495,7 @@ await client.pods.credentials.listMcpResourceTemplates("pod_id", "credential_id"
 <dl>
 <dd>
 
-**request:** `AgentMail.pods.ListPodMcpResourceTemplatesRequest` 
+**request:** `AgentMail.pods.credentials.ListPodMcpResourceTemplatesRequest` 
     
 </dd>
 </dl>
@@ -15500,7 +15503,7 @@ await client.pods.credentials.listMcpResourceTemplates("pod_id", "credential_id"
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -15512,7 +15515,7 @@ await client.pods.credentials.listMcpResourceTemplates("pod_id", "credential_id"
 </dl>
 </details>
 
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">readMcpResource</a>(pod_id, credential_id, { ...params }) -> AgentMail.ReadMcpResourceResponse</code></summary>
+<details><summary><code>client.pods.credentials.mcp.<a href="/src/api/resources/pods/resources/credentials/resources/mcp/client/Client.ts">readResource</a>(pod_id, credential_id, { ...params }) -> AgentMail.ReadMcpResourceResponse</code></summary>
 <dl>
 <dd>
 
@@ -15525,7 +15528,7 @@ await client.pods.credentials.listMcpResourceTemplates("pod_id", "credential_id"
 <dd>
 
 ```typescript
-await client.pods.credentials.readMcpResource("pod_id", "credential_id", {
+await client.pods.credentials.mcp.readResource("pod_id", "credential_id", {
     uri: "uri"
 });
 
@@ -15567,7 +15570,7 @@ await client.pods.credentials.readMcpResource("pod_id", "credential_id", {
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -15579,7 +15582,7 @@ await client.pods.credentials.readMcpResource("pod_id", "credential_id", {
 </dl>
 </details>
 
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">listMcpPrompts</a>(pod_id, credential_id, { ...params }) -> AgentMail.ListMcpPromptsResponse</code></summary>
+<details><summary><code>client.pods.credentials.mcp.<a href="/src/api/resources/pods/resources/credentials/resources/mcp/client/Client.ts">listPrompts</a>(pod_id, credential_id, { ...params }) -> AgentMail.ListMcpPromptsResponse</code></summary>
 <dl>
 <dd>
 
@@ -15592,7 +15595,7 @@ await client.pods.credentials.readMcpResource("pod_id", "credential_id", {
 <dd>
 
 ```typescript
-await client.pods.credentials.listMcpPrompts("pod_id", "credential_id");
+await client.pods.credentials.mcp.listPrompts("pod_id", "credential_id");
 
 ```
 </dd>
@@ -15624,7 +15627,7 @@ await client.pods.credentials.listMcpPrompts("pod_id", "credential_id");
 <dl>
 <dd>
 
-**request:** `AgentMail.pods.ListPodMcpPromptsRequest` 
+**request:** `AgentMail.pods.credentials.ListPodMcpPromptsRequest` 
     
 </dd>
 </dl>
@@ -15632,7 +15635,7 @@ await client.pods.credentials.listMcpPrompts("pod_id", "credential_id");
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -15644,7 +15647,7 @@ await client.pods.credentials.listMcpPrompts("pod_id", "credential_id");
 </dl>
 </details>
 
-<details><summary><code>client.pods.credentials.<a href="/src/api/resources/pods/resources/credentials/client/Client.ts">getMcpPrompt</a>(pod_id, credential_id, { ...params }) -> AgentMail.GetMcpPromptResponse</code></summary>
+<details><summary><code>client.pods.credentials.mcp.<a href="/src/api/resources/pods/resources/credentials/resources/mcp/client/Client.ts">getPrompt</a>(pod_id, credential_id, { ...params }) -> AgentMail.GetMcpPromptResponse</code></summary>
 <dl>
 <dd>
 
@@ -15657,7 +15660,7 @@ await client.pods.credentials.listMcpPrompts("pod_id", "credential_id");
 <dd>
 
 ```typescript
-await client.pods.credentials.getMcpPrompt("pod_id", "credential_id", {
+await client.pods.credentials.mcp.getPrompt("pod_id", "credential_id", {
     name: "name"
 });
 
@@ -15699,7 +15702,7 @@ await client.pods.credentials.getMcpPrompt("pod_id", "credential_id", {
 <dl>
 <dd>
 
-**requestOptions:** `CredentialsClient.RequestOptions` 
+**requestOptions:** `McpClient.RequestOptions` 
     
 </dd>
 </dl>

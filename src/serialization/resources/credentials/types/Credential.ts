@@ -11,21 +11,23 @@ import { SecretCredential } from "./SecretCredential.js";
 import { SigningKeyCredential } from "./SigningKeyCredential.js";
 import { TotpCredential } from "./TotpCredential.js";
 
-export const Credential: core.serialization.Schema<serializers.Credential.Raw, AgentMail.Credential> =
-    core.serialization
-        .union("type", {
-            password: PasswordCredential,
-            totp: TotpCredential,
-            secret: SecretCredential,
-            signing_key: SigningKeyCredential,
-            passkey: PasskeyCredential,
-            api_key: ApiKeyCredential,
-            oauth: OAuthCredential,
-        })
-        .transform<AgentMail.Credential>({
-            transform: (value) => value,
-            untransform: (value) => value,
-        });
+export const Credential: core.serialization.Schema<
+    serializers.credentials.Credential.Raw,
+    AgentMail.credentials.Credential
+> = core.serialization
+    .union("type", {
+        password: PasswordCredential,
+        totp: TotpCredential,
+        secret: SecretCredential,
+        signing_key: SigningKeyCredential,
+        passkey: PasskeyCredential,
+        api_key: ApiKeyCredential,
+        oauth: OAuthCredential,
+    })
+    .transform<AgentMail.credentials.Credential>({
+        transform: (value) => value,
+        untransform: (value) => value,
+    });
 
 export declare namespace Credential {
     export type Raw =

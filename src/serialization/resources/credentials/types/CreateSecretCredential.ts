@@ -9,8 +9,8 @@ import { CredentialName } from "./CredentialName.js";
 import { CredentialOrigin } from "./CredentialOrigin.js";
 
 export const CreateSecretCredential: core.serialization.ObjectSchema<
-    serializers.CreateSecretCredential.Raw,
-    AgentMail.CreateSecretCredential
+    serializers.credentials.CreateSecretCredential.Raw,
+    AgentMail.credentials.CreateSecretCredential
 > = core.serialization.object({
     name: CredentialName.optional(),
     key: CredentialKey.optional(),

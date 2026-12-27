@@ -5,6 +5,6 @@ import type * as AgentMail from "../../../index.js";
 export interface SignCredentialResponse {
     type: "signing_key";
     signature: string;
-    algorithm: AgentMail.SigningAlgorithm;
+    algorithm: AgentMail.credentials.SigningAlgorithm;
     version: number;
 }

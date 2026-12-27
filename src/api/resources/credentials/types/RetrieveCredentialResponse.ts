@@ -3,20 +3,20 @@
 import type * as AgentMail from "../../../index.js";
 
 export type RetrieveCredentialResponse =
-    | AgentMail.RetrieveCredentialResponse.Password
-    | AgentMail.RetrieveCredentialResponse.Totp
-    | AgentMail.RetrieveCredentialResponse.Secret;
+    | AgentMail.credentials.RetrieveCredentialResponse.Password
+    | AgentMail.credentials.RetrieveCredentialResponse.Totp
+    | AgentMail.credentials.RetrieveCredentialResponse.Secret;
 
 export namespace RetrieveCredentialResponse {
-    export interface Password extends AgentMail.RetrievedPassword {
+    export interface Password extends AgentMail.credentials.RetrievedPassword {
         type: "password";
     }
 
-    export interface Totp extends AgentMail.RetrievedTotp {
+    export interface Totp extends AgentMail.credentials.RetrievedTotp {
         type: "totp";
     }
 
-    export interface Secret extends AgentMail.RetrievedSecret {
+    export interface Secret extends AgentMail.credentials.RetrievedSecret {
         type: "secret";
     }
 }

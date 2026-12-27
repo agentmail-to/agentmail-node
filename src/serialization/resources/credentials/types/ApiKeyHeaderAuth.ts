@@ -5,8 +5,8 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
 export const ApiKeyHeaderAuth: core.serialization.ObjectSchema<
-    serializers.ApiKeyHeaderAuth.Raw,
-    AgentMail.ApiKeyHeaderAuth
+    serializers.credentials.ApiKeyHeaderAuth.Raw,
+    AgentMail.credentials.ApiKeyHeaderAuth
 > = core.serialization.object({
     name: core.serialization.string(),
     prefix: core.serialization.string().optional(),

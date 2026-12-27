@@ -3,11 +3,11 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface PublicKeyCredentialCreationOptions {
-    rp: AgentMail.PublicKeyCredentialRpEntity;
-    user: AgentMail.PublicKeyCredentialUserEntity;
+    rp: AgentMail.credentials.PublicKeyCredentialRpEntity;
+    user: AgentMail.credentials.PublicKeyCredentialUserEntity;
     challenge: string;
-    pubKeyCredParams?: AgentMail.PublicKeyCredentialParameters[];
-    excludeCredentials?: AgentMail.PublicKeyCredentialDescriptor[];
+    pubKeyCredParams?: AgentMail.credentials.PublicKeyCredentialParameters[];
+    excludeCredentials?: AgentMail.credentials.PublicKeyCredentialDescriptor[];
     extensions?: Record<string, unknown>;
     /** Accepts any additional properties */
     [key: string]: any;

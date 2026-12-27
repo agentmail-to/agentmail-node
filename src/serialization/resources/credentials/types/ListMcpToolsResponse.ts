@@ -6,8 +6,8 @@ import type * as serializers from "../../../index.js";
 import { McpTool } from "./McpTool.js";
 
 export const ListMcpToolsResponse: core.serialization.ObjectSchema<
-    serializers.ListMcpToolsResponse.Raw,
-    AgentMail.ListMcpToolsResponse
+    serializers.credentials.ListMcpToolsResponse.Raw,
+    AgentMail.credentials.ListMcpToolsResponse
 > = core.serialization.object({
     tools: core.serialization.list(McpTool),
     nextCursor: core.serialization.string().optional(),

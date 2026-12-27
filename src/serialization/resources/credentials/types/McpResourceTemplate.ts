@@ -5,8 +5,8 @@ import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 
 export const McpResourceTemplate: core.serialization.ObjectSchema<
-    serializers.McpResourceTemplate.Raw,
-    AgentMail.McpResourceTemplate
+    serializers.credentials.McpResourceTemplate.Raw,
+    AgentMail.credentials.McpResourceTemplate
 > = core.serialization
     .object({
         uriTemplate: core.serialization.string(),

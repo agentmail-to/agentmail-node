@@ -6,8 +6,8 @@ import type * as serializers from "../../../index.js";
 import { PublicKeyCredentialDescriptor } from "./PublicKeyCredentialDescriptor.js";
 
 export const PublicKeyCredentialRequestOptions: core.serialization.ObjectSchema<
-    serializers.PublicKeyCredentialRequestOptions.Raw,
-    AgentMail.PublicKeyCredentialRequestOptions
+    serializers.credentials.PublicKeyCredentialRequestOptions.Raw,
+    AgentMail.credentials.PublicKeyCredentialRequestOptions
 > = core.serialization
     .object({
         challenge: core.serialization.string(),

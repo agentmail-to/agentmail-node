@@ -6,5 +6,5 @@ export interface ListCredentialsResponse {
     count: AgentMail.Count;
     limit?: AgentMail.Limit;
     nextPageToken?: AgentMail.PageToken;
-    credentials: AgentMail.CredentialItem[];
+    credentials: AgentMail.credentials.CredentialItem[];
 }

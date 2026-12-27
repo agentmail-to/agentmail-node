@@ -6,8 +6,8 @@ import type * as serializers from "../../../index.js";
 import { AuthenticatorAssertionResponse } from "./AuthenticatorAssertionResponse.js";
 
 export const AuthenticationResponse: core.serialization.ObjectSchema<
-    serializers.AuthenticationResponse.Raw,
-    AgentMail.AuthenticationResponse
+    serializers.credentials.AuthenticationResponse.Raw,
+    AgentMail.credentials.AuthenticationResponse
 > = core.serialization.object({
     id: core.serialization.string(),
     rawId: core.serialization.string(),

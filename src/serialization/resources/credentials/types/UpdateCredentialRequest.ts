@@ -11,8 +11,8 @@ import { UpdateCredentialTotp } from "./UpdateCredentialTotp.js";
 import { UpdateCredentialUser } from "./UpdateCredentialUser.js";
 
 export const UpdateCredentialRequest: core.serialization.ObjectSchema<
-    serializers.UpdateCredentialRequest.Raw,
-    AgentMail.UpdateCredentialRequest
+    serializers.credentials.UpdateCredentialRequest.Raw,
+    AgentMail.credentials.UpdateCredentialRequest
 > = core.serialization.object({
     origins: core.serialization.list(CredentialOrigin).optional(),
     addOrigins: core.serialization.property("add_origins", core.serialization.list(CredentialOrigin).optional()),

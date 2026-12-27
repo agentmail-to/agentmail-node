@@ -2,8 +2,8 @@
 
 import type * as AgentMail from "../../../index.js";
 
-export interface PasskeyCredential extends AgentMail.BaseCredential {
-    user: AgentMail.CredentialUser;
-    rp: AgentMail.CredentialRp;
-    publicKey: AgentMail.CredentialPublicKey;
+export interface PasskeyCredential extends AgentMail.credentials.BaseCredential {
+    user: AgentMail.credentials.CredentialUser;
+    rp: AgentMail.credentials.CredentialRp;
+    publicKey: AgentMail.credentials.CredentialPublicKey;
 }

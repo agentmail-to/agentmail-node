@@ -3,7 +3,7 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface TotpSettings {
-    algorithm?: AgentMail.TotpAlgorithm;
+    algorithm?: AgentMail.credentials.TotpAlgorithm;
     digits?: number;
     period?: number;
     issuer?: string;

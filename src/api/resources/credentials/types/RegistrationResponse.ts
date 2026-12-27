@@ -6,7 +6,7 @@ export interface RegistrationResponse {
     id: string;
     rawId: string;
     type: "public-key";
-    response: AgentMail.AuthenticatorAttestationResponse;
+    response: AgentMail.credentials.AuthenticatorAttestationResponse;
     authenticatorAttachment: "platform";
     clientExtensionResults: Record<string, unknown>;
 }

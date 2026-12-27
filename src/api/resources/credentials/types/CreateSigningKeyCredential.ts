@@ -3,10 +3,10 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface CreateSigningKeyCredential {
-    name?: AgentMail.CredentialName;
-    key?: AgentMail.CredentialKey;
-    origins?: AgentMail.CredentialOrigin[];
-    algorithm: AgentMail.SigningAlgorithm;
+    name?: AgentMail.credentials.CredentialName;
+    key?: AgentMail.credentials.CredentialKey;
+    origins?: AgentMail.credentials.CredentialOrigin[];
+    algorithm: AgentMail.credentials.SigningAlgorithm;
     privateKey?: string;
-    expiresAt?: AgentMail.CredentialExpiresAt;
+    expiresAt?: AgentMail.credentials.CredentialExpiresAt;
 }

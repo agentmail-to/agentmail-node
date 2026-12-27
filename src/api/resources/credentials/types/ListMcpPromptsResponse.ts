@@ -3,6 +3,6 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface ListMcpPromptsResponse {
-    prompts: AgentMail.McpPrompt[];
+    prompts: AgentMail.credentials.McpPrompt[];
     nextCursor?: string;
 }

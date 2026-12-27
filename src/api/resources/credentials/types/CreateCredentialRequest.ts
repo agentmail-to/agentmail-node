@@ -3,35 +3,35 @@
 import type * as AgentMail from "../../../index.js";
 
 export type CreateCredentialRequest =
-    | AgentMail.CreateCredentialRequest.Password
-    | AgentMail.CreateCredentialRequest.Totp
-    | AgentMail.CreateCredentialRequest.Secret
-    | AgentMail.CreateCredentialRequest.SigningKey
-    | AgentMail.CreateCredentialRequest.ApiKey
-    | AgentMail.CreateCredentialRequest.Oauth;
+    | AgentMail.credentials.CreateCredentialRequest.Password
+    | AgentMail.credentials.CreateCredentialRequest.Totp
+    | AgentMail.credentials.CreateCredentialRequest.Secret
+    | AgentMail.credentials.CreateCredentialRequest.SigningKey
+    | AgentMail.credentials.CreateCredentialRequest.ApiKey
+    | AgentMail.credentials.CreateCredentialRequest.Oauth;
 
 export namespace CreateCredentialRequest {
-    export interface Password extends AgentMail.CreatePasswordCredential {
+    export interface Password extends AgentMail.credentials.CreatePasswordCredential {
         type: "password";
     }
 
-    export interface Totp extends AgentMail.CreateTotpCredential {
+    export interface Totp extends AgentMail.credentials.CreateTotpCredential {
         type: "totp";
     }
 
-    export interface Secret extends AgentMail.CreateSecretCredential {
+    export interface Secret extends AgentMail.credentials.CreateSecretCredential {
         type: "secret";
     }
 
-    export interface SigningKey extends AgentMail.CreateSigningKeyCredential {
+    export interface SigningKey extends AgentMail.credentials.CreateSigningKeyCredential {
         type: "signing_key";
     }
 
-    export interface ApiKey extends AgentMail.CreateApiKeyCredential {
+    export interface ApiKey extends AgentMail.credentials.CreateApiKeyCredential {
         type: "api_key";
     }
 
-    export interface Oauth extends AgentMail.CreateOAuthCredential {
+    export interface Oauth extends AgentMail.credentials.CreateOAuthCredential {
         type: "oauth";
     }
 }

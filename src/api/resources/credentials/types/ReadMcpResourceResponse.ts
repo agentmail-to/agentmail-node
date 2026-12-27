@@ -3,5 +3,5 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface ReadMcpResourceResponse {
-    contents: AgentMail.McpResourceContents[];
+    contents: AgentMail.credentials.McpResourceContents[];
 }

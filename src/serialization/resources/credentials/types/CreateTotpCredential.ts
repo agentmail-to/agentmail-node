@@ -10,8 +10,8 @@ import { TotpSettings } from "./TotpSettings.js";
 import { TotpUser } from "./TotpUser.js";
 
 export const CreateTotpCredential: core.serialization.ObjectSchema<
-    serializers.CreateTotpCredential.Raw,
-    AgentMail.CreateTotpCredential
+    serializers.credentials.CreateTotpCredential.Raw,
+    AgentMail.credentials.CreateTotpCredential
 > = core.serialization.object({
     name: CredentialName.optional(),
     key: CredentialKey.optional(),

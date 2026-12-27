@@ -10,8 +10,8 @@ import { CredentialOrigin } from "./CredentialOrigin.js";
 import { SigningAlgorithm } from "./SigningAlgorithm.js";
 
 export const CreateSigningKeyCredential: core.serialization.ObjectSchema<
-    serializers.CreateSigningKeyCredential.Raw,
-    AgentMail.CreateSigningKeyCredential
+    serializers.credentials.CreateSigningKeyCredential.Raw,
+    AgentMail.credentials.CreateSigningKeyCredential
 > = core.serialization.object({
     name: CredentialName.optional(),
     key: CredentialKey.optional(),

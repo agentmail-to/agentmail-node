@@ -3,10 +3,10 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface CreateApiKeyCredential {
-    name?: AgentMail.CredentialName;
-    key?: AgentMail.CredentialKey;
-    origins: AgentMail.CredentialOrigin[];
+    name?: AgentMail.credentials.CredentialName;
+    key?: AgentMail.credentials.CredentialKey;
+    origins: AgentMail.credentials.CredentialOrigin[];
     value: string;
-    auth: AgentMail.ApiKeyAuth;
-    expiresAt?: AgentMail.CredentialExpiresAt;
+    auth: AgentMail.credentials.ApiKeyAuth;
+    expiresAt?: AgentMail.credentials.CredentialExpiresAt;
 }
