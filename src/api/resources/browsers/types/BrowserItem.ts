@@ -11,6 +11,7 @@ export interface BrowserItem {
     status: AgentMail.BrowserStatus;
     stealth?: boolean;
     proxy?: boolean;
+    autofill: boolean;
     createdAt: Date;
     expiresAt: Date;
     stoppedAt?: Date;

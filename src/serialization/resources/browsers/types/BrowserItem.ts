@@ -18,6 +18,7 @@ export const BrowserItem: core.serialization.ObjectSchema<serializers.BrowserIte
         status: BrowserStatus,
         stealth: core.serialization.boolean().optional(),
         proxy: core.serialization.boolean().optional(),
+        autofill: core.serialization.boolean(),
         createdAt: core.serialization.property("created_at", core.serialization.date()),
         expiresAt: core.serialization.property("expires_at", core.serialization.date()),
         stoppedAt: core.serialization.property("stopped_at", core.serialization.date().optional()),
@@ -33,6 +34,7 @@ export declare namespace BrowserItem {
         status: BrowserStatus.Raw;
         stealth?: boolean | null;
         proxy?: boolean | null;
+        autofill: boolean;
         created_at: string;
         expires_at: string;
         stopped_at?: string | null;

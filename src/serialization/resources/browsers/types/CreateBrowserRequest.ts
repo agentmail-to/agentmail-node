@@ -12,6 +12,7 @@ export const CreateBrowserRequest: core.serialization.ObjectSchema<
     durationMinutes: core.serialization.property("duration_minutes", BrowserDurationMinutes.optional()),
     stealth: core.serialization.boolean().optional(),
     proxy: core.serialization.boolean().optional(),
+    autofill: core.serialization.boolean().optional(),
 });
 
 export declare namespace CreateBrowserRequest {
@@ -19,5 +20,6 @@ export declare namespace CreateBrowserRequest {
         duration_minutes?: BrowserDurationMinutes.Raw | null;
         stealth?: boolean | null;
         proxy?: boolean | null;
+        autofill?: boolean | null;
     }
 }

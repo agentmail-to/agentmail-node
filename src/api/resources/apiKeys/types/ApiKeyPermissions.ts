@@ -22,10 +22,7 @@ export interface ApiKeyPermissions {
     messageUpdate?: boolean;
     /** Delete messages. Also required to delete threads. */
     messageDelete?: boolean;
-    /**
-     * Release mail Agent Armor holds for review. Opt-in: no key has it unless it was granted explicitly, even one
-     * without a `permissions` object. See [Permissions](/permissions#agent-armor).
-     */
+    /** Release mail Agent Armor holds for review. See [Permissions](/permissions#agent-armor). */
     agentArmorRelease?: boolean;
     /** Access messages labeled spam. */
     labelSpamRead?: boolean;

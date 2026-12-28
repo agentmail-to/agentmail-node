@@ -6,4 +6,5 @@ export interface CreateBrowserRequest {
     durationMinutes?: AgentMail.BrowserDurationMinutes;
     stealth?: boolean;
     proxy?: boolean;
+    autofill?: boolean;
 }
