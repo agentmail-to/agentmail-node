@@ -10,7 +10,6 @@ import * as errors from "../../../../errors/index.js";
 import * as serializers from "../../../../serialization/index.js";
 import * as AgentMail from "../../../index.js";
 import { AccountsClient } from "../resources/accounts/client/Client.js";
-import { AliasesClient } from "../resources/aliases/client/Client.js";
 import { ApiKeysClient } from "../resources/apiKeys/client/Client.js";
 import { BrowsersClient } from "../resources/browsers/client/Client.js";
 import { CalendarClient } from "../resources/calendar/client/Client.js";
@@ -36,7 +35,6 @@ export class InboxesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<InboxesClient.Options>;
     protected _credentials: CredentialsClient | undefined;
     protected _accounts: AccountsClient | undefined;
-    protected _aliases: AliasesClient | undefined;
     protected _apiKeys: ApiKeysClient | undefined;
     protected _browsers: BrowsersClient | undefined;
     protected _calendar: CalendarClient | undefined;
@@ -61,10 +59,6 @@ export class InboxesClient {
 
     public get accounts(): AccountsClient {
         return (this._accounts ??= new AccountsClient(this._options));
-    }
-
-    public get aliases(): AliasesClient {
-        return (this._aliases ??= new AliasesClient(this._options));
     }
 
     public get apiKeys(): ApiKeysClient {
@@ -494,9 +488,9 @@ export class InboxesClient {
      * `active` to reactivate it. To deactivate it later, set `deactivate_at`.
      * See [Deactivating an inbox](/inboxes#deactivating-an-inbox).
      *
-     * To change the inbox's address, set `email`. An address that is already in use returns `403`
-     * with code `resource_taken` or `already_exists`. See
-     * [Changing the main address](/inboxes#changing-the-main-address).
+     * To change the inbox's address, set `email`. To change the other addresses it receives mail at,
+     * use `add_aliases` and `remove_aliases`. If any address is refused, nothing in the request is
+     * saved. See [Addresses and aliases](/inboxes#addresses-and-aliases).
      *
      * @param {AgentMail.inboxes.InboxId} inbox_id
      * @param {AgentMail.inboxes.UpdateInboxRequest} request
@@ -504,7 +498,9 @@ export class InboxesClient {
      *
      * @throws {@link AgentMail.NotFoundError}
      * @throws {@link AgentMail.ValidationError}
+     * @throws {@link AgentMail.inboxes.UpdateInboxForbiddenError}
      * @throws {@link AgentMail.ConflictError}
+     * @throws {@link AgentMail.UnprocessableError}
      *
      * @example
      *     await client.inboxes.update("inbox_id", {})
@@ -587,8 +583,30 @@ export class InboxesClient {
                         }),
                         _response.rawResponse,
                     );
+                case 403:
+                    throw new AgentMail.inboxes.UpdateInboxForbiddenError(
+                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
                 case 409:
                     throw new AgentMail.ConflictError(
+                        serializers.ErrorResponse.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 422:
+                    throw new AgentMail.UnprocessableError(
                         serializers.ErrorResponse.parseOrThrow(_response.error.body, {
                             unrecognizedObjectKeys: "passthrough",
                             allowUnrecognizedUnionMembers: true,

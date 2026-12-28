@@ -10,6 +10,20 @@ export interface UpdateInboxRequest {
      * key gets `403`.
      */
     email?: AgentMail.inboxes.Email;
+    /**
+     * Addresses to add as aliases, on `agentmail.to` or on a verified domain of yours that receives
+     * mail. They cannot contain a `+`. An inbox can have at most 5 aliases, and adding one on
+     * `agentmail.to` needs a paid plan. Adding an address the inbox already has changes nothing.
+     * Only an organization- or pod-scoped API key can add them; an inbox-scoped key gets `403`.
+     */
+    addAliases?: string[];
+    /**
+     * Aliases to remove. Mail sent to them no longer arrives. The main address and the address the
+     * inbox was created with cannot be removed. Removing an address the inbox does not have changes
+     * nothing. An address cannot be in both `add_aliases` and `remove_aliases`. Only an
+     * organization- or pod-scoped API key can remove them; an inbox-scoped key gets `403`.
+     */
+    removeAliases?: string[];
     displayName?: AgentMail.inboxes.DisplayName;
     /**
      * `deactivated` stops the inbox sending and receiving mail; `active`
@@ -31,7 +45,8 @@ export interface UpdateInboxRequest {
      * single key, send it with a null value. To clear all metadata, send
      * `metadata` as null. Sending an empty object is rejected; use null to
      * clear. Each update must include at least one of `email`,
-     * `display_name`, `status`, `deactivate_at`, `signature`, or `metadata`.
+     * `add_aliases`, `remove_aliases`, `display_name`, `status`,
+     * `deactivate_at`, `signature`, or `metadata`.
      */
     metadata?: AgentMail.inboxes.UpdateMetadata | null;
 }

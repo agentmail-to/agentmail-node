@@ -15,6 +15,14 @@ export const UpdateInboxRequest: core.serialization.ObjectSchema<
     AgentMail.inboxes.UpdateInboxRequest
 > = core.serialization.object({
     email: Email.optional(),
+    addAliases: core.serialization.property(
+        "add_aliases",
+        core.serialization.list(core.serialization.string()).optional(),
+    ),
+    removeAliases: core.serialization.property(
+        "remove_aliases",
+        core.serialization.list(core.serialization.string()).optional(),
+    ),
     displayName: core.serialization.property("display_name", DisplayName.optional()),
     status: InboxStatus.optional(),
     deactivateAt: core.serialization.property("deactivate_at", DeactivateAt.optionalNullable()),
@@ -25,6 +33,8 @@ export const UpdateInboxRequest: core.serialization.ObjectSchema<
 export declare namespace UpdateInboxRequest {
     export interface Raw {
         email?: Email.Raw | null;
+        add_aliases?: string[] | null;
+        remove_aliases?: string[] | null;
         display_name?: DisplayName.Raw | null;
         status?: InboxStatus.Raw | null;
         deactivate_at?: (DeactivateAt.Raw | null | undefined) | null;
