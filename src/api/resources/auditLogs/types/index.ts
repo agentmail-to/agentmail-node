@@ -7,4 +7,5 @@ export * from "./AuditLogError.js";
 export * from "./AuditLogEventId.js";
 export * from "./AuditLogRequest.js";
 export * from "./AuditLogTarget.js";
+export * from "./AuditLogUse.js";
 export * from "./ListAuditLogsResponse.js";

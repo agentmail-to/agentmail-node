@@ -33,6 +33,7 @@ describe("AuditLogsClient", () => {
                     changes: { fields: ["fields", "fields"], values: { values: true } },
                     request: { request_id: "request_id", ip: "ip", user_agent: "user_agent", route: "route" },
                     error: { name: "name", message: "message" },
+                    use: { action: "action", origin: "origin", autofill: true },
                 },
                 {
                     event_id: "event_id",
@@ -48,6 +49,7 @@ describe("AuditLogsClient", () => {
                     changes: { fields: ["fields", "fields"], values: { values: true } },
                     request: { request_id: "request_id", ip: "ip", user_agent: "user_agent", route: "route" },
                     error: { name: "name", message: "message" },
+                    use: { action: "action", origin: "origin", autofill: true },
                 },
             ],
         };
@@ -97,6 +99,11 @@ describe("AuditLogsClient", () => {
                         name: "name",
                         message: "message",
                     },
+                    use: {
+                        action: "action",
+                        origin: "origin",
+                        autofill: true,
+                    },
                 },
                 {
                     eventId: "event_id",
@@ -133,6 +140,11 @@ describe("AuditLogsClient", () => {
                     error: {
                         name: "name",
                         message: "message",
+                    },
+                    use: {
+                        action: "action",
+                        origin: "origin",
+                        autofill: true,
                     },
                 },
             ],

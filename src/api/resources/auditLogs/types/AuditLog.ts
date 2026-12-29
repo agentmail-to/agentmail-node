@@ -18,8 +18,7 @@ export interface AuditLog {
      * What happened, as `<resource>.<verb>`, such as `inbox.created`, `api_key.updated`, or
      * `domain.deleted`. A resource is `created`, `updated`, or `deleted`; a suspension, a
      * rotation, or turning something on or off is `updated`, and `changes` says what changed.
-     * Using a stored credential has a verb of its own: `credential.retrieved`,
-     * `credential.signed`, `credential.asserted`, or `credential.proxied`. New actions are
+     * Using a stored credential is `credential.used`, and `use` says how. New actions are
      * added over time, so handle one you don't recognize. See
      * [Audit Log](/audit-log#actions) for the current list.
      */
@@ -42,4 +41,5 @@ export interface AuditLog {
      */
     request?: AgentMail.AuditLogRequest;
     error?: AgentMail.AuditLogError;
+    use?: AgentMail.AuditLogUse;
 }

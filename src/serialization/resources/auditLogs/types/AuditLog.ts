@@ -10,6 +10,7 @@ import { AuditLogError } from "./AuditLogError.js";
 import { AuditLogEventId } from "./AuditLogEventId.js";
 import { AuditLogRequest } from "./AuditLogRequest.js";
 import { AuditLogTarget } from "./AuditLogTarget.js";
+import { AuditLogUse } from "./AuditLogUse.js";
 
 export const AuditLog: core.serialization.ObjectSchema<serializers.AuditLog.Raw, AgentMail.AuditLog> =
     core.serialization.object({
@@ -23,6 +24,7 @@ export const AuditLog: core.serialization.ObjectSchema<serializers.AuditLog.Raw,
         changes: AuditLogChanges.optional(),
         request: AuditLogRequest.optional(),
         error: AuditLogError.optional(),
+        use: AuditLogUse.optional(),
     });
 
 export declare namespace AuditLog {
@@ -37,5 +39,6 @@ export declare namespace AuditLog {
         changes?: AuditLogChanges.Raw | null;
         request?: AuditLogRequest.Raw | null;
         error?: AuditLogError.Raw | null;
+        use?: AuditLogUse.Raw | null;
     }
 }
