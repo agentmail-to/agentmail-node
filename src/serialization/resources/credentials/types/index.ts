@@ -45,6 +45,8 @@ export * from "./McpResourceContents.js";
 export * from "./McpResourceTemplate.js";
 export * from "./McpTool.js";
 export * from "./OAuthCredential.js";
+export * from "./OAuthGrantType.js";
+export * from "./OAuthPublicKey.js";
 export * from "./OAuthStatus.js";
 export * from "./PasskeyCredential.js";
 export * from "./PasswordCredential.js";

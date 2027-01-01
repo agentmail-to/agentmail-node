@@ -26,8 +26,8 @@ export class ThreadsClient {
 
     /**
      * Lists threads in the inbox, most recent first. Pass `senders`,
-     * `recipients`, or `subject` to filter by substring. Filtered requests are
-     * served by search, which caps `limit` at 100. For relevance-ranked
+     * `recipients`, or `subject` to filter by the start of any word. Filtered
+     * requests are served by search, which caps `limit` at 100. For relevance-ranked
      * full-text search, use `Search Threads`.
      *
      * **CLI:**
@@ -172,8 +172,8 @@ export class ThreadsClient {
 
     /**
      * Full-text search across threads in the inbox, ranked by relevance. The
-     * query is matched against senders, recipients, and subject (substring)
-     * and the message body (tokenized full text). Spam, trash, blocked, and
+     * query is matched against the start of any word in the senders, recipients,
+     * and subject, and against whole words in the message body. Spam, trash, blocked, and
      * unauthenticated threads are always excluded. `limit` cannot exceed 100.
      *
      * @param {AgentMail.inboxes.InboxId} inbox_id

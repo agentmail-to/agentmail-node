@@ -32,7 +32,7 @@ export class MessagesClient {
 
     /**
      * Lists messages in the inbox, most recent first. Pass `from`, `to`, or
-     * `subject` to filter by substring. Filtered requests are served by
+     * `subject` to filter by the start of any word. Filtered requests are served by
      * search, which caps `limit` at 100. For relevance-ranked full-text
      * search across sender, recipients, subject, and message body, use
      * `Search Messages`.
@@ -179,8 +179,8 @@ export class MessagesClient {
 
     /**
      * Full-text search across messages in the inbox, ranked by relevance. The
-     * query is matched against the sender, recipients, and subject (substring)
-     * and the message body (tokenized full text). Spam, trash, blocked, and
+     * query is matched against the start of any word in the sender, recipients,
+     * and subject, and against whole words in the message body. Spam, trash, blocked, and
      * unauthenticated messages are always excluded. `limit` cannot exceed 100.
      *
      * @param {AgentMail.inboxes.InboxId} inbox_id
@@ -1266,6 +1266,10 @@ export class MessagesClient {
     }
 
     /**
+     * To retry safely without sending a second email, pass an optional `Idempotency-Key` header:
+     * 1 to 256 characters from `A-Z a-z 0-9 - . _ ~`. Other characters, such as `:` or `@`, are
+     * not allowed. See [Idempotent Requests](/idempotency).
+     *
      * **CLI:**
      * ```bash
      * agentmail inboxes messages send --inbox-id <inbox_id> --to recipient@example.com --subject "Hello" --text "Body"
@@ -1402,6 +1406,10 @@ export class MessagesClient {
     }
 
     /**
+     * To retry safely without sending a second email, pass an optional `Idempotency-Key` header:
+     * 1 to 256 characters from `A-Z a-z 0-9 - . _ ~`. Other characters, such as `:` or `@`, are
+     * not allowed. See [Idempotent Requests](/idempotency).
+     *
      * **CLI:**
      * ```bash
      * agentmail inboxes messages reply --inbox-id <inbox_id> --message-id <message_id> --text "Reply text"
@@ -1541,6 +1549,10 @@ export class MessagesClient {
     }
 
     /**
+     * To retry safely without sending a second email, pass an optional `Idempotency-Key` header:
+     * 1 to 256 characters from `A-Z a-z 0-9 - . _ ~`. Other characters, such as `:` or `@`, are
+     * not allowed. See [Idempotent Requests](/idempotency).
+     *
      * **CLI:**
      * ```bash
      * agentmail inboxes messages reply-all --inbox-id <inbox_id> --message-id <message_id> --text "Reply text"
@@ -1680,6 +1692,10 @@ export class MessagesClient {
     }
 
     /**
+     * To retry safely without sending a second email, pass an optional `Idempotency-Key` header:
+     * 1 to 256 characters from `A-Z a-z 0-9 - . _ ~`. Other characters, such as `:` or `@`, are
+     * not allowed. See [Idempotent Requests](/idempotency).
+     *
      * **CLI:**
      * ```bash
      * agentmail inboxes messages forward --inbox-id <inbox_id> --message-id <message_id> --to recipient@example.com

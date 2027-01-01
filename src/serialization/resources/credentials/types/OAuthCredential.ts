@@ -4,6 +4,8 @@ import type * as AgentMail from "../../../../api/index.js";
 import * as core from "../../../../core/index.js";
 import type * as serializers from "../../../index.js";
 import { BaseCredential } from "./BaseCredential.js";
+import { OAuthGrantType } from "./OAuthGrantType.js";
+import { OAuthPublicKey } from "./OAuthPublicKey.js";
 import { OAuthStatus } from "./OAuthStatus.js";
 
 export const OAuthCredential: core.serialization.ObjectSchema<
@@ -11,8 +13,10 @@ export const OAuthCredential: core.serialization.ObjectSchema<
     AgentMail.credentials.OAuthCredential
 > = core.serialization
     .object({
+        grantType: core.serialization.property("grant_type", OAuthGrantType),
         resource: core.serialization.string(),
         status: OAuthStatus.optional(),
+        publicKey: core.serialization.property("public_key", OAuthPublicKey.optional()),
         grantedScopes: core.serialization.property(
             "granted_scopes",
             core.serialization.list(core.serialization.string()).optional(),
@@ -27,8 +31,10 @@ export const OAuthCredential: core.serialization.ObjectSchema<
 
 export declare namespace OAuthCredential {
     export interface Raw extends BaseCredential.Raw {
+        grant_type: OAuthGrantType.Raw;
         resource: string;
         status?: OAuthStatus.Raw | null;
+        public_key?: OAuthPublicKey.Raw | null;
         granted_scopes?: string[] | null;
         authorization_url?: string | null;
         authorization_expires_at?: string | null;

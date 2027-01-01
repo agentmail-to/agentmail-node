@@ -378,7 +378,7 @@ export class InboxesClient {
     /**
      * **CLI:**
      * ```bash
-     * agentmail inboxes create --display-name "My Agent" --username myagent --domain agentmail.to
+     * agentmail inboxes create --json '{"display_name": "My Agent", "username": "myagent", "domain": "agentmail.to"}'
      * ```
      *
      * @param {AgentMail.inboxes.CreateInboxRequest} request
@@ -481,7 +481,7 @@ export class InboxesClient {
     /**
      * **CLI:**
      * ```bash
-     * agentmail inboxes update --inbox-id <inbox_id> --display-name "Updated Name"
+     * agentmail inboxes update --inbox-id <inbox_id> --json '{"display_name": "Updated Name"}'
      * ```
      *
      * To deactivate an inbox, set `status` to `deactivated`; set it back to
@@ -629,7 +629,7 @@ export class InboxesClient {
     }
 
     /**
-     * Deletion is asynchronous. A `202` means it has started. While it runs, requests for this inbox return `409` `resource_deleting`. Poll `GET /v0/inboxes/{inbox_id}` until it returns `404`, then the address is free. If the inbox still has its own API keys, delete returns `409` `cannot_delete`: revoke those keys first.
+     * Deletion is asynchronous. A `202` means it has started. While it runs, requests for this inbox return `409` `resource_deleting`. Poll `GET /v0/inboxes/{inbox_id}` until it returns `404`. Your organization can then create the address again. If the inbox still has its own API keys, delete returns `409` `cannot_delete`: revoke those keys first.
      *
      * **CLI:**
      * ```bash

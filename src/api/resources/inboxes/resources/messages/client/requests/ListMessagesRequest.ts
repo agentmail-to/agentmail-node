@@ -17,10 +17,10 @@ export interface ListMessagesRequest {
     includeBlocked?: AgentMail.IncludeBlocked;
     includeUnauthenticated?: AgentMail.IncludeUnauthenticated;
     includeTrash?: AgentMail.IncludeTrash;
-    /** Filter to messages whose sender contains this value (substring match). Repeatable; all values must match. */
+    /** Filter to messages whose sender has a word starting with this value, ignoring case: `acme` finds `jane@acme.com`. Every word you pass needs 2 to 24 characters. Repeatable; all values must match. */
     from?: string[];
-    /** Filter to messages whose recipients (to, cc, or bcc) contain this value (substring match). Repeatable; all values must match. */
+    /** Filter to messages with a recipient (to, cc, or bcc) that has a word starting with this value, ignoring case: `acme` finds `jane@acme.com`. Every word you pass needs 2 to 24 characters. Repeatable; all values must match. */
     to?: string[];
-    /** Filter to messages whose subject contains this value (substring match). Repeatable; all values must match. */
+    /** Filter to messages whose subject has a word starting with this value, ignoring case. Every word you pass needs 2 to 24 characters. Repeatable; all values must match. */
     subject?: string[];
 }

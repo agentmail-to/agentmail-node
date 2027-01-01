@@ -3,8 +3,10 @@
 import type * as AgentMail from "../../../index.js";
 
 export interface OAuthCredential extends AgentMail.credentials.BaseCredential {
+    grantType: AgentMail.credentials.OAuthGrantType;
     resource: string;
     status?: AgentMail.credentials.OAuthStatus;
+    publicKey?: AgentMail.credentials.OAuthPublicKey;
     grantedScopes?: string[];
     authorizationUrl?: string;
     authorizationExpiresAt?: Date;

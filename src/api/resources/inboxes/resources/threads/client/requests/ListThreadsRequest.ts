@@ -17,10 +17,10 @@ export interface ListThreadsRequest {
     includeBlocked?: AgentMail.IncludeBlocked;
     includeUnauthenticated?: AgentMail.IncludeUnauthenticated;
     includeTrash?: AgentMail.IncludeTrash;
-    /** Filter to threads whose senders contain this value (substring match). Repeatable; all values must match. */
+    /** Filter to threads with a sender that has a word starting with this value, ignoring case: `acme` finds `jane@acme.com`. Every word you pass needs 2 to 24 characters. Repeatable; all values must match. */
     senders?: string[];
-    /** Filter to threads whose recipients contain this value (substring match). Repeatable; all values must match. */
+    /** Filter to threads with a recipient that has a word starting with this value, ignoring case: `acme` finds `jane@acme.com`. Every word you pass needs 2 to 24 characters. Repeatable; all values must match. */
     recipients?: string[];
-    /** Filter to threads whose subject contains this value (substring match). Repeatable; all values must match. */
+    /** Filter to threads whose subject has a word starting with this value, ignoring case. Every word you pass needs 2 to 24 characters. Repeatable; all values must match. */
     subject?: string[];
 }

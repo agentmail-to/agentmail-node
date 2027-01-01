@@ -493,4 +493,241 @@ describe("BrowsersClient", () => {
             });
         }).rejects.toThrow(AgentMail.ConflictError);
     });
+
+    test("execute (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { code: "code" };
+        const rawResponseBody = {
+            result: { key: "value" },
+            error: { name: "name", message: "message", stack: "stack" },
+            logs: [
+                { level: "level", text: "text" },
+                { level: "level", text: "text" },
+            ],
+            reset: true,
+            duration_ms: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .post("/v0/browsers/browser_id/execute")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.browsers.execute("browser_id", {
+            code: "code",
+        });
+        expect(response).toEqual({
+            result: {
+                key: "value",
+            },
+            error: {
+                name: "name",
+                message: "message",
+                stack: "stack",
+            },
+            logs: [
+                {
+                    level: "level",
+                    text: "text",
+                },
+                {
+                    level: "level",
+                    text: "text",
+                },
+            ],
+            reset: true,
+            durationMs: 1,
+        });
+    });
+
+    test("execute (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { code: "code" };
+        const rawResponseBody = { name: "name", errors: { key: "value" } };
+
+        server
+            .mockEndpoint()
+            .post("/v0/browsers/browser_id/execute")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.browsers.execute("browser_id", {
+                code: "code",
+            });
+        }).rejects.toThrow(AgentMail.ValidationError);
+    });
+
+    test("execute (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { code: "code" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/browsers/browser_id/execute")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.browsers.execute("browser_id", {
+                code: "code",
+            });
+        }).rejects.toThrow(AgentMail.BrowserForbiddenError);
+    });
+
+    test("execute (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { code: "code" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/browsers/browser_id/execute")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.browsers.execute("browser_id", {
+                code: "code",
+            });
+        }).rejects.toThrow(AgentMail.NotFoundError);
+    });
+
+    test("execute (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { code: "code" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/browsers/browser_id/execute")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.browsers.execute("browser_id", {
+                code: "code",
+            });
+        }).rejects.toThrow(AgentMail.ConflictError);
+    });
+
+    test("execute (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { code: "code" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/browsers/browser_id/execute")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.browsers.execute("browser_id", {
+                code: "code",
+            });
+        }).rejects.toThrow(AgentMail.BrowserBusyError);
+    });
+
+    test("execute (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { code: "code" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/browsers/browser_id/execute")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.browsers.execute("browser_id", {
+                code: "code",
+            });
+        }).rejects.toThrow(AgentMail.BrowserBadGatewayError);
+    });
+
+    test("execute (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new AgentMailClient({
+            maxRetries: 0,
+            apiKey: "test",
+            environment: { http: server.baseUrl, websockets: server.baseUrl },
+        });
+        const rawRequestBody = { code: "code" };
+        const rawResponseBody = { name: "name", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v0/browsers/browser_id/execute")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.browsers.execute("browser_id", {
+                code: "code",
+            });
+        }).rejects.toThrow(AgentMail.BrowserUnavailableError);
+    });
 });

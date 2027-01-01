@@ -6,6 +6,7 @@ import type * as serializers from "../../../index.js";
 import { CredentialExpiresAt } from "./CredentialExpiresAt.js";
 import { CredentialKey } from "./CredentialKey.js";
 import { CredentialName } from "./CredentialName.js";
+import { OAuthGrantType } from "./OAuthGrantType.js";
 
 export const CreateOAuthCredential: core.serialization.ObjectSchema<
     serializers.credentials.CreateOAuthCredential.Raw,
@@ -13,6 +14,7 @@ export const CreateOAuthCredential: core.serialization.ObjectSchema<
 > = core.serialization.object({
     name: CredentialName.optional(),
     key: CredentialKey.optional(),
+    grantType: core.serialization.property("grant_type", OAuthGrantType.optional()),
     resource: core.serialization.string(),
     scopes: core.serialization.list(core.serialization.string()).optional(),
     expiresAt: core.serialization.property("expires_at", CredentialExpiresAt.optional()),
@@ -22,6 +24,7 @@ export declare namespace CreateOAuthCredential {
     export interface Raw {
         name?: CredentialName.Raw | null;
         key?: CredentialKey.Raw | null;
+        grant_type?: OAuthGrantType.Raw | null;
         resource: string;
         scopes?: string[] | null;
         expires_at?: CredentialExpiresAt.Raw | null;

@@ -5,6 +5,7 @@ import type * as AgentMail from "../../../index.js";
 export interface CreateOAuthCredential {
     name?: AgentMail.credentials.CredentialName;
     key?: AgentMail.credentials.CredentialKey;
+    grantType?: AgentMail.credentials.OAuthGrantType;
     resource: string;
     scopes?: string[];
     expiresAt?: AgentMail.credentials.CredentialExpiresAt;

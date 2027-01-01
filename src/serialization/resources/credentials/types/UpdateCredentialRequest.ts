@@ -14,6 +14,7 @@ export const UpdateCredentialRequest: core.serialization.ObjectSchema<
     serializers.credentials.UpdateCredentialRequest.Raw,
     AgentMail.credentials.UpdateCredentialRequest
 > = core.serialization.object({
+    oauthClientId: core.serialization.property("oauth_client_id", core.serialization.string().optional()),
     origins: core.serialization.list(CredentialOrigin).optional(),
     addOrigins: core.serialization.property("add_origins", core.serialization.list(CredentialOrigin).optional()),
     removeOrigins: core.serialization.property("remove_origins", core.serialization.list(CredentialOrigin).optional()),
@@ -26,6 +27,7 @@ export const UpdateCredentialRequest: core.serialization.ObjectSchema<
 
 export declare namespace UpdateCredentialRequest {
     export interface Raw {
+        oauth_client_id?: string | null;
         origins?: CredentialOrigin.Raw[] | null;
         add_origins?: CredentialOrigin.Raw[] | null;
         remove_origins?: CredentialOrigin.Raw[] | null;

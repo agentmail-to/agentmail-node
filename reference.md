@@ -886,7 +886,7 @@ await client.inboxes.get("inbox_id");
 
 **CLI:**
 ```bash
-agentmail inboxes create --display-name "My Agent" --username myagent --domain agentmail.to
+agentmail inboxes create --json '{"display_name": "My Agent", "username": "myagent", "domain": "agentmail.to"}'
 ```
 </dd>
 </dl>
@@ -952,7 +952,7 @@ await client.inboxes.create(undefined);
 
 **CLI:**
 ```bash
-agentmail inboxes update --inbox-id <inbox_id> --display-name "Updated Name"
+agentmail inboxes update --inbox-id <inbox_id> --json '{"display_name": "Updated Name"}'
 ```
 
 To deactivate an inbox, set `status` to `deactivated`; set it back to
@@ -1032,7 +1032,7 @@ await client.inboxes.update("inbox_id", {});
 <dl>
 <dd>
 
-Deletion is asynchronous. A `202` means it has started. While it runs, requests for this inbox return `409` `resource_deleting`. Poll `GET /v0/inboxes/{inbox_id}` until it returns `404`, then the address is free. If the inbox still has its own API keys, delete returns `409` `cannot_delete`: revoke those keys first.
+Deletion is asynchronous. A `202` means it has started. While it runs, requests for this inbox return `409` `resource_deleting`. Poll `GET /v0/inboxes/{inbox_id}` until it returns `404`. Your organization can then create the address again. If the inbox still has its own API keys, delete returns `409` `cannot_delete`: revoke those keys first.
 
 **CLI:**
 ```bash
@@ -5117,6 +5117,65 @@ await client.browsers.update("browser_id", {
 </dl>
 </details>
 
+<details><summary><code>client.browsers.<a href="/src/api/resources/browsers/client/Client.ts">execute</a>(browser_id, { ...params }) -> AgentMail.ExecuteBrowserResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.browsers.execute("browser_id", {
+    code: "code"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**browser_id:** `AgentMail.BrowserId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.ExecuteBrowserRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BrowsersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## MCP
 <details><summary><code>client.credentials.mcp.<a href="/src/api/resources/credentials/resources/mcp/client/Client.ts">listTools</a>(credential_id, { ...params }) -> AgentMail.ListMcpToolsResponse</code></summary>
 <dl>
@@ -7349,6 +7408,73 @@ await client.inboxes.browsers.update("inbox_id", "browser_id", {
 </dl>
 </details>
 
+<details><summary><code>client.inboxes.browsers.<a href="/src/api/resources/inboxes/resources/browsers/client/Client.ts">execute</a>(inbox_id, browser_id, { ...params }) -> AgentMail.ExecuteBrowserResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.inboxes.browsers.execute("inbox_id", "browser_id", {
+    code: "code"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**inbox_id:** `AgentMail.InboxId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**browser_id:** `AgentMail.BrowserId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.ExecuteBrowserRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BrowsersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Inboxes Calendar
 <details><summary><code>client.inboxes.calendar.<a href="/src/api/resources/inboxes/resources/calendar/client/Client.ts">get</a>(inbox_id, { ...params }) -> AgentMail.Calendar</code></summary>
 <dl>
@@ -7902,7 +8028,7 @@ update applies to the event as it is; a change that lands while it runs returns 
 overwrite a response that arrived in the meantime.
 
 - **One-off or series UUID:** changes the event itself. For a series, the change applies to
-  every date that has not been edited individually.
+  every date. A date edited individually keeps the fields that edit changed.
 - **Dated ID (`<uuid>_<slot>`):** changes one date (`mode=single`, the default) or that date
   and every later date (`mode=future`). `all_day`, `timezone` and `recurrence` cannot be sent
   for a dated ID. Including any of these fields returns `400`, even if the value is unchanged.
@@ -9232,6 +9358,10 @@ await client.inboxes.drafts.delete("inbox_id", "draft_id");
 <dl>
 <dd>
 
+To retry safely without sending a second email, pass an optional `Idempotency-Key` header:
+1 to 256 characters from `A-Z a-z 0-9 - . _ ~`. Other characters, such as `:` or `@`, are
+not allowed. See [Idempotent Requests](/idempotency).
+
 **CLI:**
 ```bash
 agentmail inboxes drafts send --inbox-id <inbox_id> --draft-id <draft_id>
@@ -10383,7 +10513,7 @@ await client.inboxes.lists.delete("inbox_id", "send", "allow", "entry");
 <dd>
 
 Lists messages in the inbox, most recent first. Pass `from`, `to`, or
-`subject` to filter by substring. Filtered requests are served by
+`subject` to filter by the start of any word. Filtered requests are served by
 search, which caps `limit` at 100. For relevance-ranked full-text
 search across sender, recipients, subject, and message body, use
 `Search Messages`.
@@ -10463,8 +10593,8 @@ await client.inboxes.messages.list("inbox_id");
 <dd>
 
 Full-text search across messages in the inbox, ranked by relevance. The
-query is matched against the sender, recipients, and subject (substring)
-and the message body (tokenized full text). Spam, trash, blocked, and
+query is matched against the start of any word in the sender, recipients,
+and subject, and against whole words in the message body. Spam, trash, blocked, and
 unauthenticated messages are always excluded. `limit` cannot exceed 100.
 </dd>
 </dl>
@@ -11259,6 +11389,10 @@ await client.inboxes.messages.delete("inbox_id", "message_id");
 <dl>
 <dd>
 
+To retry safely without sending a second email, pass an optional `Idempotency-Key` header:
+1 to 256 characters from `A-Z a-z 0-9 - . _ ~`. Other characters, such as `:` or `@`, are
+not allowed. See [Idempotent Requests](/idempotency).
+
 **CLI:**
 ```bash
 agentmail inboxes messages send --inbox-id <inbox_id> --to recipient@example.com --subject "Hello" --text "Body"
@@ -11332,6 +11466,10 @@ await client.inboxes.messages.send("inbox_id", {});
 
 <dl>
 <dd>
+
+To retry safely without sending a second email, pass an optional `Idempotency-Key` header:
+1 to 256 characters from `A-Z a-z 0-9 - . _ ~`. Other characters, such as `:` or `@`, are
+not allowed. See [Idempotent Requests](/idempotency).
 
 **CLI:**
 ```bash
@@ -11415,6 +11553,10 @@ await client.inboxes.messages.reply("inbox_id", "message_id", {});
 <dl>
 <dd>
 
+To retry safely without sending a second email, pass an optional `Idempotency-Key` header:
+1 to 256 characters from `A-Z a-z 0-9 - . _ ~`. Other characters, such as `:` or `@`, are
+not allowed. See [Idempotent Requests](/idempotency).
+
 **CLI:**
 ```bash
 agentmail inboxes messages reply-all --inbox-id <inbox_id> --message-id <message_id> --text "Reply text"
@@ -11496,6 +11638,10 @@ await client.inboxes.messages.replyAll("inbox_id", "message_id", {});
 
 <dl>
 <dd>
+
+To retry safely without sending a second email, pass an optional `Idempotency-Key` header:
+1 to 256 characters from `A-Z a-z 0-9 - . _ ~`. Other characters, such as `:` or `@`, are
+not allowed. See [Idempotent Requests](/idempotency).
 
 **CLI:**
 ```bash
@@ -12052,8 +12198,8 @@ await client.inboxes.smartLabels.delete("inbox_id");
 <dd>
 
 Lists threads in the inbox, most recent first. Pass `senders`,
-`recipients`, or `subject` to filter by substring. Filtered requests are
-served by search, which caps `limit` at 100. For relevance-ranked
+`recipients`, or `subject` to filter by the start of any word. Filtered
+requests are served by search, which caps `limit` at 100. For relevance-ranked
 full-text search, use `Search Threads`.
 
 **CLI:**
@@ -12131,8 +12277,8 @@ await client.inboxes.threads.list("inbox_id");
 <dd>
 
 Full-text search across threads in the inbox, ranked by relevance. The
-query is matched against senders, recipients, and subject (substring)
-and the message body (tokenized full text). Spam, trash, blocked, and
+query is matched against the start of any word in the senders, recipients,
+and subject, and against whole words in the message body. Spam, trash, blocked, and
 unauthenticated threads are always excluded. `limit` cannot exceed 100.
 </dd>
 </dl>
@@ -15090,6 +15236,73 @@ await client.pods.browsers.update("pod_id", "browser_id", {
 </dl>
 </details>
 
+<details><summary><code>client.pods.browsers.<a href="/src/api/resources/pods/resources/browsers/client/Client.ts">execute</a>(pod_id, browser_id, { ...params }) -> AgentMail.ExecuteBrowserResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.pods.browsers.execute("pod_id", "browser_id", {
+    code: "code"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pod_id:** `AgentMail.PodId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**browser_id:** `AgentMail.BrowserId` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `AgentMail.ExecuteBrowserRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BrowsersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## MCP
 <details><summary><code>client.pods.credentials.mcp.<a href="/src/api/resources/pods/resources/credentials/resources/mcp/client/Client.ts">listTools</a>(pod_id, credential_id, { ...params }) -> AgentMail.ListMcpToolsResponse</code></summary>
 <dl>
@@ -16832,7 +17045,7 @@ await client.pods.inboxes.get("pod_id", "inbox_id");
 
 **CLI:**
 ```bash
-agentmail pods inboxes create --pod-id <pod_id> --username myagent --domain example.com
+agentmail pods inboxes create --pod-id <pod_id> --json '{"username": "myagent", "domain": "example.com"}'
 ```
 </dd>
 </dl>
@@ -16906,7 +17119,7 @@ await client.pods.inboxes.create("pod_id", {});
 
 **CLI:**
 ```bash
-agentmail pods inboxes update --pod-id <pod_id> --inbox-id <inbox_id>
+agentmail pods inboxes update --pod-id <pod_id> --inbox-id <inbox_id> --json '{"display_name": "Updated Name"}'
 ```
 </dd>
 </dl>
@@ -16986,7 +17199,7 @@ await client.pods.inboxes.update("pod_id", "inbox_id", {});
 <dl>
 <dd>
 
-Deletion is asynchronous. A `202` means it has started. While it runs, requests for this inbox return `409` `resource_deleting`. Poll `GET /v0/pods/{pod_id}/inboxes/{inbox_id}` until it returns `404`, then the address is free. If the inbox still has its own API keys, delete returns `409` `cannot_delete`: revoke those keys first.
+Deletion is asynchronous. A `202` means it has started. While it runs, requests for this inbox return `409` `resource_deleting`. Poll `GET /v0/pods/{pod_id}/inboxes/{inbox_id}` until it returns `404`. Your organization can then create the address again. If the inbox still has its own API keys, delete returns `409` `cannot_delete`: revoke those keys first.
 
 **CLI:**
 ```bash
@@ -17898,8 +18111,8 @@ await client.pods.smartLabels.delete("pod_id");
 <dd>
 
 Lists threads in the pod, most recent first. Pass `senders`,
-`recipients`, or `subject` to filter by substring. Filtered requests are
-served by search, which caps `limit` at 100. For relevance-ranked
+`recipients`, or `subject` to filter by the start of any word. Filtered
+requests are served by search, which caps `limit` at 100. For relevance-ranked
 full-text search, use `Search Threads`.
 
 **CLI:**
@@ -17977,8 +18190,8 @@ await client.pods.threads.list("pod_id");
 <dd>
 
 Full-text search across threads in the pod, ranked by relevance. The
-query is matched against senders, recipients, and subject (substring)
-and the message body (tokenized full text). Spam, trash, blocked, and
+query is matched against the start of any word in the senders, recipients,
+and subject, and against whole words in the message body. Spam, trash, blocked, and
 unauthenticated threads are always excluded. `limit` cannot exceed 100.
 </dd>
 </dl>
@@ -19581,7 +19794,7 @@ await client.smartLabels.delete();
 <dd>
 
 Lists threads, most recent first. Pass `senders`, `recipients`, or
-`subject` to filter by substring. Filtered requests are served by
+`subject` to filter by the start of any word. Filtered requests are served by
 search, which caps `limit` at 100. For relevance-ranked full-text
 search across senders, recipients, subject, and message body, use
 `Search Threads`.
@@ -19653,8 +19866,9 @@ await client.threads.list();
 <dd>
 
 Full-text search across threads in the organization, ranked by
-relevance. The query is matched against senders, recipients, and
-subject (substring) and the message body (tokenized full text). Spam,
+relevance. The query is matched against the start of any word in the
+senders, recipients, and subject, and against whole words in the
+message body. Spam,
 trash, blocked, and unauthenticated threads are always excluded.
 `limit` cannot exceed 100.
 </dd>
