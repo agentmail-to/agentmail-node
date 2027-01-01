@@ -280,3 +280,56 @@ describe("requestWithRetries", () => {
         expect(response.status).toBe(200);
     });
 });
+
+describe("retry response ownership", () => {
+    beforeEach(() => {
+        vi.useFakeTimers();
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    it("releases discarded bodies before backoff without waiting for cancellation", async () => {
+        const cancel = vi.fn(() => new Promise<void>(() => {}));
+        const busy = new Response(new ReadableStream({ cancel }), { status: 503, headers: { "Retry-After": "1" } });
+        const success = new Response("ok");
+        const request = vi.fn().mockResolvedValueOnce(busy).mockResolvedValueOnce(success);
+        const pending = requestWithRetries(request, 1);
+
+        await vi.advanceTimersByTimeAsync(999);
+        expect(cancel).toHaveBeenCalledTimes(1);
+        expect(request).toHaveBeenCalledTimes(1);
+        await vi.advanceTimersByTimeAsync(1);
+        expect(request).toHaveBeenCalledTimes(2);
+        expect(await (await pending).text()).toBe("ok");
+    });
+
+    it("keeps the last error readable across null bodies and failed cleanup", async () => {
+        const cancel = vi.fn(() => Promise.reject(new Error("closed")));
+        const rejected = new ReadableStream({ cancel });
+        const broken = new ReadableStream();
+        vi.spyOn(broken, "cancel").mockImplementation(() => {
+            throw new Error("closed");
+        });
+        const request = vi
+            .fn()
+            .mockResolvedValueOnce(new Response(null, { status: 408 }))
+            .mockResolvedValueOnce(new Response(rejected, { status: 429 }))
+            .mockResolvedValueOnce(new Response(broken, { status: 500 }))
+            .mockResolvedValueOnce(new Response("busy", { status: 503 }));
+        const pending = requestWithRetries(request, 3);
+        await vi.runAllTimersAsync();
+        expect(cancel).toHaveBeenCalledOnce();
+        expect(broken.cancel).toHaveBeenCalledOnce();
+        expect(await (await pending).text()).toBe("busy");
+    });
+
+    it.each([
+        [400, 2],
+        [429, 0],
+    ])("preserves a returned %i response with %i retries", async (status, retries) => {
+        const response = await requestWithRetries(async () => new Response("detail", { status }), retries);
+        expect(await response.text()).toBe("detail");
+    });
+});
