@@ -58,6 +58,14 @@ export async function requestWithRetries(
         if (isRetryableStatusCode(response.status)) {
             const delay = getRetryDelayFromHeaders(response, i);
 
+            // A discarded body can occupy the last connection needed by the retry.
+            // Cleanup must not delay the next attempt or mask its result.
+            try {
+                void response.body?.cancel().catch(() => undefined);
+            } catch {
+                // Custom fetch implementations may throw synchronously.
+            }
+
             await new Promise((resolve) => setTimeout(resolve, delay));
             response = await requestFn();
         } else {
