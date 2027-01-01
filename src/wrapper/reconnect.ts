@@ -78,9 +78,13 @@ export function enableAutoReconnect(socket: WebsocketsSocket, options: AutoRecon
         timer = undefined;
     };
 
+    // Ends every waitForOpen() that is waiting on a reconnect.
+    const stopWaiters = new Set<() => void>();
+
     const stop = (): void => {
         stopped = true;
         cancelTimer();
+        for (const onStop of [...stopWaiters]) onStop();
     };
 
     const emitError = (message: string): void => {
@@ -134,13 +138,15 @@ export function enableAutoReconnect(socket: WebsocketsSocket, options: AutoRecon
         if (openedAt !== undefined && Date.now() - openedAt >= policy.stableAfterMs) attempt = 0;
         openedAt = undefined;
         if (isStopped()) return;
-        if (event.code !== 1000) {
-            // The generated socket retries these closes itself, up to maxRetries times.
-            if (rws.retryCount < maxRetries) return;
-            // It has just scheduled its last retry. If that one fails too, it keeps its connect lock
-            // and ignores reconnect() for good, so cancel it and take over.
-            closeSocket();
-        }
+        // The generated socket retries these closes itself, up to maxRetries times.
+        if (event.code !== 1000 && rws.retryCount < maxRetries) return;
+        // From here the reconnect is ours, so cancel whatever the generated socket still has planned:
+        // - Other codes: it has just scheduled its last retry. If that one fails too, generators before
+        //   3.98.4 keep their connect lock and ignore reconnect() for good.
+        // - 1000: the server closed normally, or the generated socket tore down a failed handshake.
+        //   Generators before 3.98.4 stop there. Later ones go on to retry the handshake on their own
+        //   1-10 s schedule, next to the reconnect below.
+        closeSocket();
         scheduleReconnect();
     });
 
@@ -149,7 +155,10 @@ export function enableAutoReconnect(socket: WebsocketsSocket, options: AutoRecon
         const status = HANDSHAKE_STATUS.exec(event.message)?.[1];
         const failure = status === undefined ? undefined : TERMINAL_FAILURES.get(status);
         if (failure === undefined) return;
-        stop();
+        // Not stop(): that would end waitForOpen() callers with its generic error. The clear error
+        // below reaches them instead, through their own error listeners.
+        stopped = true;
+        cancelTimer();
         emitError(`${failure} Not reconnecting.`);
     });
 
@@ -168,6 +177,34 @@ export function enableAutoReconnect(socket: WebsocketsSocket, options: AutoRecon
         attempt = 0;
         cancelTimer();
         reconnectSocket(code, reason);
+    };
+
+    // While the socket is down and a reconnect is on its way, waitForOpen() waits for it. Generators
+    // from 3.98.5 otherwise reject at once, because the generated socket is closed and has no retry of
+    // its own pending. Rejects on the next error event, like the generated one, or when reconnecting
+    // stops. socket.socket.waitForOpen(), which only those generators have, is left as generated.
+    const waitForOpen = socket.waitForOpen.bind(socket);
+    socket.waitForOpen = (): Promise<ReconnectingWebSocket> => {
+        if (isStopped() || rws.readyState === OPEN) return waitForOpen();
+        return new Promise((resolve, reject) => {
+            let settled = false;
+            const settle = (finish: () => void): void => {
+                // A listener removed during a dispatch is still called by that dispatch.
+                if (settled) return;
+                settled = true;
+                rws.removeEventListener("open", onOpen);
+                rws.removeEventListener("error", onError);
+                stopWaiters.delete(onStop);
+                finish();
+            };
+            const onOpen = (): void => settle(() => resolve(rws));
+            const onError = (event: Events.ErrorEvent): void => settle(() => reject(event));
+            const onStop = (): void =>
+                settle(() => reject(new Error("WebSocket closed before the connection was opened")));
+            rws.addEventListener("open", onOpen);
+            rws.addEventListener("error", onError);
+            stopWaiters.add(onStop);
+        });
     };
 
     socket.sendSubscribe = (message: AgentMail.Subscribe): void => {
