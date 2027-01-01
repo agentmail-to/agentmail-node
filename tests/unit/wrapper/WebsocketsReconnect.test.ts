@@ -331,6 +331,79 @@ describe("WebsocketsClient auto-reconnect", () => {
             ]);
         });
 
+        it("does not replay a subset already sent in the same open handler", async () => {
+            const server = await startServer();
+            const socket = await connect(server);
+            socket.on("open", () => {
+                socket.sendSubscribe({ type: "subscribe", inboxIds: ["a", "b"], eventTypes: ["message.received"] });
+                socket.sendSubscribe({ type: "subscribe", inboxIds: ["a"], eventTypes: ["message.sent"] });
+            });
+
+            server.connections[0].socket.close(1000);
+            await vi.waitFor(() => expect(server.connections[1]?.received.length).toBeGreaterThanOrEqual(2));
+            await sleep(100);
+            expect(server.connections[1].received).toEqual([
+                { type: "subscribe", inbox_ids: ["a", "b"], event_types: ["message.received"] },
+                { type: "subscribe", inbox_ids: ["a"], event_types: ["message.sent"] },
+            ]);
+
+            // On the next connection the surviving subset really does need replaying.
+            socket.on("open", () => {});
+            server.connections[1].socket.close(1000);
+            await vi.waitFor(() =>
+                expect(server.connections[2]?.received).toEqual([
+                    { type: "subscribe", inbox_ids: ["b"], event_types: ["message.received"] },
+                    { type: "subscribe", inbox_ids: ["a"], event_types: ["message.sent"] },
+                ]),
+            );
+        });
+
+        it("keeps scope, target kinds, send order and the caller's original filters separate", async () => {
+            const server = await startServer();
+            const socket = await connect(server);
+            const group: AgentMail.Subscribe = {
+                type: "subscribe",
+                inboxIds: ["same", "b", "c"],
+                podIds: ["same", "p"],
+                eventTypes: ["message.sent"],
+            };
+            socket.sendSubscribe(group);
+            group.inboxIds?.push("later");
+            group.eventTypes?.push("message.received");
+            socket.sendSubscribe({ type: "subscribe", eventTypes: ["message.sent"] });
+            socket.sendSubscribe({ type: "subscribe", inboxIds: ["same"], podIds: ["p"] });
+            socket.sendSubscribe({ type: "subscribe", eventTypes: ["message.received"] });
+            await vi.waitFor(() => expect(server.connections[0].received).toHaveLength(4));
+            server.connections[0].socket.close(1000);
+            await vi.waitFor(() =>
+                expect(server.connections[1]?.received).toEqual([
+                    { type: "subscribe", inbox_ids: ["b", "c"], pod_ids: ["same"], event_types: ["message.sent"] },
+                    { type: "subscribe", inbox_ids: ["same"], pod_ids: ["p"] },
+                    { type: "subscribe", event_types: ["message.received"] },
+                ]),
+            );
+        });
+
+        it("preserves empty lists and removes repeated IDs from overlapping groups", async () => {
+            const server = await startServer();
+            const socket = await connect(server);
+            socket.sendSubscribe({ type: "subscribe" });
+            socket.sendSubscribe({ type: "subscribe", inboxIds: [] });
+            socket.sendSubscribe({ inboxIds: [], type: "subscribe" });
+            socket.sendSubscribe({ type: "subscribe", inboxIds: ["a", "b", "a", "c", "d"] });
+            socket.sendSubscribe({ type: "subscribe", inboxIds: ["a", "a"], eventTypes: ["message.sent"] });
+            await vi.waitFor(() => expect(server.connections[0].received).toHaveLength(5));
+            server.connections[0].socket.close(1000);
+            await vi.waitFor(() =>
+                expect(server.connections[1]?.received).toEqual([
+                    { type: "subscribe" },
+                    { type: "subscribe", inbox_ids: [] },
+                    { type: "subscribe", inbox_ids: ["b", "c", "d"] },
+                    { type: "subscribe", inbox_ids: ["a", "a"], event_types: ["message.sent"] },
+                ]),
+            );
+        });
+
         it("replays only the latest filter sent for a target", async () => {
             const server = await startServer();
             const socket = await connect(server);
