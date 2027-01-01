@@ -72,7 +72,16 @@ export class WebsocketsClient extends FernWebsocketsClient {
         }
 
         const socket = await super.connect(connectArgs);
-        if (waitForOpen) await socket.waitForOpen();
+        if (waitForOpen) {
+            try {
+                await socket.waitForOpen();
+            } catch (error) {
+                // The caller never gets this socket, so nothing else can close it. Generators from
+                // 3.98.4 would keep retrying the handshake in the background otherwise.
+                socket.close();
+                throw error;
+            }
+        }
         if (autoReconnect && reconnectAttempts > 0) {
             enableAutoReconnect(socket, {
                 maxRetries: reconnectAttempts,

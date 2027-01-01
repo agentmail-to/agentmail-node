@@ -169,6 +169,19 @@ describe("WebsocketsClient auto-reconnect", () => {
             expect(server.handshakes).toHaveLength(1);
         });
 
+        it("closes the socket when the first handshake fails, so nothing retries in the background", async () => {
+            const server = await startServer();
+            server.respond(503);
+
+            const error = await connect(server).catch((e: unknown) => e);
+
+            expect((error as { message: string }).message).toBe("Unexpected server response: 503");
+            // Past the generated socket's own first retry (1 s here), which generators from 3.98.4 run
+            // after a failed handshake.
+            await sleep(1500);
+            expect(server.handshakes).toHaveLength(1);
+        });
+
         it("throws on subscribe before the socket is open, and never replays that subscribe", async () => {
             const server = await startServer();
             const socket = await connect(server, { waitForOpen: false });
@@ -345,6 +358,63 @@ describe("WebsocketsClient auto-reconnect", () => {
             expect(server.connections[1].received).toEqual([
                 { type: "subscribe", inbox_ids: ["inbox_1"], event_types: ["message.sent"] },
             ]);
+        });
+    });
+
+    describe("waitForOpen while the socket is down", () => {
+        /** Calls waitForOpen() from the first close event, which is before the reconnect is scheduled. */
+        function waitForOpenOnClose(socket: WebsocketsSocket) {
+            let waited: Promise<string> | undefined;
+            socket.on("close", () => {
+                waited ??= socket.waitForOpen().then(
+                    () => "opened",
+                    (error: { message: string }) => error.message,
+                );
+            });
+            return async (): Promise<string> => {
+                await vi.waitFor(() => expect(waited).toBeDefined());
+                return waited as Promise<string>;
+            };
+        }
+
+        it("waits for the reconnect", async () => {
+            const server = await startServer();
+            const socket = await connect(server);
+            const waited = waitForOpenOnClose(socket);
+
+            server.connections[0].socket.close(1000);
+
+            expect(await waited()).toBe("opened");
+            expect(server.connections).toHaveLength(2);
+            expect(socket.readyState).toBe(ReconnectingWebSocket.ReadyState.OPEN);
+        });
+
+        it("rejects once close() is called", async () => {
+            vi.spyOn(Math, "random").mockReturnValue(0.5);
+            const server = await startServer();
+            // A 30 s wait before the reconnect, so close() lands while it is pending.
+            const socket = await connect(server, {}, { baseDelayMs: 60000, maxDelayMs: 60000, stableAfterMs: 5000 });
+            const waited = waitForOpenOnClose(socket);
+
+            server.connections[0].socket.close(1000);
+            const result = waited();
+            await sleep(50);
+            socket.close();
+
+            expect(await result).toBe("WebSocket closed before the connection was opened");
+            await sleep(100);
+            expect(server.handshakes).toHaveLength(1);
+        });
+
+        it("rejects with the clear error when the reconnect handshake gets 401", async () => {
+            const server = await startServer();
+            const socket = await connect(server);
+            const waited = waitForOpenOnClose(socket);
+
+            server.respond(401);
+            server.connections[0].socket.close(1000);
+
+            expect(await waited()).toMatch(/^WebSocket authentication failed \(401\).* Not reconnecting\.$/);
         });
     });
 
